@@ -66,3 +66,16 @@ test('trang tao-phieu va phieu-chuyen-khoan co khoi gia rieng, dong them, o VAT,
   }
   assert.ok(!doc('xac-nhan.html').includes('link-sua-phieu'));
 });
+
+test('trang xac nhan: nut Sua / them khach mo don trong tao-phieu, giu nguyen ma don va so khach', () => {
+  const d = don({ nguoiLon: 4, treEm50: 0, codeVe: 'QN-9' });
+  const link = dc.taoLinkSuaDon(d, 'https://vetausaigon.vn/xac-nhan.html?x=1#abc');
+  assert.ok(link.startsWith('https://vetausaigon.vn/tao-phieu.html#sua='));
+  const lai = dc.giaiMaDon(link.split('#sua=')[1]);
+  assert.ok(dc.laDonHopLe(lai));
+  assert.strictEqual(lai.maDon, d.maDon);
+  assert.strictEqual(lai.nguoiLon, 4);
+  const js = doc('js/dat-cho.js');
+  assert.ok(/data-sua-don/.test(js) && /Sửa \/ thêm khách/.test(js));
+  assert.ok(/#sua=/.test(doc('js/tao-phieu.js')), 'tao-phieu doc link #sua=');
+});

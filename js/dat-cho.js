@@ -726,6 +726,11 @@ function taoLinkXacNhan(don) {
   return location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '') + 'xac-nhan.html#' + maHoaDon(don);
 }
 
+// Link mở đơn trong trang tạo phiếu để sửa (thêm khách, thêm dòng), giữ nguyên mã đơn.
+function taoLinkSuaDon(don, diaChi) {
+  return String(diaChi || location.href).split('#')[0].split('?')[0].replace(/[^/]*$/, '') + 'tao-phieu.html#sua=' + maHoaDon(don);
+}
+
 // Đơn đọc từ link có đủ trường đúng kiểu để dựng phiếu không.
 function laDonHopLe(don) {
   if (!don || typeof don !== 'object') return false;
@@ -1831,7 +1836,9 @@ function khoiChayTrangXacNhan() {
     (typeof don.tongLucDat === 'number' && don.tongLucDat !== tt.tong
       ? '<p class="thong-bao loi-gui">Giá đã thay đổi từ lúc khách đặt: lúc đặt khách thấy <b>' + escapeHtmlDatCho(hamHienThi.dinhDangGia(don.tongLucDat)) +
         '</b>, bảng giá hiện tại là <b>' + escapeHtmlDatCho(hamHienThi.dinhDangGia(tt.tong)) + '</b>. Kiểm tra theo số tiền khách đã chuyển trước khi tạo phiếu.</p>'
-      : '');
+      : '') +
+    '<p class="nhom-nut-gui"><a class="nut nut-vien" data-sua-don href="' + escapeHtmlDatCho(taoLinkSuaDon(don)) + '" target="_blank" rel="noopener">Sửa / thêm khách</a></p>' +
+    '<p class="ghi-chu">Mở đơn này ở trang tạo phiếu để đổi số khách hoặc thêm dòng, giữ nguyên mã đơn. Phiếu sửa ở đó không có mã QR chữ ký số và không tự cập nhật Google Sheet: nhớ sửa số khách trong Sheet.</p>';
   var form = goc.querySelector('#form-xac-nhan');
   var khungPhieu = goc.querySelector('#khung-phieu');
   // Lịch chỗ online: tạo phiếu xong thì đổi đơn trên Google Sheet sang "Đã thanh toán" (để chỗ không tự trả lại).
@@ -1941,6 +1948,7 @@ function khoiChayTrangXacNhan() {
 
 if (typeof module !== 'undefined') {
   module.exports = {
+    taoLinkSuaDon,
     chuanHoaSoDienThoai, laEmail, laMaSoThue, timMon, layDongDon, tinhTongDon, demKhach, kiemTraBuoc1, kiemTraBuoc2,
     taoMaDon, laMaDon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
     taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan,
