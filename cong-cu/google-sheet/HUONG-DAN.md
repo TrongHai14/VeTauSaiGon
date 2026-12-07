@@ -124,4 +124,4 @@ Từ 07/12/2026 web nhờ Google Sheet gửi email đơn **trước** (gửi t�
 
 ## Giá ngày lễ (giá đặc biệt)
 
-Mở **https://vetausaigon.vn/quan-ly-gia.html** (trang nội bộ, không có liên kết từ web khách). Nhập Mã quản lý, chọn tàu, khoảng ngày, gõ giá mới cho món cần đổi rồi **Lưu đợt giá**. Khách chọn ngày đó trên trang đặt chỗ thấy ngay giá mới (có dòng báo "áp dụng giá đặc biệt"); phiếu nhập tay cũng tự áp giá này. Xoá đợt ở danh sách bên dưới thì về giá thường. Cũng có thể sửa thẳng tab **Giá đặc biệt** trong Sheet (cột Món ghi đúng "Tên bảng|Tên món", ví dụ `Buffet|Tầng 1`, `Set menu|Queen 2`).
+Mở **https://vetausaigon.vn/quan-ly-gia.html** (trang nội bộ, không có liên kết từ web khách). Nhập Mã quản lý, chọn tàu, khoảng ngày, gõ giá mới cho món cần đổi rồi **Lưu đợt giá**. Khách chọn ngày đó trên trang đặt chỗ thấy ngay giá mới (có dòng báo "áp dụng giá đặc biệt"); phiếu nhập tay cũng tự áp giá này. Xoá đợt ở danh sách bên dưới thì về giá thường. Cũng có thể sửa thẳng tab **Giá đặc biệt** trong Sheet (cột Món ghi đúng "Tên bảng|Tên món", ví dụ `Buffet|Tầng 1`, `Set menu|INDO8`).
