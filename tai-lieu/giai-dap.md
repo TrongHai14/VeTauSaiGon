@@ -165,7 +165,7 @@ Queen và Star cùng một chính sách trẻ em, nên Queen dùng y như Star:
 
 Bỏ các quy định riêng ở mục 7 (tính tuổi theo năm sinh, mốc 01–03/04–09, cảnh báo "2 người lớn chỉ kèm 1 trẻ em" tính trên tổng số trẻ, set menu có tôm càng/cua tính 70%).
 
-## 9. Indochina Queen và Indochina Star – cập nhật 07/12/2026 (thay mục 5, 6, 8 ở những chỗ khác nhau)
+## 9. Indochina Queen và Indochina Star – giá công bố 2027 (CHƯA áp dụng: chỉ áp dụng từ 01/01/2027; web hiện vẫn dùng mục 5, 6, 8)
 
 Nguồn: ảnh trong `Anh tung tau/goc-2027/` (ảnh gốc, không đưa lên web) và ảnh "Quy định áp dụng set menu" của Queen. Web ghi **giá công bố** (không ghi giá lữ hành).
 

@@ -34,7 +34,7 @@
   var TIEU_DE_DON = ['Mã đơn', 'Tàu (mã)', 'Ngày đi', 'Người lớn', 'Trẻ em (tính vé)', 'Bé miễn phí', 'Số chỗ', 'Trạng thái', 'Giữ đến', 'Tạo lúc', 'Họ tên', 'SĐT', 'Ghi chú', 'Số tiền'];
   // SePay: giá người lớn rẻ nhất của từng tàu (lấy từ js/du-lieu-tau.js, npm test báo khi lệch).
   // Đơn có "Số tiền" thấp hơn số người lớn × giá này là bất thường: không tự xác nhận, để Ms Nguyên kiểm tra.
-  var GIA_SAN = { 'indochina-queen': 605000, 'indochina-star': 660000, 'ben-nghe': 469000, 'elite-of-saigon': 1969000, 'saigon-princess': 950000, 'ben-thanh-princess': 950000 };
+  var GIA_SAN = { 'indochina-queen': 562000, 'indochina-star': 616000, 'ben-nghe': 469000, 'elite-of-saigon': 1969000, 'saigon-princess': 950000, 'ben-thanh-princess': 950000 };
   var TIEU_DE_GIAO_DICH = ['Mã SePay', 'Thời gian', 'Ngân hàng', 'Tài khoản', 'Số tiền', 'Nội dung', 'Mã đơn', 'Kết quả'];
   var CD = {
     soCho: 'Số chỗ mỗi ngày', gioGiu: 'Số giờ giữ chỗ chờ chuyển khoản', tinhBe: 'Tính bé miễn phí vào số chỗ',

@@ -47,10 +47,8 @@ test('moi tau co o anh dai dien, thu vien, anh menu cho TUNG mon chon duoc', () 
 test('ten file anh: khong dau, khong khoang trang, .jpg/.png/.mp4, khong trung', () => {
   const ds = tatCaAnh();
   for (const f of ds) assert.match(f, /^anh\/[a-z0-9\-\/]+\.(jpg|jpeg|png|webp|mp4)$/, f);
-  // Logo header và footer được phép dùng chung một file; ảnh thực đơn buffet dùng chung cho các tầng của cùng tàu;
-  // suất trẻ em set menu Queen dùng chung ảnh với suất người lớn cùng loại.
-  const dungChung = (f) => /\/menu\/buffet-\d+\.jpg$/.test(f) || /\/menu\/set-queen-\d\.jpg$/.test(f);
-  const khongLogo = [...new Set(ds.filter(dungChung))].concat(ds.filter((f) => f.indexOf('anh/logo/') !== 0 && !dungChung(f)));
+  // Logo header và footer được phép dùng chung một file; ảnh thực đơn buffet dùng chung cho các tầng của cùng tàu.
+  const khongLogo = [...new Set(ds.filter((f) => /\/menu\/buffet-\d+\.jpg$/.test(f)))].concat(ds.filter((f) => f.indexOf('anh/logo/') !== 0 && !/\/menu\/buffet-\d+\.jpg$/.test(f)));
   assert.strictEqual(new Set(khongLogo).size, khongLogo.length, 'co duong dan bi trung');
 });
 
@@ -80,7 +78,7 @@ test('layAnhTau: anh dai dien dung dau, roi thu vien; khuyen mai lay theo tieu d
 test('trang tau: luoi anh dau trang dung anh tu cau hinh, khong con muc anh rieng', () => {
   const html = ht.taoTrangTau(tau('indochina-queen'), LIEN_HE, '../');
   assert.ok(html.includes('src="../anh/indochina-queen/dai-dien.jpg"'));
-  assert.ok(html.includes('src="../anh/indochina-queen/menu/set-queen-1.jpg"'), 'anh mon Queen 1');
+  assert.ok(html.includes('src="../anh/indochina-queen/menu/set-indo7.jpg"'), 'anh mon INDO7');
   assert.ok(!html.includes('id="hinh-anh"'));
   const the = ht.taoTheTau(tau('ben-nghe'), '');
   assert.ok(the.includes('src="anh/ben-nghe/dai-dien.jpg"') && the.includes('data-nhan="Bến Nghé"'));

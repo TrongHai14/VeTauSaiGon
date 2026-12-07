@@ -1085,7 +1085,7 @@ test('web: giaDacBietCuaNgay doi ten mon sang ma mon dung tau, dung khoang ngay;
   const ds = [
     { dot: 'D1', tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-25', mon: 'Buffet|Tầng 1', gia: 800000 },
     { dot: 'D2', tau: 'indochina-queen', tu: '2099-12-25', den: '2099-12-25', mon: 'Buffet|Tầng 1', gia: 850000 },
-    { dot: 'D1', tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-25', mon: 'Set menu|Queen 2', gia: 990000 },
+    { dot: 'D1', tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-25', mon: 'Set menu|INDO8', gia: 990000 },
     { dot: 'D3', tau: 'indochina-star', tu: '2099-12-24', den: '2099-12-25', mon: 'Buffet|Tầng 1', gia: 1 },
     { dot: 'D4', tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-25', mon: 'Buffet|Không có', gia: 1 }
   ];
@@ -1110,8 +1110,8 @@ test('quan ly gia: kiem tra dot gia, o gia du moi mon cua tau, danh sach thoat H
     const { DANH_SACH_TAU } = require('../js/du-lieu-tau.js');
     const q = DANH_SACH_TAU.find((t) => t.slug === 'indochina-queen');
     const html = ql.taoOGiaLe(q);
-    assert.strictEqual((html.match(/data-mon="/g) || []).length, 13);
-    assert.ok(html.includes('data-mon="Set menu|Queen 5"'));
+    assert.strictEqual((html.match(/data-mon="/g) || []).length, 14);
+    assert.ok(html.includes('data-mon="Set menu|INDO17"'));
     const kt = (v) => ql.kiemTraDotGia(Object.assign({ ma: 'm', tau: 'indochina-queen', tu: '2099-12-24', den: '', ghiChu: '', gia: { 'Buffet|Tầng 1': '800000' } }, v), '2026-12-07');
     assert.deepStrictEqual(kt({}).loi, {});
     assert.deepStrictEqual(kt({}).duLieu.gia, { 'Buffet|Tầng 1': 800000 });

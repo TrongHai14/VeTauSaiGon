@@ -34,14 +34,14 @@ test('gio chay', () => {
 });
 test('gia khop giai-dap.md: Star, Queen, Ben Nghe', () => {
   assert.deepStrictEqual(tau('indochina-star').bangGia.map((b) => b.tieuDe), ['Buffet']);
-  assert.deepStrictEqual(bang(tau('indochina-star'), 'Buffet').dong.map((d) => d.gia), [660000, 770000]);
-  assert.deepStrictEqual(bang(tau('indochina-queen'), 'Buffet').dong.map((d) => d.gia), [605000, 660000, 715000]);
+  assert.deepStrictEqual(bang(tau('indochina-star'), 'Buffet').dong.map((d) => d.gia), [616000, 670000]);
+  assert.deepStrictEqual(bang(tau('indochina-queen'), 'Buffet').dong.map((d) => d.gia), [562000, 616000, 670000]);
   const sm = bang(tau('indochina-queen'), 'Set menu');
-  // Set menu Queen 1–5 theo ảnh công bố 07/12/2026; suất trẻ em 5–9 tuổi = 70% giá người lớn.
-  const nguoiLon = sm.dong.filter((d) => !/Trẻ em/.test(d.ten));
-  assert.deepStrictEqual(nguoiLon.map((d) => [d.ten, d.gia]), [['Queen 1', 650000], ['Queen 2', 850000], ['Queen 3', 1100000], ['Queen 4', 1300000], ['Queen 5', 1500000]]);
-  for (const d of nguoiLon) assert.strictEqual(sm.dong.find((x) => x.ten === d.ten + ' – Trẻ em 5–9 tuổi (70%)').gia, Math.round(d.gia * 0.7));
-  assert.strictEqual(tau('indochina-queen').phuThuSetMotKhach, 100000);
+  assert.deepStrictEqual(sm.dong.map((d) => d.ten), ['INDO7', 'INDO8', 'INDO9', 'INDO10', 'INDO11', 'INDO12', 'INDO13', 'INDO14', 'INDO15', 'INDO16', 'INDO17']);
+  assert.deepStrictEqual(sm.dong.map((d) => d.gia), [723600, 723600, 831600, 831600, 939600, 939600, 1047600, 1047600, 1209600, 1425600, 1641600]);
+  assert.strictEqual(sm.ghiChu, 'Set menu chỉ phục vụ ở tầng 3 (sảnh VIP).');
+  // Queen dùng chung chính sách trẻ em với Star (yêu cầu 19/10/2026).
+  assert.deepStrictEqual(tau('indochina-queen').chinhSachTreEm, tau('indochina-star').chinhSachTreEm);
   assert.deepStrictEqual(bang(tau('ben-nghe'), 'Buffet').dong.map((d) => d.gia), [733320]);
   assert.ok(bang(tau('ben-nghe'), 'Buffet').ghiChu.includes('Đã bao gồm VAT và vé lên tàu, chưa bao gồm nước uống.'));
 });

@@ -18,14 +18,14 @@ test('gia rieng thay gia bang dung mon, tre 50% tinh theo gia rieng; bang gia go
   const tt = dc.tomTatDon(don({ giaRieng: { '0:0': 700000 } }), tau('indochina-queen'), GIA_TRE_EM);
   assert.deepStrictEqual(tt.dong.map((d) => [d.gia, d.soLuong]), [[700000, 2], [350000, 1]]);
   assert.strictEqual(tt.tong, 1750000);
-  assert.strictEqual(tau('indochina-queen').bangGia[0].dong[0].gia, 605000, 'khong sua du lieu goc');
+  assert.strictEqual(tau('indochina-queen').bangGia[0].dong[0].gia, 562000, 'khong sua du lieu goc');
   const sm = dc.tomTatDon(don({ loai: 'setMenu', mon: { '1:1': 2 }, giaRieng: { '1:1': 900000, '0:0': 1 } }), tau('indochina-queen'), GIA_TRE_EM);
   assert.strictEqual(sm.tong, 1800000);
 });
 
 test('dong them: cong vao tong, gia am la giam gia, dong sai bi bo; gia rieng rac bi bo', () => {
   const tt = dc.tomTatDon(don({ dongThem: [{ ten: 'Đặt thêm 2 khách', gia: 605000, soLuong: 2 }, { ten: 'Giảm giá', gia: -50000 }, { ten: '', gia: 1 }, { ten: 'x', gia: 1.5 }] }), tau('indochina-queen'), GIA_TRE_EM);
-  assert.strictEqual(tt.tong, 605000 * 2 + 302500 + 1210000 - 50000);
+  assert.strictEqual(tt.tong, 562000 * 2 + 281000 + 1210000 - 50000);
   assert.strictEqual(tt.dong.filter((d) => d.dongThem).length, 2);
   assert.deepStrictEqual(dc.chuanGiaRieng({ '0:0': -5, '0:1': 'abc', 'x': 5, '0:2': 1e10, '1:0': 650000 }), { '1:0': 650000 });
   assert.deepStrictEqual(dc.chuanGiaRieng(null), {});

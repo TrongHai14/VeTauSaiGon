@@ -217,10 +217,10 @@ test('dat cho: trang dat-cho.js co doi tau thi bo chon ngay het cho (hanh vi tro
 // ---------- Queen = Star ----------
 test('Queen: chinh sach tre em tren trang tau, o dem, tinh tien giong Star', () => {
   const q = tau('indochina-queen'); const s = tau('indochina-star');
-  // Từ 07/12/2026 Queen có thêm quy định set menu riêng; phần buffet vẫn giống Star.
+  assert.deepStrictEqual(q.chinhSachTreEm, s.chinhSachTreEm);
   assert.deepStrictEqual(GIA_TRE_EM['indochina-queen'].buffet, GIA_TRE_EM['indochina-star'].buffet);
   const mucTre = (t) => { const h = ht.taoTrangTau(t, LIEN_HE, '../'); const i = h.indexOf('id="tre-em"'); return h.slice(i, h.indexOf('</section>', i)).replace(/\s+/g, ' '); };
-  assert.ok(mucTre(q).includes('0-4 tuổi') && mucTre(q).includes('5-9 tuổi'));
+  assert.strictEqual(mucTre(q).replace(/Queen/g, 'X'), mucTre(s).replace(/Star/g, 'X'));
   // Tinh tien buffet: cung so luong tre cho cung ket qua tre em (chi gia ve khac).
   const don = (slug) => ({ slugTau: slug, ngay: '2999-06-20', loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEm50: 1, treEmMienPhi: 1, mon: {} });
   const tq = dc.tomTatDon(don('indochina-queen'), q, GIA_TRE_EM);
@@ -233,22 +233,23 @@ test('Queen: chinh sach tre em tren trang tau, o dem, tinh tien giong Star', () 
   assert.ok(!GIA_TRE_EM['indochina-queen'].buffet.canhBaoTongTre && !GIA_TRE_EM['indochina-queen'].canhBaoTongTre);
 });
 
-test('Queen: khach khong thay chu nam sinh, 01-03, 04-09, canh bao tong tre o bat ky trang nao (70% nay la gia set menu tre em moi)', () => {
+test('Queen: khach khong thay chu nam sinh, 01-03, 04-09, 70%, canh bao tong tre o bat ky trang nao', () => {
   const trang = ['index.html', 'faq.html', 'chinh-sach.html', 'dat-cho.html', 'tau/indochina-queen.html'];
   for (const f of trang) {
     const chu = chuHienThi(doc(f));
     assert.ok(!/năm sinh/i.test(chu), f + ' nam sinh');
     assert.ok(!/01\s*[–-]\s*03/.test(chu) && !/04\s*[–-]\s*09/.test(chu), f + ' moc cu');
+    assert.ok(!/70\s*%/.test(chu), f + ' 70%');
     assert.ok(!/2 người lớn chỉ được kèm 1 trẻ em/.test(chu), f + ' canh bao tong tre');
   }
   // Trang sinh ra tu ma nguon
   const h = ht.taoTrangTau(tau('indochina-queen'), LIEN_HE, '../');
-  assert.ok(!/năm sinh|01–03|04–09/.test(chuHienThi(h)));
+  assert.ok(!/năm sinh|01–03|04–09|70%/.test(chuHienThi(h)));
   // Tin nhan / canh bao cho don Queen khong nhac nam sinh
   const q = tau('indochina-queen');
   const g = JSON.stringify(GIA_TRE_EM['indochina-queen']);
-  assert.ok(!/năm sinh|01–03|04–09|canhBaoTongTre/.test(g));
-  assert.ok(!/năm sinh|01–03|04–09/.test(JSON.stringify(q.chinhSachTreEm)));
+  assert.ok(!/năm sinh|01–03|04–09|70%|canhBaoTongTre/.test(g));
+  assert.ok(!/năm sinh|01–03|04–09|70%/.test(JSON.stringify(q.chinhSachTreEm)));
 });
 
 test('Queen: FAQ va trang chinh sach co muc tre em Queen trung noi dung voi Star', () => {

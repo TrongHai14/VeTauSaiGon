@@ -7,9 +7,9 @@ const { DANH_SACH_TAU, LIEN_HE } = require('../js/du-lieu-tau.js');
 const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
 
 test('dinhDangGia: duong chay thuan loi va gia tri khong hop le', () => {
-  assert.strictEqual(ht.dinhDangGia(660000), '660.000 VND');
+  assert.strictEqual(ht.dinhDangGia(616000), '616.000 VND');
   assert.strictEqual(ht.dinhDangGia(1047600), '1.047.600 VND');
-  for (const x of [0, -1, 1.5, NaN, null, '660000']) assert.strictEqual(ht.dinhDangGia(x), '');
+  for (const x of [0, -1, 1.5, NaN, null, '616000']) assert.strictEqual(ht.dinhDangGia(x), '');
 });
 
 test('escapeHtml', () => {
@@ -18,7 +18,7 @@ test('escapeHtml', () => {
 });
 
 test('giaThapNhat: bo bang phu thu va suat tre em', () => {
-  assert.strictEqual(ht.giaThapNhat(tau('indochina-queen')), 605000);
+  assert.strictEqual(ht.giaThapNhat(tau('indochina-queen')), 562000);
   assert.strictEqual(ht.giaThapNhat(tau('saigon-princess')), 950000, 'khong lay 850.000 cua menu tre em');
   assert.strictEqual(ht.giaThapNhat(tau('elite-of-saigon')), 1969000, 'khong lay Menu Tre em 1.749.000 hay phu thu 490.000');
 });
@@ -29,7 +29,7 @@ test('layLoaiBang va layThucDonTheoLoai tach Buffet / Set menu', () => {
   assert.strictEqual(ht.layLoaiBang('Set chill – Tầng 3 (sân thượng)'), 'khac');
   const q = ht.layThucDonTheoLoai(tau('indochina-queen'));
   assert.strictEqual(q.buffet[0].dong.length, 3);
-  assert.strictEqual(q.setMenu[0].dong.length, 10);
+  assert.strictEqual(q.setMenu[0].dong.length, 11);
   const p = ht.layThucDonTheoLoai(tau('saigon-princess'));
   assert.strictEqual(p.buffet.length, 0);
   assert.strictEqual(p.setMenu[0].dong.length, 20);
@@ -38,15 +38,15 @@ test('layLoaiBang va layThucDonTheoLoai tach Buffet / Set menu', () => {
 });
 
 test('layAnhMon: doc anh tung mon tu CAU_HINH.anhThucDon', () => {
-  const cu = CAU_HINH.anhThucDon['indochina-queen']['Set menu']['Queen 1'];
-  CAU_HINH.anhThucDon['indochina-queen']['Set menu']['Queen 1'] = ['anh/indochina-queen/menu-05.jpg', ''];
+  const cu = CAU_HINH.anhThucDon['indochina-queen']['Set menu'].INDO7;
+  CAU_HINH.anhThucDon['indochina-queen']['Set menu'].INDO7 = ['anh/indochina-queen/menu-05.jpg', ''];
   try {
-    const anh = ht.layAnhMon(tau('indochina-queen'), 'Set menu', 'Queen 1');
+    const anh = ht.layAnhMon(tau('indochina-queen'), 'Set menu', 'INDO7');
     assert.deepStrictEqual(anh.map((a) => a.src), ['anh/indochina-queen/menu-05.jpg'], 'bo duong dan rong');
     const html = ht.taoTrangTau(tau('indochina-queen'), LIEN_HE, '../');
     assert.ok(html.includes('src="../anh/indochina-queen/menu-05.jpg"'), 'anh nho canh ten mon');
   } finally {
-    CAU_HINH.anhThucDon['indochina-queen']['Set menu']['Queen 1'] = cu;
+    CAU_HINH.anhThucDon['indochina-queen']['Set menu'].INDO7 = cu;
   }
   assert.deepStrictEqual(ht.layAnhMon(tau('indochina-queen'), 'Set menu', 'KHONG-CO'), []);
 });
@@ -54,7 +54,7 @@ test('layAnhMon: doc anh tung mon tu CAU_HINH.anhThucDon', () => {
 test('taoTrangTau: hai tab Buffet / Set menu, moi mon co Xem menu va nut Dat dung loai', () => {
   const html = ht.taoTrangTau(tau('indochina-queen'), LIEN_HE, '../');
   assert.ok(html.includes('data-tab-loai="buffet"') && html.includes('data-tab-loai="setMenu"'));
-  assert.strictEqual((html.match(/class="nut-xem-menu"/g) || []).length, 13);
+  assert.strictEqual((html.match(/class="nut-xem-menu"/g) || []).length, 14);
   assert.ok(html.includes('href="../dat-cho.html?tau=indochina-queen&amp;loai=buffet&amp;menu=0%3A0"'));
   assert.ok(html.includes('href="../dat-cho.html?tau=indochina-queen&amp;loai=setMenu&amp;menu=1%3A0"'));
 });
@@ -90,7 +90,7 @@ test('taoTrangTau chay duoc cho ca 6 tau', () => {
 test('taoTheTau: nhan loai, gia, Ben Nghe ghi 2 muc gia', () => {
   const the = ht.taoTheTau(tau('indochina-queen'), '');
   assert.ok(the.includes('data-loai="Buffet|Set menu"'));
-  assert.ok(the.includes('605.000 VND'));
+  assert.ok(the.includes('562.000 VND'));
   assert.ok(ht.taoTheTau(tau('ben-nghe'), '').includes('Set menu từ 469.000đ · Buffet 733.320đ'));
 });
 

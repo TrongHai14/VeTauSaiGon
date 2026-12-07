@@ -20,16 +20,6 @@ var CHINH_SACH_TRE_EM_INDOCHINA = [
   'Từ 10 tuổi (trên 1,3m): tính vé người lớn.'
 ];
 
-// Indochina Queen (cập nhật 07/12/2026): buffet giữ như Star; set menu theo "Quy định áp dụng set menu" của tàu.
-var CHINH_SACH_TRE_EM_QUEEN = [
-  'Buffet – trẻ em từ 0-4 tuổi (dưới 1m): miễn phí.',
-  'Buffet – trẻ em từ 5-9 tuổi (từ 1m đến dưới 1,3m): tính 50% giá người lớn.',
-  'Set menu – trẻ em dưới 05 tuổi: miễn phí vé lên tàu.',
-  'Set menu – trẻ em từ 05 đến 09 tuổi: áp dụng 70% giá người lớn.',
-  'Từ 10 tuổi trở lên: áp dụng 100% giá người lớn.',
-  'Vé và suất ăn trẻ em (nếu có) phải được đăng ký và thanh toán cùng thời điểm xác nhận đặt dịch vụ.'
-];
-
 var DANH_SACH_TAU = [
   {
     slug: 'indochina-queen',
@@ -45,52 +35,51 @@ var DANH_SACH_TAU = [
       { nhan: 'Bố trí', giaTri: 'Tầng trệt 120 khách, tầng giữa 220 khách, tầng 3 ngoài trời 190 khách và phòng VIP 70 khách' },
       { nhan: 'Phù hợp', giaTri: 'Ăn tối, sinh nhật, kỷ niệm, hẹn hò, cầu hôn, họp mặt gia đình, tiếp khách, tiệc công ty, YEP (tiệc tất niên), gala dinner, hội nghị' }
     ],
-    noiBat: ['Buffet không giới hạn ở 3 tầng', 'Sảnh VIP với 5 set menu Queen 1 – Queen 5', 'Nhạc dân tộc, nhạc Philippines, múa dân tộc và Belly Dance'],
-    gioChay: { donKhach: '18h00', khoiHanh: '19h45', capBen: '21h15', ghiChu: 'Khai tiệc lúc 18h45. Đi thẳng vào cổng Cảng, rẽ tay phải 100m là tới tàu Indochina Queen.' },
+    noiBat: ['Buffet không giới hạn ở 3 tầng', 'Sảnh VIP tầng 3 với 11 set menu', 'Nhạc dân tộc, nhạc Philippines và múa dân tộc'],
+    gioChay: { donKhach: '18h00', khoiHanh: '19h45', capBen: '21h15', ghiChu: null },
     diaChi: DIA_CHI_MAC_DINH,
     loTrinh: [
-      'Cảng Sài Gòn', 'Bến Nhà Rồng', 'Cầu Đi Bộ Quận 1', 'Cầu Tân Thuận (Quận 7)', 'Quay lại trả khách tại Cảng Sài Gòn'
+      'Cảng Sài Gòn', 'Bến Nhà Rồng', 'Bến Bạch Đằng', 'Cầu Ba Son',
+      'Cầu Tân Thuận (Quận 7)', 'Quay lại Cảng Sài Gòn (nơi đón khách) để trả khách'
     ],
     bangGia: [
       {
         tieuDe: 'Buffet',
-        ghiChu: 'Tiệc buffet không giới hạn. Giá công bố năm 2027, đã bao gồm VAT, chưa bao gồm nước uống và các chi phí phát sinh ngoài chương trình. Sảnh VIP phục vụ set menu.',
+        ghiChu: 'Tiệc buffet không giới hạn, giá đã bao gồm VAT.',
         dong: [
-          { ten: 'Tầng 1', tenPhu: null, gia: 605000 },
-          { ten: 'Tầng 2', tenPhu: null, gia: 660000 },
-          { ten: 'Tầng 3', tenPhu: null, gia: 715000 }
+          { ten: 'Tầng 1', tenPhu: null, gia: 562000 },
+          { ten: 'Tầng 2', tenPhu: null, gia: 616000 },
+          { ten: 'Tầng 3', tenPhu: null, gia: 670000 }
         ]
       },
       {
         tieuDe: 'Set menu',
-        ghiChu: 'Set menu phục vụ ở sảnh VIP. Giá công bố, đã bao gồm VAT. Trẻ 5–9 tuổi chọn suất “Trẻ em” (70% giá người lớn). Mỗi đoàn chọn thống nhất 01 loại set menu.',
+        ghiChu: 'Set menu chỉ phục vụ ở tầng 3 (sảnh VIP).',
         dong: [
-          { ten: 'Queen 1', tenPhu: null, gia: 650000 },
-          { ten: 'Queen 2', tenPhu: null, gia: 850000 },
-          { ten: 'Queen 3', tenPhu: null, gia: 1100000 },
-          { ten: 'Queen 4', tenPhu: null, gia: 1300000 },
-          { ten: 'Queen 5', tenPhu: null, gia: 1500000 },
-          { ten: 'Queen 1 – Trẻ em 5–9 tuổi (70%)', tenPhu: null, gia: 455000 },
-          { ten: 'Queen 2 – Trẻ em 5–9 tuổi (70%)', tenPhu: null, gia: 595000 },
-          { ten: 'Queen 3 – Trẻ em 5–9 tuổi (70%)', tenPhu: null, gia: 770000 },
-          { ten: 'Queen 4 – Trẻ em 5–9 tuổi (70%)', tenPhu: null, gia: 910000 },
-          { ten: 'Queen 5 – Trẻ em 5–9 tuổi (70%)', tenPhu: null, gia: 1050000 }
+          { ten: 'INDO7', tenPhu: null, gia: 723600 },
+          { ten: 'INDO8', tenPhu: null, gia: 723600 },
+          { ten: 'INDO9', tenPhu: null, gia: 831600 },
+          { ten: 'INDO10', tenPhu: null, gia: 831600 },
+          { ten: 'INDO11', tenPhu: null, gia: 939600 },
+          { ten: 'INDO12', tenPhu: null, gia: 939600 },
+          { ten: 'INDO13', tenPhu: null, gia: 1047600 },
+          { ten: 'INDO14', tenPhu: null, gia: 1047600 },
+          { ten: 'INDO15', tenPhu: null, gia: 1209600 },
+          { ten: 'INDO16', tenPhu: null, gia: 1425600 },
+          { ten: 'INDO17', tenPhu: null, gia: 1641600 }
         ]
       }
     ],
-    // Quy định set menu riêng của Queen (ảnh "Quy định áp dụng set menu"): web tự cộng phụ thu đặt 1 khách và bắt cùng 1 loại set cho cả đoàn.
-    phuThuSetMotKhach: 100000,
-    motLoaiSetMoiDoan: true,
     khuyenMai: [
       {
         tieuDe: 'Gói trang trí cơ bản',
         noiDung: 'Tặng kèm gói trang trí cơ bản đối với tiệc sinh nhật và kỷ niệm.'
       }
     ],
-    chinhSachTreEm: CHINH_SACH_TRE_EM_QUEEN,
+    chinhSachTreEm: CHINH_SACH_TRE_EM_INDOCHINA,
     giaiTri: [
-      'Sảnh tầng 1 và sảnh VIP: nhạc dân tộc, 01 bài múa dân tộc và 01 bài múa Belly Dance (biểu diễn từ 30-45 phút).',
-      'Sảnh tầng 2 và tầng 3: nhạc Philippines, 01 bài múa dân tộc và 01 bài múa Belly Dance (biểu diễn từ 30-45 phút).',
+      'Sảnh tầng 1 và sảnh VIP: nhạc dân tộc và 02 bài múa dân tộc (biểu diễn từ 30-45 phút).',
+      'Sảnh tầng 2 và tầng 3: nhạc Philippines và 02 bài múa dân tộc (biểu diễn từ 30-45 phút).',
       'Ban nhạc có thể thay đổi tùy theo tình hình thực tế.'
     ]
   },
@@ -108,17 +97,17 @@ var DANH_SACH_TAU = [
       { nhan: 'Điểm nổi bật', giaTri: 'Sân thượng nhìn 360° ra sông Sài Gòn' },
       { nhan: 'Phù hợp', giaTri: 'Ăn tối, sinh nhật, kỷ niệm, hẹn hò, cầu hôn, họp mặt gia đình, tiếp khách, tiệc công ty, YEP (tiệc tất niên), gala dinner, hội nghị' }
     ],
-    noiBat: ['Buffet ở tầng 1 và tầng 2, tầng thượng ngắm cảnh', 'Nhạc dân tộc và 02 bài múa dân tộc ở tầng 1 và tầng 2', 'Ngắm Cầu Ba Son, Landmark 81 về đêm'],
-    gioChay: { donKhach: '18h00', khoiHanh: '19h45', capBen: '21h15', ghiChu: 'Khai tiệc lúc 18h45. Đi thẳng vào cổng Cảng, rẽ tay phải 100m là tới tàu Indochina Star.' },
+    noiBat: ['Buffet ở tầng 1 và tầng 2, tầng thượng ngắm cảnh', 'Nhạc, múa dân tộc và nhạc Philippines trên boong', 'Ngắm cầu Thủ Thiêm, Landmark 81 về đêm'],
+    gioChay: { donKhach: '18h00', khoiHanh: '19h45', capBen: '21h15', ghiChu: null },
     diaChi: DIA_CHI_MAC_DINH,
-    loTrinh: ['Cảng Sài Gòn', 'Bến Nhà Rồng', 'Bến Bạch Đằng', 'Cầu Ba Son', 'Landmark 81', 'Quay lại Cảng Sài Gòn'],
+    loTrinh: ['Cảng Sài Gòn', 'Cầu Thủ Thiêm', 'Landmark 81', 'Cầu Sài Gòn'],
     bangGia: [
       {
         tieuDe: 'Buffet',
-        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT, chưa bao gồm nước uống và các chi phí phát sinh ngoài chương trình. Tầng 3 là tầng thượng để khách ngắm cảnh khi lên tàu.',
+        ghiChu: 'Giá đã bao gồm VAT. Tầng 3 là tầng thượng để khách ngắm cảnh khi lên tàu.',
         dong: [
-          { ten: 'Tầng 1', tenPhu: null, gia: 660000 },
-          { ten: 'Tầng 2', tenPhu: null, gia: 770000 }
+          { ten: 'Tầng 1', tenPhu: null, gia: 616000 },
+          { ten: 'Tầng 2', tenPhu: null, gia: 670000 }
         ]
       }
     ],
@@ -130,8 +119,9 @@ var DANH_SACH_TAU = [
     ],
     chinhSachTreEm: CHINH_SACH_TRE_EM_INDOCHINA,
     giaiTri: [
-      'Sảnh tầng 1 và tầng 2: nhạc dân tộc và 02 bài múa dân tộc (biểu diễn từ 30-45 phút).',
-      'Ban nhạc có thể thay đổi tùy theo tình hình thực tế.'
+      'Tầng 1: nhạc dân tộc và 2 bài múa dân tộc.',
+      'Tầng 2: nhạc dân tộc và 2 bài múa dân tộc.',
+      'Boong tàu: nhạc Philippines sôi động.'
     ]
   },
   {
@@ -414,9 +404,9 @@ var GIA_TRE_EM = {
     setMenu: { mienPhi: 'Dưới 4 tuổi, không đặt suất ăn', nuaGia: null, ghiChu: 'Trẻ 4–8 tuổi tính ½ suất, từ 9 tuổi tính 1 suất: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.' }
   },
   'indochina-queen': {
-    // Buffet giống Indochina Star; set menu theo quy định riêng của Queen.
+    // Giống Indochina Star.
     buffet: { mienPhi: '0–4 tuổi (dưới 1m)', nuaGia: '5–9 tuổi (1m – dưới 1,3m)', ghiChu: 'Từ 10 tuổi (trên 1,3m) tính như người lớn.' },
-    setMenu: { mienPhi: 'Dưới 05 tuổi', nuaGia: null, ghiChu: 'Trẻ 05–09 tuổi: chọn suất “Trẻ em” của đúng loại set đoàn đã chọn (70% giá người lớn). Từ 10 tuổi tính 100% giá người lớn.' }
+    setMenu: { mienPhi: '0–4 tuổi (dưới 1m)', nuaGia: null, ghiChu: 'Trẻ 5–9 tuổi (1m – dưới 1,3m) dùng set menu tính 50% giá set: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá. Từ 10 tuổi (trên 1,3m) tính như người lớn.' }
   },
   'elite-of-saigon': {
     buffet: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn)', nuaGia: '4 – dưới 11 tuổi', ghiChu: null },
@@ -464,31 +454,6 @@ var CHINH_SACH_CHUNG = [
         'Vé đã thanh toán không được hoàn tiền.',
         'Quý khách vui lòng kiểm tra kỹ ngày đi, số khách và thực đơn trước khi chuyển khoản.',
         'Trường hợp tàu báo hết chỗ ngày đã chọn, Nguyên Nguyên Travel hoàn 100% số tiền hoặc đổi sang ngày khác theo lựa chọn của quý khách.'
-      ] }
-    ]
-  },
-  {
-    // Chỉ Indochina Queen (ảnh "Quy định áp dụng set menu – điều kiện đặt bàn & chính sách phụ thu").
-    id: 'set-menu-queen', tieuDe: 'Quy định set menu, điều kiện đặt bàn & phụ thu', chiApDung: ['indochina-queen'],
-    nhom: [
-      { tieuDe: 'Món lẩu', dong: [
-        'Các set menu có món lẩu chỉ áp dụng cho nhóm từ 04 khách trở lên.',
-        'Nhóm dưới 04 khách: món lẩu được thay bằng một trong các món mì xào hải sản, mì xào bò hoặc cơm chiên hải sản.',
-        'Khách muốn giữ nguyên món lẩu: phụ thu 45.000 VND/khách (ghi ở ô Ghi chú, Ms Nguyên sẽ báo lại).'
-      ] },
-      { tieuDe: 'Giá trẻ em (set menu)', dong: [
-        'Dưới 05 tuổi: miễn phí vé lên tàu.',
-        'Từ 05 đến 09 tuổi: 70% giá người lớn.',
-        'Từ 10 tuổi trở lên: 100% giá người lớn.',
-        'Vé và suất ăn trẻ em (nếu có) phải được đăng ký và thanh toán cùng lúc xác nhận đặt dịch vụ.'
-      ] },
-      { tieuDe: 'Đặt set menu cho 01 khách', dong: [
-        'Đặt set menu cho 01 khách: phụ thu 100.000 VND/suất (web tự cộng vào tổng tiền).',
-        'Các món phục vụ nguyên con sẽ được nhà hàng đổi thành phi lê cá cho phù hợp khẩu phần.'
-      ] },
-      { tieuDe: 'Chọn set menu theo đoàn', dong: [
-        'Mỗi đoàn vui lòng chọn thống nhất 01 loại set menu cho toàn bộ thành viên, để bảo đảm chất lượng món ăn và thời gian phục vụ.',
-        'Quý khách vui lòng xác nhận số khách, số trẻ em và loại set menu trước khi đặt để nhà hàng chuẩn bị chu đáo.'
       ] }
     ]
   },
