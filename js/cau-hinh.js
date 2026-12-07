@@ -26,6 +26,12 @@ var CAU_HINH = {
 
   // Lịch còn chỗ online (Google Sheet + Apps Script, xem cong-cu/google-sheet/HUONG-DAN.md).
   // url: link Web App dạng https://script.google.com/macros/s/.../exec. Để trống = chỉ dùng js/lich-cho-du-lieu.js.
+  // Bản demo (trang demo riêng): link Web App để đọc bản sửa từ trang chinh-sua.html. Web thật để trống.
+  // cong-cu/dua-len-demo.js tự điền link khi dựng bản demo.
+  duLieuDemo: {
+    url: ''
+  },
+
   lichChoOnline: {
     url: 'https://script.google.com/macros/s/AKfycbxgt0ur7XA9E45K_7q8WmKNUyCie5NBSk2KbxYADc9NUEZwd3I9TONEIOeMq2C4dpKPjg/exec'
   },

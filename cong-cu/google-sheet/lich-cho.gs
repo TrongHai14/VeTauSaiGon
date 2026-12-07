@@ -14,7 +14,7 @@
    * Khách trên web chỉ thấy ngày "còn chỗ" hoặc "hết chỗ", không thấy con số.
    */
   
-  var TAB = { caiDat: 'Cài đặt', hetCho: 'Ngày hết chỗ', soCho: 'Số chỗ riêng', don: 'Đơn giữ chỗ', tongHop: 'Tổng hợp', giaoDich: 'Giao dịch SePay', giaDB: 'Giá đặc biệt' };
+  var TAB = { caiDat: 'Cài đặt', hetCho: 'Ngày hết chỗ', soCho: 'Số chỗ riêng', don: 'Đơn giữ chỗ', tongHop: 'Tổng hợp', giaoDich: 'Giao dịch SePay', giaDB: 'Giá đặc biệt', banSua: 'Bản sửa (demo)' };
   // Tab "Giá đặc biệt" (giá ngày lễ): mỗi dòng 1 món của 1 đợt. Món ghi "Tên bảng|Tên món" đúng như trên web, vd "Buffet|Tầng 1".
   var TIEU_DE_GIA_DB = ['Đợt', 'Tàu (mã)', 'Từ ngày', 'Đến ngày', 'Món', 'Giá', 'Ghi chú', 'Tạo lúc'];
   var TT = { giu: 'Giữ chỗ', choXN: 'Chờ xác nhận', daTT: 'Đã thanh toán', huy: 'Hủy', hetHan: 'Hết hạn' };
@@ -142,6 +142,7 @@
       if (p.action === 'trangThai') return traJson(trangThaiDon(p.maDon));
       if (p.action === 'trangThaiNhieu') return traJson(trangThaiNhieuDon(p.maDon));
       if (p.action === 'giaDacBiet') return traJson(docGiaDacBiet(true));
+      if (p.action === 'banSua') return traJson(docBanSua());
       return traJson({ ok: false, loi: 'action' });
     } catch (loi) {
       return traJson({ ok: false, loi: 'may-chu' });
@@ -168,6 +169,8 @@
       if (duLieu.action === 'email') return traJson(guiEmailDuPhong(duLieu));
       if (duLieu.action === 'luuGiaDacBiet') return traJson(luuGiaDacBiet(duLieu));
       if (duLieu.action === 'xoaGiaDacBiet') return traJson(xoaGiaDacBiet(duLieu));
+      if (duLieu.action === 'luuBanSua') return traJson(luuBanSua(duLieu));
+      if (duLieu.action === 'taiAnhSua') return traJson(taiAnhSua(duLieu));
       return traJson({ ok: false, loi: 'action' });
     } catch (loi) {
       // Email dự phòng lỗi (thường do chưa cấp quyền gửi email): báo kèm lý do để biết cách sửa.
@@ -782,6 +785,63 @@
     tab.getRange(dong.length + 2, 1).setValue('Tạo lúc ' + Utilities.formatDate(new Date(), MUI_GIO, 'dd/MM/yyyy HH:mm') +
       '. Khách và đơn chỉ tính trạng thái "Đã thanh toán", theo ngày đi. Tab này không tự đổi; tạo lại bằng menu Vé Tàu > Báo cáo tháng.');
     return dong;
+  }
+
+  /* ---------- Bản sửa giá, menu, chính sách (trang chinh-sua.html trên BẢN DEMO) ---------- */
+  // Tab "Bản sửa (demo)": mỗi tàu 1 dòng, cột B là bản sửa dạng JSON (không sửa tay). Chỉ bản demo đọc tab này;
+  // web thật chỉ đổi khi anh Hải chạy cong-cu/lay-ban-sua.js rồi push.
+  // GET ?action=banSua → { ok: true, duLieu: { <mã tàu>: {...} } }
+  function docBanSua() {
+    var tab = SpreadsheetApp.getActive().getSheetByName(TAB.banSua);
+    var ra = {};
+    if (tab && tab.getLastRow() > 1) {
+      tab.getRange(2, 1, tab.getLastRow() - 1, 2).getValues().forEach(function (r) {
+        var slug = String(r[0]).trim();
+        if (DS_TAU.indexOf(slug) === -1 || !r[1]) return;
+        try { ra[slug] = JSON.parse(String(r[1])); } catch (loi) { /* dòng hỏng: bỏ qua */ }
+      });
+    }
+    return { ok: true, duLieu: ra };
+  }
+  // POST { action: 'luuBanSua', ma, tau, duLieu }  (duLieu null = bỏ bản sửa của tàu đó)
+  function luuBanSua(d) {
+    var bang = docBang();
+    if (!bang.caiDat[CD.ma] || String(d.ma || '') !== String(bang.caiDat[CD.ma])) return { ok: false, loi: 'ma' };
+    var tau = String(d.tau || '');
+    if (DS_TAU.indexOf(tau) === -1) return { ok: false, loi: 'du-lieu' };
+    var json = d.duLieu === null ? '' : JSON.stringify(d.duLieu || null);
+    if (d.duLieu !== null && (!d.duLieu || typeof d.duLieu !== 'object' || Array.isArray(d.duLieu))) return { ok: false, loi: 'du-lieu' };
+    if (json.length > 45000) return { ok: false, loi: 'qua-dai' };
+    var tab = layTab(TAB.banSua);
+    if (tab.getLastRow() < 1) {
+      tab.getRange(1, 1, 1, 3).setValues([['Tàu (mã)', 'Bản sửa (JSON – sửa bằng trang chinh-sua.html, không sửa tay)', 'Sửa lúc']]).setFontWeight('bold');
+      tab.setFrozenRows(1);
+    }
+    var dong = 0;
+    if (tab.getLastRow() > 1) {
+      var ma = tab.getRange(2, 1, tab.getLastRow() - 1, 1).getValues();
+      for (var i = 0; i < ma.length; i++) if (String(ma[i][0]).trim() === tau) { dong = i + 2; break; }
+    }
+    if (!json) { if (dong) tab.deleteRow(dong); return { ok: true }; }
+    if (dong) tab.getRange(dong, 1, 1, 3).setValues([[tau, json, new Date()]]);
+    else tab.appendRow([tau, json, new Date()]);
+    return { ok: true };
+  }
+  // POST { action: 'taiAnhSua', ma, tau, ten, duLieu: <JPEG base64> } → { ok, url } (ảnh lưu trong Google Drive, ai có link đều xem được)
+  function taiAnhSua(d) {
+    var bang = docBang();
+    if (!bang.caiDat[CD.ma] || String(d.ma || '') !== String(bang.caiDat[CD.ma])) return { ok: false, loi: 'ma' };
+    var tau = String(d.tau || '');
+    if (DS_TAU.indexOf(tau) === -1 || typeof d.duLieu !== 'string' || d.duLieu.length > 4000000 || !/^[A-Za-z0-9+\/=]+$/.test(d.duLieu)) return { ok: false, loi: 'du-lieu' };
+    var bytes = Utilities.base64Decode(d.duLieu);
+    if (bytes.length < 3 || (bytes[0] & 255) !== 0xFF || (bytes[1] & 255) !== 0xD8) return { ok: false, loi: 'du-lieu' };
+    var ten = tau + '-' + String(d.ten || 'mon').replace(/[^\w\-À-ỹ ]+/g, '').slice(0, 60) + '-' + Utilities.formatDate(new Date(), MUI_GIO, 'yyMMddHHmmss') + '.jpg';
+    var tenThuMuc = 'Vé Tàu – ảnh chỉnh sửa';
+    var ds = DriveApp.getFoldersByName(tenThuMuc);
+    var thuMuc = ds.hasNext() ? ds.next() : DriveApp.createFolder(tenThuMuc);
+    var tep = thuMuc.createFile(Utilities.newBlob(bytes, 'image/jpeg', ten));
+    tep.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    return { ok: true, url: 'https://drive.google.com/thumbnail?id=' + tep.getId() + '&sz=w1600' };
   }
 
   /* ---------- Tiện ích ---------- */

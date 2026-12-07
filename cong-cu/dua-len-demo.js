@@ -26,7 +26,10 @@ const CSS_DEMO = '<style id="css-demo">.hop-chuyen-khoan{filter:blur(8px)!import
 function doiChoDemo(tenFile, noiDung) {
   if (tenFile === 'robots.txt') return 'User-agent: *\nDisallow: /\n';
   if (tenFile === 'js/cau-hinh.js') {
-    return noiDung.replace(/(lichChoOnline:\s*\{\s*url:\s*)'[^']*'/, "$1''");
+    // Link Web App chỉ còn dùng để ĐỌC bản sửa của trang chinh-sua.html (duLieuDemo); không giữ chỗ, không ghi đơn.
+    const m = /lichChoOnline:\s*\{\s*url:\s*'([^']*)'/.exec(noiDung);
+    return noiDung.replace(/(lichChoOnline:\s*\{\s*url:\s*)'[^']*'/, "$1''")
+      .replace(/(duLieuDemo:\s*\{\s*url:\s*)'[^']*'/, "$1'" + (m ? m[1] : '') + "'");
   }
   if (tenFile === 'js/dat-cho.js') {
     return noiDung.replace(/var URL_FORMSUBMIT = [^;]+;/, "var URL_FORMSUBMIT = 'https://demo.invalid/khong-gui-email';");
@@ -38,6 +41,8 @@ function doiChoDemo(tenFile, noiDung) {
     h = h.replace(/<title>/, '<title>[DEMO] ');
     h = h.replace('</head>', '  ' + CSS_DEMO + '\n</head>');
     h = h.replace(/<body([^>]*)>/, '<body$1>\n  ' + BANG_DEMO);
+    // Dựng trang sau khi đã tải bản sửa (trang chinh-sua.html) từ Google Sheet.
+    h = h.replace(/<script>(khoiChay\w+\([^)<]*\));<\/script>/g, '<script>choDuLieuDemo(function () { $1; });</script>');
     return h;
   }
   return null; // giữ nguyên

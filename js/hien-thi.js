@@ -167,8 +167,12 @@ function taoLinkDatCho(tienTo, slug, maThucDon, loai) {
 
 // Mọi ảnh trên web đi qua hàm này. Chưa có file ảnh thì onerror đổi sang khung "Hình ảnh đang cập nhật".
 // nhan: chữ hiện trên khung thay thế (ví dụ tên tàu).
+// Ảnh có link đầy đủ (https://, vd ảnh tải lên Google Drive từ trang chỉnh sửa) thì không ghép tiền tố thư mục.
+function ghepAnh(tienTo, src) {
+  return /^https:\/\//.test(String(src)) ? String(src) : (tienTo || '') + src;
+}
 function taoAnh(src, alt, tienTo, lazy, nhan) {
-  return '<img src="' + escapeHtml(tienTo + src) + '" alt="' + escapeHtml(alt) + '"' +
+  return '<img src="' + escapeHtml(ghepAnh(tienTo, src)) + '" alt="' + escapeHtml(alt) + '"' +
     (lazy ? ' loading="lazy"' : '') + ' data-tep="' + escapeHtml(src) + '"' +
     (nhan ? ' data-nhan="' + escapeHtml(nhan) + '"' : '') + ' onerror="anhLoi(this)">';
 }
@@ -480,14 +484,14 @@ function chayAnhLonTau(khung, tau, tienTo) {
     tai.onload = function () {
       if (!giamChuyenDong) img.style.opacity = '0';
       setTimeout(function () {
-        img.src = tienTo + anh[ke].src;
+        img.src = ghepAnh(tienTo, anh[ke].src);
         img.alt = anh[ke].alt;
         nut.setAttribute('data-i', String(ke));
         img.style.opacity = '1';
         hienTai = ke;
       }, giamChuyenDong ? 0 : 450);
     };
-    tai.src = tienTo + anh[ke].src;
+    tai.src = ghepAnh(tienTo, anh[ke].src);
   }, giamChuyenDong ? 8000 : 5000);
 }
 
@@ -591,7 +595,7 @@ function ganLightbox(goc, cacNhom, tienTo) {
     anhLon.setAttribute('data-tep', anhHien.src);
     anhLon.setAttribute('data-nhan', anhHien.alt);
     anhLon.onerror = function () { anhLoi(anhLon); };
-    if (anhHien.src) anhLon.src = tienTo + anhHien.src;
+    if (anhHien.src) anhLon.src = ghepAnh(tienTo, anhHien.src);
     else anhLoi(anhLon);
     anhLon.alt = anhHien.alt;
     dem.textContent = (viTri + 1) + ' / ' + nhomHienTai.length;
@@ -1002,6 +1006,6 @@ function khoiChayTrangTau() {
 if (typeof module !== 'undefined') {
   module.exports = {
     locDonCuaToiConHan, escapeHtml, dinhDangGia, icon, timTau, giaThapNhat, layNhomThucDon, layThucDonTheoLoai, layLoaiBang, layAnhMon, layNhanTau, taoLinkDatCho, apDungCauHinhChung, layAnhTau, layAnhDaiDien, layAnhKhuyenMai, taoAnhCho, taoAnh, layNhomCon, taoChipNhomCon, cacNgayNhanh,
-    taoTheTau, taoTrangTau, taoNutLienHe, taoKhoiChinhSach, taoMucGioiThieu, khoiChayTrangChu, khoiChayTrangTau
+    ghepAnh, taoTheTau, taoTrangTau, taoNutLienHe, taoKhoiChinhSach, taoMucGioiThieu, khoiChayTrangChu, khoiChayTrangTau
   };
 }

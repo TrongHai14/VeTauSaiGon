@@ -1123,3 +1123,34 @@ test('quan ly gia: kiem tra dot gia, o gia du moi mon cua tau, danh sach thoat H
   assert.ok(doc('quan-ly-gia.html').includes('noindex') && doc('robots.txt').includes('Disallow: /quan-ly-gia.html'));
   for (const f of ['index.html', 'faq.html', 'dat-cho.html']) assert.ok(!doc(f).includes('quan-ly-gia.html'), f);
 });
+
+test('sheet: ban sua (trang chinh-sua) - doc, luu, bo; sai ma bi tu choi; anh tai len Drive chi nhan JPEG', () => {
+  const s = taoSheetGia(true);
+  const ma = s.tabs['Cài đặt'].o.find((r) => r && r[0] === 'Mã quản lý (không chia sẻ)')[1];
+  assert.deepStrictEqual(s.get({ action: 'banSua' }), { ok: true, duLieu: {} });
+  assert.strictEqual(s.post({ action: 'luuBanSua', ma: 'sai', tau: 'indochina-queen', duLieu: { noiBat: ['a'] } }).loi, 'ma');
+  assert.strictEqual(s.post({ action: 'luuBanSua', ma, tau: 'tau-la', duLieu: { noiBat: ['a'] } }).loi, 'du-lieu');
+  assert.strictEqual(s.post({ action: 'luuBanSua', ma, tau: 'indochina-queen', duLieu: [1] }).loi, 'du-lieu');
+  assert.ok(s.post({ action: 'luuBanSua', ma, tau: 'indochina-queen', duLieu: { noiBat: ['a'] } }).ok);
+  assert.ok(s.post({ action: 'luuBanSua', ma, tau: 'indochina-queen', duLieu: { noiBat: ['b'] } }).ok, 'ghi de dong cu');
+  assert.ok(s.post({ action: 'luuBanSua', ma, tau: 'ben-nghe', duLieu: { loTrinh: ['x'] } }).ok);
+  assert.deepStrictEqual(s.get({ action: 'banSua' }).duLieu, { 'indochina-queen': { noiBat: ['b'] }, 'ben-nghe': { loTrinh: ['x'] } });
+  assert.strictEqual(s.tabs['Bản sửa (demo)'].o.length, 3);
+  assert.ok(s.post({ action: 'luuBanSua', ma, tau: 'indochina-queen', duLieu: null }).ok);
+  assert.deepStrictEqual(Object.keys(s.get({ action: 'banSua' }).duLieu), ['ben-nghe']);
+  // Ảnh: giả DriveApp.
+  const tep = [];
+  s.ctx.Utilities.base64Decode = (b) => Array.from(Buffer.from(b, 'base64')).map((x) => (x > 127 ? x - 256 : x));
+  s.ctx.Utilities.newBlob = (bytes, loai, ten) => ({ bytes, loai, ten });
+  s.ctx.DriveApp = {
+    Access: { ANYONE_WITH_LINK: 'a' }, Permission: { VIEW: 'v' },
+    getFoldersByName: () => ({ hasNext: () => false }),
+    createFolder: () => ({ createFile: (b) => { tep.push(b); return { getId: () => 'ID123', setSharing() {} }; } })
+  };
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString('base64');
+  assert.strictEqual(s.post({ action: 'taiAnhSua', ma: 'sai', tau: 'ben-nghe', duLieu: jpeg }).loi, 'ma');
+  assert.strictEqual(s.post({ action: 'taiAnhSua', ma, tau: 'ben-nghe', duLieu: Buffer.from('<html>').toString('base64') }).loi, 'du-lieu');
+  const kq = s.post({ action: 'taiAnhSua', ma, tau: 'ben-nghe', ten: 'Set <A>', duLieu: jpeg });
+  assert.deepStrictEqual(kq, { ok: true, url: 'https://drive.google.com/thumbnail?id=ID123&sz=w1600' });
+  assert.ok(/^ben-nghe-Set A-.+\.jpg$/.test(tep[0].ten), tep[0].ten);
+});

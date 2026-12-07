@@ -125,3 +125,15 @@ Từ 07/12/2026 web nhờ Google Sheet gửi email đơn **trước** (gửi t�
 ## Giá ngày lễ (giá đặc biệt)
 
 Mở **https://vetausaigon.vn/quan-ly-gia.html** (trang nội bộ, không có liên kết từ web khách). Nhập Mã quản lý, chọn tàu, khoảng ngày, gõ giá mới cho món cần đổi rồi **Lưu đợt giá**. Khách chọn ngày đó trên trang đặt chỗ thấy ngay giá mới (có dòng báo "áp dụng giá đặc biệt"); phiếu nhập tay cũng tự áp giá này. Xoá đợt ở danh sách bên dưới thì về giá thường. Cũng có thể sửa thẳng tab **Giá đặc biệt** trong Sheet (cột Món ghi đúng "Tên bảng|Tên món", ví dụ `Buffet|Tầng 1`, `Set menu|INDO8`).
+
+## Trang chỉnh sửa giá, menu, chính sách (bản demo)
+
+Mở **https://tronghai14.github.io/VeTauSaiGon-demo/chinh-sua.html** (trang nội bộ trên bản demo). Nhập Mã quản lý, chọn tàu, sửa:
+điểm nổi bật, giờ chạy, lộ trình, từng bảng giá (thêm / xoá / đổi tên món, giá, ảnh menu), chính sách trẻ em (chữ), giải trí, khuyến mãi. Bấm **Lưu lên demo** rồi **Xem trang tàu**.
+
+- Ảnh menu: bấm **Tải ảnh lên** (ảnh tự thu nhỏ, lưu vào thư mục Google Drive "Vé Tàu – ảnh chỉnh sửa"), hoặc dán link ảnh / link chia sẻ Google Drive (chế độ "Ai có link đều xem được").
+- Bản sửa lưu ở tab **Bản sửa (demo)** của Sheet (không sửa tay tab này). **Chỉ bản demo đổi**, web thật vetausaigon.vn giữ nguyên.
+- Bấm **Bỏ bản sửa tàu này** để demo về như web thật.
+- Ưng rồi: anh Hải chạy `node cong-cu/lay-ban-sua.js` (chép bản sửa vào `js/du-lieu-sua.js`, tải ảnh về `anh/`), `npm test`, commit rồi push.
+- Cách tính tiền trẻ em (mốc tuổi, 50%...) không sửa ở trang này.
+- Lần đầu cập nhật Apps Script có phần này, Google sẽ hỏi thêm quyền **Google Drive** (để lưu ảnh): bấm Cho phép.

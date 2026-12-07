@@ -6,6 +6,8 @@ const GOC = path.join(__dirname, '..');
 const { DANH_SACH_TAU, CONG_TY, CHINH_SACH_CHUNG, LINK_BAN_DO, GIA_TRE_EM, LIEN_HE } = require(path.join(GOC, 'js/du-lieu-tau.js'));
 const { CAU_HINH } = require(path.join(GOC, 'js/cau-hinh.js'));
 global.CAU_HINH = CAU_HINH;
+// Bản sửa đã duyệt (js/du-lieu-sua.js) đè lên dữ liệu gốc, để trang sinh ra (giá trong thẻ chia sẻ, JSON-LD) khớp web.
+{ const { DU_LIEU_SUA, apDungBanSua } = require(path.join(GOC, 'js/du-lieu-sua.js')); apDungBanSua(DANH_SACH_TAU, DU_LIEU_SUA, CAU_HINH.anhThucDon); }
 const { escapeHtml: e, taoKhoiChinhSach, taoTrangTau, taoTheTau, giaThapNhat, layNhanTau, dinhDangGia } = require(path.join(GOC, 'js/hien-thi.js'));
 
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
@@ -18,7 +20,7 @@ const ICON_THE = SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="
 const TEN_MIEN = String(CAU_HINH.tenMien || '').replace(/\/+$/, '');
 // Ảnh chia sẻ link: ảnh đại diện của tàu, trang chung dùng ảnh bìa đầu tiên.
 const anhChiaSe = (slug) => (slug ? (CAU_HINH.anhTau[slug] || {}).daiDien : CAU_HINH.anhBia[0]) || '';
-const SCRIPT_CHUNG = ['tu-dien-en.js', 'ngon-ngu.js', 'cau-hinh.js', 'du-lieu-tau.js', 'lich-cho-du-lieu.js', 'lich-cho.js', 'hien-thi.js'];
+const SCRIPT_CHUNG = ['tu-dien-en.js', 'ngon-ngu.js', 'cau-hinh.js', 'du-lieu-tau.js', 'du-lieu-sua.js', 'lich-cho-du-lieu.js', 'lich-cho.js', 'hien-thi.js'];
 // ?v=<mã nội dung>: file đổi thì đường dẫn đổi, trình duyệt khách tự tải bản mới (không dùng bản cũ trong bộ nhớ đệm).
 const maPhienBan = (rel) => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(GOC, rel))).digest('hex').slice(0, 8);
 const script = (tt, ds) => ds.map((s) => `  <script src="${tt}js/${s}?v=${maPhienBan('js/' + s)}"></script>`).join('\n');
@@ -576,6 +578,37 @@ ${script('', SCRIPT_CHUNG.concat(['dat-cho.js', 'tao-phieu.js']))}
 </html>
 `);
 
+// ---------- chinh-sua.html (nội bộ, dùng trên BẢN DEMO: tự sửa giá, menu, chính sách, ảnh menu; lưu vào Google Sheet) ----------
+ghi('chinh-sua.html', `${dau('', { tieuDe: 'Chỉnh sửa giá, menu, chính sách | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ chỉnh sửa trên bản demo.', anh: '', url: TEN_MIEN + '/chinh-sua.html', anChiMuc: true })}
+<body class="trang-dat-cho">
+${header('')}
+  <main class="khung" id="chinh-sua" data-khong-dich>
+    <div class="dau-trang-dat">
+      <h1>Chỉnh sửa giá, menu, chính sách</h1>
+      <p>Trang nội bộ cho anh Hải và Ms Nguyên. Sửa xong bấm <b>Lưu lên demo</b>: chỉ <b>bản demo</b> đổi, web thật vetausaigon.vn giữ nguyên. Xem ưng rồi nhắn để đưa lên web thật. Cần <b>Mã quản lý</b> (tab Cài đặt trong Google Sheet).</p>
+    </div>
+    <p class="thong-bao" id="cs-chua-cai" hidden>Trang này chỉ dùng trên bản demo: <a href="https://tronghai14.github.io/VeTauSaiGon-demo/chinh-sua.html">mở trang chỉnh sửa trên bản demo</a>.</p>
+    <form class="the-form" id="form-chinh-sua" novalidate>
+      <div class="luoi-form">
+        <div class="o-nhap"><label for="cs-ma">Mã quản lý</label><input type="password" id="cs-ma" name="ma" autocomplete="off"></div>
+        <div class="o-nhap"><label for="cs-tau">Du thuyền</label><select id="cs-tau" name="tau"></select></div>
+      </div>
+      <div id="cs-noi-dung"></div>
+      <div class="nut-buoc">
+        <button type="submit" class="nut">Lưu lên demo</button>
+        <a class="nut nut-vien" id="cs-xem" href="#" target="_blank" rel="noopener">Xem trang tàu</a>
+        <button type="button" class="nut nut-vien" data-bo-sua>Bỏ bản sửa tàu này</button>
+      </div>
+      <p class="thong-bao" id="cs-thong-bao" role="status"></p>
+    </form>
+  </main>
+${footer('', true)}
+${script('', SCRIPT_CHUNG.concat(['chinh-sua.js']))}
+  <script>khoiChayTrangChinhSua();</script>
+</body>
+</html>
+`);
+
 // ---------- quan-ly-gia.html (nội bộ: anh Hải và Ms Nguyên đặt giá đặc biệt ngày lễ; lưu ở Google Sheet, cần Mã quản lý) ----------
 ghi('quan-ly-gia.html', `${dau('', { tieuDe: 'Quản lý giá ngày lễ | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ đặt giá đặc biệt cho ngày lễ.', anh: '', url: TEN_MIEN + '/quan-ly-gia.html', anChiMuc: true })}
 <body class="trang-dat-cho">
@@ -705,6 +738,7 @@ ${script('/', SCRIPT_CHUNG)}
 const trangCongKhai = ['', 'dat-cho.html', 'chinh-sach.html', 'faq.html'].concat(DANH_SACH_TAU.map((t) => 'tau/' + t.slug + '.html'));
 ghi('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   trangCongKhai.map((p) => '  <url><loc>' + TEN_MIEN + '/' + p + '</loc></url>').join('\n') + '\n</urlset>\n');
-ghi('robots.txt', 'User-agent: *\nDisallow: /xac-nhan.html\nDisallow: /kiem-tra-ve.html\nDisallow: /tao-phieu.html\nDisallow: /phieu-chuyen-khoan.html\nDisallow: /don-cua-toi.html\nDisallow: /quan-ly-gia.html\n\nSitemap: ' + TEN_MIEN + '/sitemap.xml\n');
+ghi('robots.txt', ['User-agent: *', 'Disallow: /xac-nhan.html', 'Disallow: /kiem-tra-ve.html', 'Disallow: /tao-phieu.html', 'Disallow: /phieu-chuyen-khoan.html',
+  'Disallow: /don-cua-toi.html', 'Disallow: /quan-ly-gia.html', 'Disallow: /chinh-sua.html', '', 'Sitemap: ' + TEN_MIEN + '/sitemap.xml', ''].join('\n'));
 
 console.log('Đã tạo lại', 10 + DANH_SACH_TAU.length, 'trang.');
