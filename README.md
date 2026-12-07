@@ -206,12 +206,18 @@ Có thể nối lịch với Google Sheet để chỗ tự trừ khi khách đ�
 - Khách bấm "Tiếp tục" sang bước thanh toán thì web giữ chỗ 1 tiếng để khách chuyển khoản; khách bấm "Tôi đã chuyển khoản" thì chỗ giữ tới khi Ms Nguyên xác nhận. Nếu vừa hết chỗ, khách được đưa về bước 1 để chọn ngày khác. Nếu lỗi mạng, khách vẫn thanh toán được và email gửi Ms Nguyên ghi "CHƯA giữ được chỗ tự động".
 - Ms Nguyên tạo phiếu ở trang xác nhận và nhập Mã quản lý thì đơn tự đổi sang "Đã thanh toán".
 
+## Giá ngày lễ (anh Hải và Ms Nguyên)
+
+Trang nội bộ `https://vetausaigon.vn/quan-ly-gia.html`: chọn tàu, khoảng ngày, gõ giá mới cho món cần đổi rồi lưu (cần Mã quản lý của Google Sheet). Giá lưu ở tab **Giá đặc biệt** trong Sheet, không cần sửa code hay push. Chi tiết: [cong-cu/google-sheet/HUONG-DAN.md](cong-cu/google-sheet/HUONG-DAN.md).
+
 ## Tạo phiếu cho khách nhắn riêng
 
 Khách đặt qua Zalo hoặc điện thoại: mở `https://vetausaigon.vn/tao-phieu.html`, điền tàu, ngày, thực đơn, thông tin khách, tích "đã nhận đủ tiền" rồi bấm **Tạo phiếu**. Trang chỉ cần điền thông tin, không cần khoá ký, dùng được trên máy nào cũng được. Phiếu cùng mẫu với phiếu đặt trên web, có code vé nhưng **không có mã QR chữ ký số**, nên không kiểm tra được bằng trang kiem-tra-ve.
 
 - Trang này không có liên kết từ trang của khách và không hiện trên Google. Nên đưa vào Cloudflare Zero Trust cùng `xac-nhan.html`.
-- Giá lấy theo bảng giá của web, chưa có ô nhập giá riêng.
+- Giá lấy theo bảng giá của web (tự áp giá ngày lễ nếu có). Mục **Giá riêng và dòng thêm**: gõ giá riêng cho từng món, thêm dòng (khách đặt thêm lần sau, phụ thu, giảm giá bằng số âm).
+- Tạo phiếu xong có **Link sửa phiếu**: lưu link (hoặc gửi nhau qua Zalo), lần sau mở link là đủ thông tin cũ, sửa hoặc thêm dòng rồi tạo lại phiếu, giữ nguyên mã đơn.
+- Chọn tài khoản công ty thì bắt buộc nhập tên công ty và mã số thuế của khách (xuất VAT).
 - Đơn tạo ở đây không tự ghi vào Google Sheet.
 
 ## Giao diện sáng / tối

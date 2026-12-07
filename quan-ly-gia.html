@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý giá ngày lễ | Vé Tàu Sài Gòn</title>
+  <meta name="description" content="Trang nội bộ đặt giá đặc biệt cho ngày lễ.">
+  <meta property="og:title" content="Quản lý giá ngày lễ | Vé Tàu Sài Gòn">
+  <meta property="og:description" content="Trang nội bộ đặt giá đặc biệt cho ngày lễ.">
+  <meta property="og:url" content="https://vetausaigon.vn/quan-ly-gia.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="theme-color" content="#0194f3">
+  <link rel="icon" type="image/png" href="anh/logo/logo-nguyen-nguyen-trong-suot.png">
+  <link rel="apple-touch-icon" href="anh/logo/logo-nguyen-nguyen-trong-suot.png">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <script>try{if(localStorage.getItem('veTauSaiGon.giaoDien')==='toi')document.documentElement.setAttribute('data-giao-dien','toi')}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css?v=3b4c71cd">
+</head>
+<body class="trang-dat-cho">
+  <header class="dau-trang">
+    <div class="khung">
+      <a class="logo" href="index.html"><span class="logo-hinh" data-logo="header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1.5 3h15L21 17"/><path d="M5 17l-1-5h16l-1 5"/><path d="M7 12V7h10v5"/><path d="M12 4v3"/></svg></span><span>Vé Tàu <b>Sài Gòn</b></span></a>
+      <div class="chon-ngon-ngu" role="group" aria-label="Ngôn ngữ / Language">
+        <button type="button" data-ngon-ngu="vi" lang="vi" aria-label="VI – Tiếng Việt"><svg class="co" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da251d"/><path fill="#ff0" d="M15 4l1.18 3.63h3.82l-3.09 2.24 1.18 3.63L15 11.26l-3.09 2.24 1.18-3.63L10 7.63h3.82z"/></svg><span>VI</span></button><button type="button" data-ngon-ngu="en" lang="en" aria-label="EN – English"><svg class="co" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="co-anh-cat"><rect width="60" height="40"/></clipPath><g clip-path="url(#co-anh-cat)"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></g></svg><span>EN</span></button>
+      </div>
+      <nav class="menu-chinh">
+        <a href="index.html#danh-sach">Du thuyền</a>
+        <a href="dat-cho.html">Đặt chỗ</a>
+        <a href="don-cua-toi.html">Đơn của tôi<span class="so-don" data-so-don hidden></span></a>
+        <a href="faq.html">FAQ</a>
+        <a href="#lien-he">Liên hệ</a>
+        <button type="button" class="nut-giao-dien" id="nut-giao-dien" aria-pressed="false" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng hoặc tối"><svg class="icon-toi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg><svg class="icon-sang" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main class="khung" id="quan-ly-gia" data-khong-dich>
+    <div class="dau-trang-dat">
+      <h1>Quản lý giá ngày lễ</h1>
+      <p>Trang nội bộ. Đặt giá riêng cho một tàu trong một khoảng ngày (Giáng sinh, Tết, lễ…). Khách chọn ngày đó trên web sẽ thấy và thanh toán theo giá mới; phiếu nhập tay cũng tự áp giá này. Cần <b>Mã quản lý</b> (tab Cài đặt trong Google Sheet). Giá lưu trong tab <b>Giá đặc biệt</b> của Google Sheet, không cần sửa code.</p>
+    </div>
+    <p class="thong-bao" id="qlg-chua-cai" hidden>Web chưa nối Google Sheet (lichChoOnline.url trong js/cau-hinh.js đang trống) nên chưa dùng được trang này.</p>
+    <form class="the-form" id="form-gia-le" novalidate>
+      <h2>Thêm đợt giá</h2>
+      <div class="luoi-form">
+        <div class="o-nhap ca-dong"><label for="qlg-ma">Mã quản lý</label><input type="password" id="qlg-ma" name="ma" autocomplete="off"><p class="loi" data-loi="ma"></p></div>
+        <div class="o-nhap"><label for="qlg-tau">Du thuyền</label><select id="qlg-tau" name="tau"></select></div>
+        <div class="o-nhap"><label for="qlg-ghi-chu">Tên đợt <small>(vd Giáng sinh 2026)</small></label><input type="text" id="qlg-ghi-chu" name="ghiChu" maxlength="100"></div>
+        <div class="o-nhap"><label for="qlg-tu">Từ ngày</label><input type="date" id="qlg-tu" name="tu"><p class="loi" data-loi="tu"></p></div>
+        <div class="o-nhap"><label for="qlg-den">Đến ngày <small>(1 ngày thì để trống)</small></label><input type="date" id="qlg-den" name="den"><p class="loi" data-loi="den"></p></div>
+      </div>
+      <h3 style="margin-top:14px">Giá mới mỗi khách <small>(để trống món nào thì món đó giữ giá thường)</small></h3>
+      <div class="luoi-form" id="qlg-mon"></div>
+      <p class="loi" data-loi="gia"></p>
+      <div class="nut-buoc"><button type="submit" class="nut">Lưu đợt giá</button></div>
+      <p class="thong-bao" id="qlg-thong-bao" role="status"></p>
+    </form>
+    <section class="the-form" style="margin-top:18px"><h2>Các đợt giá đang có</h2><div id="qlg-ds"><p>Đang tải…</p></div></section>
+  </main>
+  <footer class="chan-trang" id="lien-he">
+    <div class="khung">
+      <div class="chan-trang-luoi">
+        <div class="chan-trang-cong-ty">
+          <a class="logo" href="index.html"><span class="logo-hinh" data-logo="footer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1.5 3h15L21 17"/><path d="M5 17l-1-5h16l-1 5"/><path d="M7 12V7h10v5"/><path d="M12 4v3"/></svg></span><span>Vé Tàu Sài Gòn</span></a>
+          <p class="huy-hieu-lon">★ Đại lý chính thức Nguyên Nguyên Travel</p>
+          <h3>Công ty TNHH Nguyên Nguyên Global</h3>
+          <p data-gioi-thieu>Công ty TNHH Nguyên Nguyên Global là đại lý chính thức phân phối vé du thuyền ăn tối trên sông Sài Gòn: Indochina Queen, Indochina Star, Bến Nghé, Elite of Saigon, Saigon Princess và Bến Thành Princess. Chúng tôi tư vấn chọn tàu, chọn thực đơn, giữ chỗ và xuất hóa đơn VAT cho khách lẻ, gia đình và doanh nghiệp.</p>
+          <div class="mang-xa-hoi">
+            <a class="nut-mxh nut-mxh-facebook" href="https://www.facebook.com/share/19dfPzqptZ/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg><span>Facebook</span></a>
+            <a class="nut-mxh nut-mxh-zalo" href="https://zalo.me/0948170036" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.6 6.7-.1.9-.5 2.1-1.4 3 0 0 2.6-.2 4.3-1.5 1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3zm-4.6 11.1H5.2v-.9l2.4-3.3H5.3V8.9h3.4v.9l-2.4 3.3h2.1v1zm2.9 0h-1V8.9h1v5.2zm4.4 0h-.9l-.1-.4c-.3.3-.7.5-1.2.5-1.1 0-1.9-.9-1.9-2s.8-2 1.9-2c.5 0 .9.2 1.2.5V10.6h1v3.5zm3.4.1c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg><span>Zalo</span></a>
+            <a class="nut-mxh nut-mxh-tiktok" href="https://www.tiktok.com/@nguyennguyentravel" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.6c-1.4.1-2.6-.3-3.9-1.1v5.9c0 7.4-8.1 9.7-11.3 4.4-2.1-3.4-.8-9.4 5.9-9.6v2.7c-.5.1-1 .2-1.5.4-1.5.5-2.3 1.4-2.1 3 .5 3.2 6.4 4.1 5.9-2.1V3h3.1z"/></svg><span>TikTok</span></a>
+          </div>
+        </div>
+        <div>
+          <h3>Du thuyền</h3>
+          <ul>
+            <li><a href="tau/indochina-queen.html">Indochina Queen</a></li>
+            <li><a href="tau/indochina-star.html">Indochina Star</a></li>
+            <li><a href="tau/ben-nghe.html">Bến Nghé</a></li>
+            <li><a href="tau/elite-of-saigon.html">Elite of Saigon</a></li>
+            <li><a href="tau/saigon-princess.html">Saigon Princess</a></li>
+            <li><a href="tau/ben-thanh-princess.html">Bến Thành Princess</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Thông tin liên hệ</h3>
+          <ul class="ds-lien-he">
+            <li><span>Mã số thuế</span><b>0319143429</b></li>
+            <li><span>Hotline</span><b>Ms Nguyên – <a href="tel:0948170036">0948170036</a></b></li>
+            <li><span>Zalo</span><b><a href="https://zalo.me/0948170036" target="_blank" rel="noopener">0948170036</a></b></li>
+            <li><span>Điểm đón khách</span><b>5 Nguyễn Tất Thành, Phường Xóm Chiếu, Hồ Chí Minh (cạnh Bến Nhà Rồng) · <a href="https://www.google.com/maps/search/?api=1&amp;query=5%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%2C%20X%C3%B3m%20Chi%E1%BA%BFu%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh%20(c%E1%BA%A1nh%20B%E1%BA%BFn%20Nh%C3%A0%20R%E1%BB%93ng)" target="_blank" rel="noopener">Xem bản đồ</a></b></li>
+          </ul>
+          <h3 style="margin-top:16px">Hỗ trợ khách hàng</h3>
+          <ul>
+            <li><a href="chinh-sach.html#tre-em-chung">Chính sách trẻ em</a></li>
+            <li><a href="chinh-sach.html#dieu-kien-ve">Điều kiện vé</a></li>
+            <li><a href="chinh-sach.html#doi-tra">Chính sách hoàn/hủy vé</a></li>
+            <li><a href="chinh-sach.html#set-menu-queen">Quy định set menu, điều kiện đặt bàn &amp; phụ thu</a></li>
+            <li><a href="chinh-sach.html#huong-dan-ve">Hướng dẫn sử dụng vé</a></li>
+            <li><a href="chinh-sach.html#luu-y">Lưu ý quan trọng</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cong-ty">
+        <p>© 2026 <strong>Công ty TNHH Nguyên Nguyên Global</strong> · MST: 0319143429 <span class="huy-hieu">Đại lý chính thức Nguyên Nguyên Travel</span></p>
+        <p>Hotline: Ms Nguyên · SĐT: <a href="tel:0948170036">0948170036</a></p>
+      </div>
+    </div>
+  </footer>
+  <div class="thanh-lien-he" id="thanh-lien-he" hidden></div>
+  <script src="js/tu-dien-en.js?v=f501c94c"></script>
+  <script src="js/ngon-ngu.js?v=ea2784a1"></script>
+  <script src="js/cau-hinh.js?v=4b079d4d"></script>
+  <script src="js/du-lieu-tau.js?v=e758d85c"></script>
+  <script src="js/lich-cho-du-lieu.js?v=6e23d947"></script>
+  <script src="js/lich-cho.js?v=1d6f3651"></script>
+  <script src="js/hien-thi.js?v=507938ca"></script>
+  <script src="js/quan-ly-gia.js?v=1f8af7b3"></script>
+  <script>khoiChayTrangQuanLyGia();</script>
+</body>
+</html>

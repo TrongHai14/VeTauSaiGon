@@ -82,49 +82,169 @@ function trangThaiDonOnline(maDon) {
   });
 }
 
-// Hỏi định kỳ tới khi đơn "da-tt". Báo xong(tt) mỗi khi có kết quả mới: 'huy' vẫn hỏi tiếp vì Ms Nguyên có thể
-// xác nhận lại đơn hủy nhầm. Tab ẩn thì tạm ngừng, quay lại tab thì hỏi ngay. Sau 3 ngày thôi hẹn giờ
-// nhưng quay lại tab vẫn hỏi (Ms Nguyên có 24 giờ để xác nhận). Trả về hàm dừng theo dõi.
+// Hỏi trạng thái nhiều đơn trong MỘT lần gọi (tối đa 20 mã). Trả Promise<{ maDon: trangThai }>; mã nào không có kết quả thì vắng.
+// Apps Script cũ chưa có action=trangThaiNhieu thì tự hỏi từng đơn như trước (web không hỏng khi chưa dán mã mới).
+var TOI_DA_MA_MOI_LAN_HOI = 20;
+function trangThaiNhieuDonOnline(dsMa) {
+  var url = urlLichOnline();
+  var ds = (dsMa || []).slice(0, TOI_DA_MA_MOI_LAN_HOI);
+  if (!url || typeof fetch !== 'function' || !ds.length) return Promise.resolve({});
+  function tungDon() {
+    return Promise.all(ds.map(function (ma) { return trangThaiDonOnline(ma); })).then(function (dsTT) {
+      var ra = {};
+      ds.forEach(function (ma, i) { if (dsTT[i]) ra[ma] = dsTT[i]; });
+      return ra;
+    });
+  }
+  if (ds.length === 1) return tungDon();
+  var hua = fetch(url + '?action=trangThaiNhieu&maDon=' + encodeURIComponent(ds.join(','))).then(function (tl) { return tl.json(); });
+  return coHanCho(hua, THOI_GIAN_CHO_ONLINE, null).then(function (kq) {
+    if (kq && kq.ok === false && kq.loi === 'action') return tungDon();
+    var ra = {};
+    if (!kq || kq.ok !== true || !kq.trangThai || typeof kq.trangThai !== 'object') return ra;
+    ds.forEach(function (ma) { if (typeof kq.trangThai[ma] === 'string') ra[ma] = kq.trangThai[ma]; });
+    return ra;
+  });
+}
+
+// Theo dõi nhiều đơn bằng MỘT đồng hồ: mỗi 30 giây gửi một yêu cầu cho tất cả mã còn chờ.
+// xong(maDon, tt) gọi mỗi khi một đơn đổi trạng thái: 'huy' vẫn hỏi tiếp vì Ms Nguyên có thể xác nhận lại đơn hủy nhầm;
+// 'da-tt' thì thôi hỏi đơn đó. Tab ẩn thì tạm ngừng, quay lại tab thì hỏi ngay. Sau 3 ngày (tính từ lần thêm mã gần nhất)
+// thôi hẹn giờ nhưng quay lại tab vẫn hỏi. Trả { them(ma), bo(ma), dung() }.
 var CHU_KY_HOI_TRANG_THAI = 30000;
 var TRANG_THAI_SHEET = ['giu', 'cho', 'da-tt', 'huy', 'het-han'];
 var THOI_GIAN_HEN_GIO_TOI_DA = 72 * 3600 * 1000;
-function theoDoiThanhToan(maDon, xong, hoi) {
-  var hoiTrangThai = hoi || trangThaiDonOnline;
-  var daDung = false, dangHoi = false, hen = null, daBao = '';
+function theoDoiNhieuDon(xong, hoiNhieu) {
+  var hoi = hoiNhieu || trangThaiNhieuDonOnline;
+  var dangTheo = {}; // ma → trạng thái đã báo
+  var daDung = false, dangHoi = false, hoiLai = false, hen = null, ngheTab = false;
   var batDau = Date.now();
-  function dung() {
-    daDung = true;
-    if (hen) clearTimeout(hen);
-    if (typeof document !== 'undefined' && document.removeEventListener) document.removeEventListener('visibilitychange', khiDoiTab);
-  }
+  function dsMa() { return Object.keys(dangTheo); }
+  function coDocument() { return typeof document !== 'undefined' && document.addEventListener; }
+  function batNghe() { if (!ngheTab && coDocument()) { document.addEventListener('visibilitychange', khiDoiTab); ngheTab = true; } }
+  function tatNghe() { if (ngheTab && typeof document !== 'undefined' && document.removeEventListener) document.removeEventListener('visibilitychange', khiDoiTab); ngheTab = false; }
+  function huyHen() { if (hen) clearTimeout(hen); hen = null; }
   function henLai() {
-    if (hen) clearTimeout(hen);
-    hen = null;
-    if (Date.now() - batDau < THOI_GIAN_HEN_GIO_TOI_DA) hen = setTimeout(kiemTra, CHU_KY_HOI_TRANG_THAI);
+    huyHen();
+    if (dsMa().length && Date.now() - batDau < THOI_GIAN_HEN_GIO_TOI_DA) hen = setTimeout(kiemTra, CHU_KY_HOI_TRANG_THAI);
   }
   function kiemTra() {
-    if (daDung || dangHoi) return;
+    if (daDung) return;
+    if (dangHoi) return;
+    var ds = dsMa();
+    if (!ds.length) return;
     if (typeof document !== 'undefined' && document.hidden) { henLai(); return; }
     dangHoi = true;
-    hoiTrangThai(maDon).then(function (tt) {
+    hoiLai = false;
+    var hua;
+    try { hua = Promise.resolve(hoi(ds)); } catch (loi) { hua = Promise.reject(loi); }
+    hua.then(function (kq) {
       dangHoi = false;
       if (daDung) return;
-      // Báo mỗi khi Ms Nguyên đổi trạng thái trong Sheet (kể cả đổi lại); "đã thanh toán" thì thôi hỏi.
-      if (TRANG_THAI_SHEET.indexOf(tt) !== -1 && tt !== daBao) {
-        daBao = tt;
-        if (tt === 'da-tt') { dung(); xong(tt); return; }
-        xong(tt);
-      }
+      kq = kq || {};
+      ds.forEach(function (ma) {
+        var tt = kq[ma];
+        if (!Object.prototype.hasOwnProperty.call(dangTheo, ma) || TRANG_THAI_SHEET.indexOf(tt) === -1 || tt === dangTheo[ma]) return;
+        dangTheo[ma] = tt;
+        if (tt === 'da-tt') delete dangTheo[ma];
+        xong(ma, tt);
+      });
+      if (daDung) return;
+      if (!dsMa().length) { huyHen(); tatNghe(); return; }
+      if (hoiLai) { kiemTra(); return; }
       henLai();
     }, function () {
       dangHoi = false;
-      if (!daDung) henLai();
+      if (daDung) return;
+      if (hoiLai) { kiemTra(); return; }
+      henLai();
     });
   }
   function khiDoiTab() { if (!document.hidden) kiemTra(); }
-  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', khiDoiTab);
-  kiemTra();
-  return dung;
+  return {
+    them: function (ma) {
+      if (daDung || !ma || Object.prototype.hasOwnProperty.call(dangTheo, ma)) return;
+      dangTheo[ma] = '';
+      batDau = Date.now();
+      batNghe();
+      // Đang chờ phản hồi của lần hỏi trước: mã mới được hỏi ngay khi lần đó xong.
+      if (dangHoi) hoiLai = true; else kiemTra();
+    },
+    bo: function (ma) {
+      delete dangTheo[ma];
+      if (!dsMa().length) { huyHen(); tatNghe(); }
+    },
+    dangTheoDoi: function (ma) { return Object.prototype.hasOwnProperty.call(dangTheo, ma); },
+    dung: function () { daDung = true; huyHen(); tatNghe(); }
+  };
+}
+
+// Theo dõi một đơn (trang đặt chỗ sau khi khách bấm "Tôi đã chuyển khoản"). hoi(maDon) tuỳ chọn để test.
+// Trả về hàm dừng theo dõi.
+function theoDoiThanhToan(maDon, xong, hoi) {
+  var hoiNhieu = hoi ? function (ds) {
+    return Promise.all(ds.map(function (m) { return hoi(m); })).then(function (dsTT) {
+      var ra = {};
+      ds.forEach(function (m, i) { ra[m] = dsTT[i]; });
+      return ra;
+    });
+  } : null;
+  var tb = theoDoiNhieuDon(function (_ma, tt) {
+    if (tt === 'da-tt') tb.dung();
+    xong(tt);
+  }, hoiNhieu);
+  tb.them(maDon);
+  return tb.dung;
+}
+
+// ---------- Giá đặc biệt (ngày lễ) từ Google Sheet ----------
+// DS_GIA_DAC_BIET: [{ dot, tau, tu, den, mon: 'Tên bảng|Tên món', gia, ghiChu }]; null là chưa tải.
+var DS_GIA_DAC_BIET = null;
+var huaGiaDacBiet = null;
+function taiGiaDacBiet(lamMoi) {
+  var url = urlLichOnline();
+  if (!url || typeof fetch !== 'function') return Promise.resolve([]);
+  if (huaGiaDacBiet && !lamMoi) return huaGiaDacBiet;
+  var hua = fetch(url + '?action=giaDacBiet').then(function (tl) { return tl.json(); });
+  huaGiaDacBiet = coHanCho(hua, THOI_GIAN_CHO_ONLINE, null).then(function (kq) {
+    if (!kq || kq.ok !== true || !kq.ds || typeof kq.ds.length !== 'number') { huaGiaDacBiet = null; return DS_GIA_DAC_BIET || []; }
+    DS_GIA_DAC_BIET = kq.ds.filter(function (d) {
+      return d && typeof d.tau === 'string' && MAU_NGAY_LICH.test(d.tu) && MAU_NGAY_LICH.test(d.den) && typeof d.mon === 'string' &&
+        typeof d.gia === 'number' && d.gia > 0 && d.gia < 1e9 && d.gia === Math.round(d.gia);
+    });
+    return DS_GIA_DAC_BIET;
+  });
+  return huaGiaDacBiet;
+}
+// Giá đặc biệt của 1 tàu vào 1 ngày, dạng giá riêng { 'chiSoBang:chiSoDong': giá }. Đợt ghi sau đè đợt trước.
+function giaDacBietCuaNgay(tau, ngay, ds) {
+  var nguon = ds || DS_GIA_DAC_BIET || [];
+  var ra = {};
+  if (!tau || !ngay || !nguon.length) return ra;
+  var theoMon = {};
+  for (var i = 0; i < (tau.bangGia || []).length; i++) {
+    var bang = tau.bangGia[i];
+    for (var j = 0; j < (bang.dong || []).length; j++) theoMon[bang.tieuDe + '|' + bang.dong[j].ten] = i + ':' + j;
+  }
+  for (var k = 0; k < nguon.length; k++) {
+    var d = nguon[k];
+    if (d.tau !== tau.slug || d.tu > ngay || ngay > d.den || !theoMon[d.mon]) continue;
+    ra[theoMon[d.mon]] = d.gia;
+  }
+  return ra;
+}
+// Các đợt giá đặc biệt còn hiệu lực của 1 tàu (để báo khách trên trang tàu / trang đặt chỗ).
+function dotGiaDacBietCuaTau(slug, homNay, ds) {
+  var nguon = ds || DS_GIA_DAC_BIET || [];
+  var theoDot = {};
+  var thuTu = [];
+  for (var i = 0; i < nguon.length; i++) {
+    var d = nguon[i];
+    if (d.tau !== slug || d.den < homNay) continue;
+    if (!theoDot[d.dot]) { theoDot[d.dot] = { tu: d.tu, den: d.den, ghiChu: d.ghiChu || '', mon: [] }; thuTu.push(d.dot); }
+    theoDot[d.dot].mon.push({ mon: d.mon, gia: d.gia });
+  }
+  return thuTu.map(function (k) { return theoDot[k]; });
 }
 
 // Bảng ngày của một tàu, đã chuẩn hoá ('HET' → 'het', bỏ khoảng trắng). Ghi sai định dạng thì báo ở Console.
@@ -283,6 +403,8 @@ if (typeof module !== 'undefined') {
     LICH_CHO: LICH_CHO, trangThaiNgay: trangThaiNgay, taoLichThang: taoLichThang, ganLichCho: ganLichCho,
     TEN_TRANG_THAI_CHO: TEN_TRANG_THAI_CHO, ngayHomNayVN: ngayHomNayVN, layBangLich: layBangLich,
     LICH_ONLINE: LICH_ONLINE, KHACH_DANG_XEM: KHACH_DANG_XEM, taiLichOnline: taiLichOnline, giuChoOnline: giuChoOnline, urlLichOnline: urlLichOnline, coHanCho: coHanCho,
-    trangThaiDonOnline: trangThaiDonOnline, theoDoiThanhToan: theoDoiThanhToan, CHU_KY_HOI_TRANG_THAI: CHU_KY_HOI_TRANG_THAI
+    trangThaiDonOnline: trangThaiDonOnline, theoDoiThanhToan: theoDoiThanhToan, CHU_KY_HOI_TRANG_THAI: CHU_KY_HOI_TRANG_THAI,
+    trangThaiNhieuDonOnline: trangThaiNhieuDonOnline, theoDoiNhieuDon: theoDoiNhieuDon,
+    taiGiaDacBiet: taiGiaDacBiet, giaDacBietCuaNgay: giaDacBietCuaNgay, dotGiaDacBietCuaTau: dotGiaDacBietCuaTau
   };
 }

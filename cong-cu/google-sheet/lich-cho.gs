@@ -14,7 +14,9 @@
    * Khách trên web chỉ thấy ngày "còn chỗ" hoặc "hết chỗ", không thấy con số.
    */
   
-  var TAB = { caiDat: 'Cài đặt', hetCho: 'Ngày hết chỗ', soCho: 'Số chỗ riêng', don: 'Đơn giữ chỗ', tongHop: 'Tổng hợp' };
+  var TAB = { caiDat: 'Cài đặt', hetCho: 'Ngày hết chỗ', soCho: 'Số chỗ riêng', don: 'Đơn giữ chỗ', tongHop: 'Tổng hợp', giaoDich: 'Giao dịch SePay', giaDB: 'Giá đặc biệt' };
+  // Tab "Giá đặc biệt" (giá ngày lễ): mỗi dòng 1 món của 1 đợt. Món ghi "Tên bảng|Tên món" đúng như trên web, vd "Buffet|Tầng 1".
+  var TIEU_DE_GIA_DB = ['Đợt', 'Tàu (mã)', 'Từ ngày', 'Đến ngày', 'Món', 'Giá', 'Ghi chú', 'Tạo lúc'];
   var TT = { giu: 'Giữ chỗ', choXN: 'Chờ xác nhận', daTT: 'Đã thanh toán', huy: 'Hủy', hetHan: 'Hết hạn' };
   var DS_TAU = ['indochina-star', 'ben-nghe', 'indochina-queen', 'elite-of-saigon', 'saigon-princess', 'ben-thanh-princess'];
   var TEN_TAU = {
@@ -28,12 +30,17 @@
   // Trần tuyệt đối mỗi đơn online, kể cả khi không có hạn mức (chống gửi số khách ảo).
   var TRAN_KHACH_MOI_DON = 200;
   // Cột của tab "Đơn giữ chỗ" (bắt đầu từ 1).
-  var COT = { maDon: 1, tau: 2, ngay: 3, nguoiLon: 4, treEm: 5, beMienPhi: 6, soCho: 7, trangThai: 8, giuDen: 9, taoLuc: 10, hoTen: 11, sdt: 12, ghiChu: 13 };
-  var TIEU_DE_DON = ['Mã đơn', 'Tàu (mã)', 'Ngày đi', 'Người lớn', 'Trẻ em (tính vé)', 'Bé miễn phí', 'Số chỗ', 'Trạng thái', 'Giữ đến', 'Tạo lúc', 'Họ tên', 'SĐT', 'Ghi chú'];
+  var COT = { maDon: 1, tau: 2, ngay: 3, nguoiLon: 4, treEm: 5, beMienPhi: 6, soCho: 7, trangThai: 8, giuDen: 9, taoLuc: 10, hoTen: 11, sdt: 12, ghiChu: 13, soTien: 14 };
+  var TIEU_DE_DON = ['Mã đơn', 'Tàu (mã)', 'Ngày đi', 'Người lớn', 'Trẻ em (tính vé)', 'Bé miễn phí', 'Số chỗ', 'Trạng thái', 'Giữ đến', 'Tạo lúc', 'Họ tên', 'SĐT', 'Ghi chú', 'Số tiền'];
+  // SePay: giá người lớn rẻ nhất của từng tàu (lấy từ js/du-lieu-tau.js, npm test báo khi lệch).
+  // Đơn có "Số tiền" thấp hơn số người lớn × giá này là bất thường: không tự xác nhận, để Ms Nguyên kiểm tra.
+  var GIA_SAN = { 'indochina-queen': 605000, 'indochina-star': 660000, 'ben-nghe': 469000, 'elite-of-saigon': 1969000, 'saigon-princess': 950000, 'ben-thanh-princess': 950000 };
+  var TIEU_DE_GIAO_DICH = ['Mã SePay', 'Thời gian', 'Ngân hàng', 'Tài khoản', 'Số tiền', 'Nội dung', 'Mã đơn', 'Kết quả'];
   var CD = {
     soCho: 'Số chỗ mỗi ngày', gioGiu: 'Số giờ giữ chỗ chờ chuyển khoản', tinhBe: 'Tính bé miễn phí vào số chỗ',
     ma: 'Mã quản lý (không chia sẻ)', chanGio: 'Chặn đặt trước ngày đi (giờ)', toiDaKhach: 'Tối đa khách mỗi đơn online',
-    toiDaDonSdt: 'Tối đa đơn đang giữ mỗi SĐT', toiDaLan: 'Tối đa lượt giữ chỗ mỗi 10 phút (toàn web)'
+    toiDaDonSdt: 'Tối đa đơn đang giữ mỗi SĐT', toiDaLan: 'Tối đa lượt giữ chỗ mỗi 10 phút (toàn web)',
+    sepay: 'Mã webhook SePay (không chia sẻ)'
   };
   
   /* ---------- Chạy 1 lần khi cài ---------- */
@@ -85,6 +92,23 @@
         .requireValueInList([TT.giu, TT.choXN, TT.daTT, TT.huy, TT.hetHan], true).setAllowInvalid(false).build());
     }
     layTab(TAB.tongHop);
+    // Bản cũ đã cài: thêm cột "Số tiền", dòng cài đặt SePay và tab "Giao dịch SePay" mà không đụng dữ liệu cũ.
+    if (!don.getRange(1, COT.soTien).getValues()[0][0]) don.getRange(1, COT.soTien).setValue(TIEU_DE_DON[COT.soTien - 1]).setFontWeight('bold');
+    var dsCaiDat = cd.getDataRange().getValues().map(function (r) { return String(r[0]).trim(); });
+    if (dsCaiDat.indexOf(CD.sepay) === -1) {
+      cd.appendRow([CD.sepay, taoMaBiMat(), 'Dán vào cuối link webhook trong SePay: <link Web App>?sepay=<mã này>. Tiền vào đúng mã đơn và đủ số tiền thì đơn tự sang "Đã thanh toán".']);
+    }
+    var gdb = layTab(TAB.giaDB);
+    if (gdb.getLastRow() < 1) {
+      gdb.getRange(1, 1, 1, TIEU_DE_GIA_DB.length).setValues([TIEU_DE_GIA_DB]).setFontWeight('bold');
+      gdb.setFrozenRows(1);
+      gdb.getRange('C:D').setNumberFormat('@');
+    }
+    var gd = layTab(TAB.giaoDich);
+    if (gd.getLastRow() < 1) {
+      gd.getRange(1, 1, 1, TIEU_DE_GIAO_DICH.length).setValues([TIEU_DE_GIAO_DICH]).setFontWeight('bold');
+      gd.setFrozenRows(1);
+    }
     // Mỗi 15 phút tự đổi đơn quá hạn sang "Hết hạn" (để nhìn bảng cho dễ; web đã tự không tính đơn quá hạn).
     var coRoi = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'donDepHetHan'; });
     if (!coRoi) ScriptApp.newTrigger('donDepHetHan').timeBased().everyMinutes(15).create();
@@ -101,7 +125,7 @@
       .addItem('Hủy các đơn chưa thanh toán của một SĐT (Giữ chỗ + Chờ xác nhận, khi bị spam)', 'huyTheoSdt')
       .addItem('Hủy TẤT CẢ đơn "Giữ chỗ" chưa chuyển khoản (khi bị spam)', 'huyTatCaGiuCho')
       .addItem('Báo cáo tháng (tạo tab riêng, không tự đổi)', 'baoCaoThang')
-      .addItem('Gửi thử email dự phòng (kiểm tra quyền gửi email)', 'kiemTraEmailDuPhong')
+      .addItem('Gửi thử email đơn (kiểm tra quyền gửi email)', 'kiemTraEmailDuPhong')
       .addItem('Cài đặt lần đầu', 'caiDat')
       .addToUi();
   }
@@ -110,11 +134,14 @@
   // GET ?action=lich&tau=<mã tàu>&thang=YYYY-MM&khach=<người lớn + trẻ tính vé>&be=<bé miễn phí>
   // → { ok: true, het: ['2026-10-25', ...] }  (ngày không đủ chỗ cho số khách đó)
   // GET ?action=trangThai&maDon=<mã đơn> → { ok: true, trangThai: 'giu' | 'cho' | 'da-tt' | 'huy' | 'het-han' | 'khong-co' } (không trả thông tin khách)
+  // GET ?action=trangThaiNhieu&maDon=<mã>,<mã>,... (tối đa 20) → { ok: true, trangThai: { <mã>: 'cho', ... } }  (trang "Đơn của tôi" hỏi 1 lần cho mọi đơn)
   function doGet(e) {
     var p = (e && e.parameter) || {};
     try {
       if (p.action === 'lich') return traJson(lichThang(p.tau, p.thang, p.khach, p.be));
       if (p.action === 'trangThai') return traJson(trangThaiDon(p.maDon));
+      if (p.action === 'trangThaiNhieu') return traJson(trangThaiNhieuDon(p.maDon));
+      if (p.action === 'giaDacBiet') return traJson(docGiaDacBiet(true));
       return traJson({ ok: false, loi: 'action' });
     } catch (loi) {
       return traJson({ ok: false, loi: 'may-chu' });
@@ -130,6 +157,8 @@
   function doPost(e) {
     var duLieu;
     try { duLieu = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (loi) { return traJson({ ok: false, loi: 'du-lieu' }); }
+    // SePay gọi vào <link Web App>?sepay=<Mã webhook SePay> mỗi khi có tiền vào tài khoản.
+    if (e && e.parameter && e.parameter.sepay !== undefined) return nhanWebhookSePay(e.parameter.sepay, duLieu);
     var khoa = LockService.getScriptLock();
     if (!khoa.tryLock(8000)) return traJson({ ok: false, loi: 'ban' });
     try {
@@ -137,6 +166,8 @@
       if (duLieu.action === 'daChuyen') return traJson(baoDaChuyen(duLieu));
       if (duLieu.action === 'xacNhan') return traJson(xacNhanThanhToan(duLieu));
       if (duLieu.action === 'email') return traJson(guiEmailDuPhong(duLieu));
+      if (duLieu.action === 'luuGiaDacBiet') return traJson(luuGiaDacBiet(duLieu));
+      if (duLieu.action === 'xoaGiaDacBiet') return traJson(xoaGiaDacBiet(duLieu));
       return traJson({ ok: false, loi: 'action' });
     } catch (loi) {
       // Email dự phòng lỗi (thường do chưa cấp quyền gửi email): báo kèm lý do để biết cách sửa.
@@ -149,6 +180,32 @@
     }
   }
   
+  // Đổi 1 dòng (đọc tới cột "Giữ đến") thành trạng thái gửi cho web.
+  function trangThaiTuDong(dong) {
+    var tt = chuanTrangThai(dong[COT.trangThai - 1]);
+    var giuDen = dong[COT.giuDen - 1];
+    if (tt === TT.giu) return giuDen instanceof Date && giuDen.getTime() <= Date.now() ? 'het-han' : 'giu';
+    return tt === TT.daTT ? 'da-tt' : tt === TT.huy ? 'huy' : tt === TT.hetHan ? 'het-han' : 'cho';
+  }
+
+  // Nhiều mã trong 1 lần (đọc Sheet 1 lần). Mã sai dạng bị bỏ qua; quá 20 mã thì chỉ lấy 20 mã đầu.
+  function trangThaiNhieuDon(chuoiMa) {
+    var ds = String(chuoiMa || '').toUpperCase().split(',').map(function (m) { return m.trim(); })
+      .filter(function (m) { return /^VT\d{6}[A-Z0-9]{4}$/.test(m); }).slice(0, 20);
+    if (!ds.length) return { ok: false, loi: 'du-lieu' };
+    var ra = {};
+    ds.forEach(function (m) { ra[m] = 'khong-co'; });
+    var tab = layTab(TAB.don);
+    var soDong = tab.getLastRow() - 1;
+    if (soDong < 1) return { ok: true, trangThai: ra };
+    var dd = tab.getRange(2, 1, soDong, COT.giuDen).getValues();
+    for (var i = 0; i < dd.length; i++) {
+      var ma = String(dd[i][COT.maDon - 1]).trim().toUpperCase();
+      if (ra[ma] === 'khong-co') ra[ma] = trangThaiTuDong(dd[i]);
+    }
+    return { ok: true, trangThai: ra };
+  }
+
   // Web của khách hỏi đơn đã được xác nhận chưa. Đổi tay cột Trạng thái trong Sheet cũng có tác dụng.
   function trangThaiDon(maDonVao) {
     var maDon = String(maDonVao || '').trim().toUpperCase();
@@ -161,10 +218,7 @@
     var dd = tab.getRange(2, 1, soDong, COT.giuDen).getValues();
     for (var i = 0; i < dd.length; i++) {
       if (String(dd[i][COT.maDon - 1]).trim().toUpperCase() !== maDon) continue;
-      var tt = chuanTrangThai(dd[i][COT.trangThai - 1]);
-      var giuDen = dd[i][COT.giuDen - 1];
-      if (tt === TT.giu) return { ok: true, trangThai: giuDen instanceof Date && giuDen.getTime() <= Date.now() ? 'het-han' : 'giu' };
-      return { ok: true, trangThai: tt === TT.daTT ? 'da-tt' : tt === TT.huy ? 'huy' : tt === TT.hetHan ? 'het-han' : 'cho' };
+      return { ok: true, trangThai: trangThaiTuDong(dd[i]) };
     }
     return { ok: true, trangThai: 'khong-co' };
   }
@@ -231,7 +285,7 @@
     }
     var gio = Number(cd[CD.gioGiu]) || 1;
     var giuDen = new Date(bayGio + gio * 3600 * 1000);
-    var dong = [maDon, tau, ngay, nguoiLon, treEm, beMienPhi, soCho, TT.giu, giuDen, new Date(bayGio), chuSach(d.hoTen, 100), sdt, ''];
+    var dong = [maDon, tau, ngay, nguoiLon, treEm, beMienPhi, soCho, TT.giu, giuDen, new Date(bayGio), chuSach(d.hoTen, 100), sdt, '', soTienHopLe(d.soTien)];
     if (viTri > 0) tab.getRange(viTri, 1, 1, dong.length).setValues([dong]);
     else { tab.appendRow(dong); viTri = tab.getLastRow(); }
     tab.getRange(viTri, COT.ngay).setNumberFormat('@').setValue(ngay);
@@ -256,7 +310,7 @@
     return vuot > 0 ? { ok: true, vuot: vuot } : { ok: true };
   }
   
-  // Gửi email đơn tới EMAIL_NHAN_DON khi web không gửi được qua FormSubmit. Có giới hạn lượt để chống spam.
+  // Gửi email đơn tới EMAIL_NHAN_DON (web gọi trước FormSubmit, để email vào hộp thư chính). Có giới hạn lượt để chống spam.
   function guiEmailDuPhong(d) {
     var maDon = String(d.maDon || '').trim().toUpperCase();
     if (!/^VT\d{6}[A-Z0-9]{4}$/.test(maDon)) return { ok: false, loi: 'du-lieu' };
@@ -286,7 +340,7 @@
       to: EMAIL_NHAN_DON,
       subject: tieuDe,
       name: 'Vé Tàu Sài Gòn',
-      body: dong.join('\n') + '\n\n(Email dự phòng gửi từ Google Sheet vì FormSubmit không gửi được.)'
+      body: dong.join('\n') + '\n\n(Email gửi từ Google Sheet của web vetausaigon.vn.)'
     });
     cache.put(khoaLuot, String(luot + 1), 700);
     cache.put('email-don-' + maDon, '1', 120);
@@ -332,11 +386,167 @@
     var soCho = nguoiLon + treEm + (laCo(bang.caiDat[CD.tinhBe]) ? beMienPhi : 0);
     var vuot = soCho - conLai(bang, tau, ngay, maDon);
     var tab = layTab(TAB.don);
-    tab.appendRow([maDon, tau, ngay, nguoiLon, treEm, beMienPhi, soCho, TT.daTT, '', new Date(), chuSach(d.hoTen, 100), chuanSdt(d.sdt), '']);
+    tab.appendRow([maDon, tau, ngay, nguoiLon, treEm, beMienPhi, soCho, TT.daTT, '', new Date(), chuSach(d.hoTen, 100), chuanSdt(d.sdt), '', soTienHopLe(d.soTien)]);
     var viTri = tab.getLastRow();
     tab.getRange(viTri, COT.ngay).setNumberFormat('@').setValue(ngay);
     tab.getRange(viTri, COT.sdt).setNumberFormat('@').setValue(chuanSdt(d.sdt));
     return vuot > 0 ? { ok: true, moiTao: true, vuot: vuot } : { ok: true, moiTao: true };
+  }
+
+  /* ---------- SePay: tiền vào tài khoản thì tự xác nhận đơn ---------- */
+  // SePay gửi: { id, gateway, transactionDate, accountNumber, code, content, transferType: 'in'|'out', transferAmount, referenceCode, ... }
+  // Luôn trả { success: true } khi đã ghi nhận (kể cả giao dịch không khớp đơn) để SePay không gửi lại mãi.
+  function nhanWebhookSePay(maVao, gd) {
+    var khoa = LockService.getScriptLock();
+    if (!khoa.tryLock(20000)) return traJson({ success: false, loi: 'ban' });
+    try {
+      var bang = docBang();
+      var maDung = String(bang.caiDat[CD.sepay] || '').trim();
+      if (!maDung || String(maVao || '').trim() !== maDung) return traJson({ success: false, loi: 'ma' });
+      if (!gd || typeof gd !== 'object' || gd.id === undefined || gd.id === null) return traJson({ success: false, loi: 'du-lieu' });
+      var idGd = String(gd.id).slice(0, 40);
+      var tabGd = layTab(TAB.giaoDich);
+      if (tabGd.getLastRow() < 1) tabGd.getRange(1, 1, 1, TIEU_DE_GIAO_DICH.length).setValues([TIEU_DE_GIAO_DICH]);
+      var lichSu = tabGd.getDataRange().getValues();
+      for (var i = 1; i < lichSu.length; i++) if (String(lichSu[i][0]) === idGd) return traJson({ success: true, trung: true });
+      var soTien = soTienHopLe(gd.transferAmount);
+      var noiDung = chuSach(gd.content, 200);
+      var maDon = timMaDonTrongNoiDung(String(gd.code || '') + ' ' + String(gd.content || ''));
+      var kq = gd.transferType !== 'in' ? 'Bỏ qua (tiền ra)' : xuLyTienVao(bang, maDon, soTien, lichSu);
+      tabGd.appendRow([idGd, chuSach(gd.transactionDate, 30), chuSach(gd.gateway, 40), chuSach(gd.accountNumber, 30), soTien, noiDung, maDon || '', kq.ghi || kq]);
+      if (kq.email) baoMsNguyen(kq.email, maDon, soTien, noiDung);
+      return traJson({ success: true });
+    } catch (loi) {
+      return traJson({ success: false, loi: 'may-chu' });
+    } finally {
+      SpreadsheetApp.flush();
+      khoa.releaseLock();
+    }
+  }
+
+  // Mã đơn trong nội dung chuyển khoản. Ngân hàng hay chèn dấu cách, gạch ngang hoặc viết thường: bỏ hết rồi mới tìm.
+  function timMaDonTrongNoiDung(noiDung) {
+    var gon = String(noiDung || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ');
+    var tungTu = gon.split(' ').filter(function (t) { return /^VT\d{6}[A-Z0-9]{4}$/.test(t); });
+    if (tungTu.length) return tungTu[0];
+    var m = /VT\d{6}[A-Z0-9]{4}/.exec(gon.replace(/ /g, ''));
+    return m ? m[0] : '';
+  }
+
+  // Trả { ghi: 'kết quả ghi vào tab Giao dịch', email?: 'tiêu đề email báo Ms Nguyên' }.
+  function xuLyTienVao(bang, maDon, soTien, lichSu) {
+    if (!soTien) return { ghi: 'Bỏ qua (số tiền không đọc được)' };
+    if (!maDon) return { ghi: 'Không thấy mã đơn – kiểm tra tay', email: 'Tiền vào không có mã đơn' };
+    var viTri = timDongDon(bang, maDon);
+    if (viTri < 0) return { ghi: 'Mã đơn chưa có trong Sheet – kiểm tra tay', email: 'Tiền vào đơn ' + maDon + ' (chưa có trong Sheet)' };
+    var don = bang.don[viTri - 2];
+    // Cộng mọi lần chuyển của đơn này (khách chuyển làm 2 lần vẫn đủ).
+    var daNhan = soTien;
+    for (var i = 1; i < lichSu.length; i++) {
+      if (String(lichSu[i][6]) === maDon && !/^Bỏ qua/.test(String(lichSu[i][7]))) daNhan += soTienHopLe(lichSu[i][4]);
+    }
+    var tab = layTab(TAB.don);
+    var ghiChu = (don.ghiChu ? don.ghiChu + ' | ' : '') + 'SePay ' + dinhDangTien(soTien) + ' lúc ' + Utilities.formatDate(new Date(), MUI_GIO, 'dd/MM HH:mm');
+    tab.getRange(viTri, COT.ghiChu).setValue(ghiChu.slice(-500));
+    if (don.trangThai === TT.daTT) return { ghi: 'Đơn đã thanh toán trước đó – chuyển thêm?', email: 'Đơn ' + maDon + ' đã thanh toán nhưng có tiền vào thêm' };
+    if (don.trangThai === TT.huy) return { ghi: 'Đơn đang Hủy – kiểm tra tay', email: 'Tiền vào đơn đã hủy ' + maDon };
+    var canTra = don.soTien;
+    var san = (GIA_SAN[don.tau] || 0) * Math.max(1, don.nguoiLon);
+    if (!canTra || canTra < san) {
+      if (don.trangThai !== TT.choXN) tab.getRange(viTri, COT.trangThai).setValue(TT.choXN);
+      return { ghi: 'Đơn không có số tiền hợp lệ – kiểm tra tay', email: 'Kiểm tra tay đơn ' + maDon + ' (đã nhận ' + dinhDangTien(daNhan) + ')' };
+    }
+    if (daNhan < canTra) {
+      if (don.trangThai !== TT.choXN) tab.getRange(viTri, COT.trangThai).setValue(TT.choXN);
+      return { ghi: 'Chuyển thiếu ' + dinhDangTien(canTra - daNhan), email: 'Đơn ' + maDon + ' chuyển thiếu ' + dinhDangTien(canTra - daNhan) };
+    }
+    if (coGiaDacBiet(don.tau, don.ngay)) {
+      if (don.trangThai !== TT.choXN) tab.getRange(viTri, COT.trangThai).setValue(TT.choXN);
+      return { ghi: 'Ngày có giá đặc biệt – kiểm tra tay', email: 'Kiểm tra tay đơn ' + maDon + ' (ngày giá đặc biệt, đã nhận ' + dinhDangTien(daNhan) + ')' };
+    }
+    // Đơn quá hạn giữ chỗ mà ngày đó đã hết chỗ: không tự xác nhận, để Ms Nguyên hỏi tàu.
+    if (!chiemCho(don, Date.now()) && conLai(bang, don.tau, don.ngay, maDon) < don.soCho) {
+      tab.getRange(viTri, COT.trangThai).setValue(TT.choXN);
+      return { ghi: 'Đủ tiền nhưng ngày đã hết chỗ – kiểm tra tay', email: 'Đơn ' + maDon + ' đủ tiền nhưng ngày đi đã hết chỗ' };
+    }
+    tab.getRange(viTri, COT.trangThai).setValue(TT.daTT);
+    return { ghi: 'Đã xác nhận tự động', email: 'Đã nhận đủ tiền đơn ' + maDon + ' – tạo phiếu gửi khách' };
+  }
+
+  function dinhDangTien(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
+
+  function baoMsNguyen(tieuDe, maDon, soTien, noiDung) {
+    try {
+      MailApp.sendEmail({
+        to: EMAIL_NHAN_DON, subject: '[SePay] ' + tieuDe,
+        body: 'Mã đơn: ' + (maDon || '(không có)') + '\nSố tiền: ' + dinhDangTien(soTien) + '\nNội dung chuyển khoản: ' + noiDung +
+          '\n\nXem tab "Giao dịch SePay" và "Đơn giữ chỗ" trong Google Sheet. Phiếu và code vé vẫn tạo ở trang xác nhận như cũ.'
+      });
+    } catch (loi) { /* chưa cấp quyền gửi email: vẫn ghi vào Sheet */ }
+  }
+
+  /* ---------- Giá đặc biệt (ngày lễ) ---------- */
+  // GET ?action=giaDacBiet → { ok, ds: [{ dot, tau, tu, den, mon, gia, ghiChu }] } (bỏ đợt đã qua). Giá là công khai nên không cần mã.
+  function docGiaDacBiet(boDotCu) {
+    var tab = layTab(TAB.giaDB);
+    var dd = tab.getLastRow() > 1 ? tab.getRange(2, 1, tab.getLastRow() - 1, TIEU_DE_GIA_DB.length).getValues() : [];
+    var homNay = Utilities.formatDate(new Date(), MUI_GIO, 'yyyy-MM-dd');
+    var ds = [];
+    for (var i = 0; i < dd.length; i++) {
+      var r = dd[i];
+      var tau = String(r[1]).trim(), tu = chuanNgay(r[2]), den = chuanNgay(r[3]) || chuanNgay(r[2]);
+      var mon = String(r[4]).trim(), gia = soTienHopLe(r[5]);
+      if (DS_TAU.indexOf(tau) === -1 || !tu || !den || den < tu || !/^[^|]{1,40}\|[^|]{1,80}$/.test(mon) || !gia) continue;
+      if (boDotCu && den < homNay) continue;
+      ds.push({ dot: String(r[0]).trim(), tau: tau, tu: tu, den: den, mon: mon, gia: gia, ghiChu: String(r[6] || '').slice(0, 100) });
+    }
+    return { ok: true, ds: ds };
+  }
+
+  // POST { action: 'luuGiaDacBiet', ma, tau, tu, den, ghiChu, gia: { 'Buffet|Tầng 1': 700000, ... } } (ma = Mã quản lý).
+  function luuGiaDacBiet(d) {
+    var bang = docBang();
+    if (!bang.caiDat[CD.ma] || String(d.ma || '') !== String(bang.caiDat[CD.ma])) return { ok: false, loi: 'ma' };
+    var tau = String(d.tau || ''), tu = String(d.tu || ''), den = String(d.den || d.tu || '');
+    if (DS_TAU.indexOf(tau) === -1 || !laNgay(tu) || !laNgay(den) || den < tu) return { ok: false, loi: 'du-lieu' };
+    var gia = d.gia && typeof d.gia === 'object' ? d.gia : {};
+    var dong = [];
+    var dot = 'D' + Utilities.formatDate(new Date(), MUI_GIO, 'yyMMddHHmmss');
+    for (var mon in gia) {
+      if (!Object.prototype.hasOwnProperty.call(gia, mon) || !/^[^|=+\-@][^|]{0,39}\|[^|]{1,80}$/.test(mon)) continue;
+      var g = soTienHopLe(gia[mon]);
+      if (!g) continue;
+      dong.push([dot, tau, tu, den, mon, g, chuSach(d.ghiChu, 100), new Date()]);
+      if (dong.length >= 60) break;
+    }
+    if (!dong.length) return { ok: false, loi: 'du-lieu' };
+    var tab = layTab(TAB.giaDB);
+    if (tab.getLastRow() < 1) tab.getRange(1, 1, 1, TIEU_DE_GIA_DB.length).setValues([TIEU_DE_GIA_DB]);
+    var dau = tab.getLastRow() + 1;
+    tab.getRange(dau, 1, dong.length, TIEU_DE_GIA_DB.length).setValues(dong);
+    tab.getRange(dau, 3, dong.length, 2).setNumberFormat('@');
+    return { ok: true, dot: dot, soDong: dong.length };
+  }
+
+  // POST { action: 'xoaGiaDacBiet', ma, dot }: xoá cả đợt.
+  function xoaGiaDacBiet(d) {
+    var bang = docBang();
+    if (!bang.caiDat[CD.ma] || String(d.ma || '') !== String(bang.caiDat[CD.ma])) return { ok: false, loi: 'ma' };
+    var dot = String(d.dot || '').trim();
+    if (!dot) return { ok: false, loi: 'du-lieu' };
+    var tab = layTab(TAB.giaDB);
+    var xoa = 0;
+    for (var i = tab.getLastRow(); i >= 2; i--) {
+      if (String(tab.getRange(i, 1).getValues()[0][0]).trim() === dot) { tab.deleteRow(i); xoa++; }
+    }
+    return { ok: true, soDong: xoa };
+  }
+
+  // SePay: ngày có giá đặc biệt thì không tự xác nhận (số tiền do máy khách tính), để Ms Nguyên kiểm tra.
+  function coGiaDacBiet(tau, ngay) {
+    var ds = docGiaDacBiet(false).ds;
+    for (var i = 0; i < ds.length; i++) if (ds[i].tau === tau && ds[i].tu <= ngay && ngay <= ds[i].den) return true;
+    return false;
   }
 
   /* ---------- Tính chỗ ---------- */
@@ -372,7 +582,8 @@
         soCho: Number(soCho) || 0, trangThai: chuanTrangThai(r[COT.trangThai - 1]),
         // Đơn "Giữ chỗ" nhập tay không ghi "Giữ đến": coi như giữ tới khi người quản lý đổi trạng thái.
         giuDen: giuDen instanceof Date ? giuDen.getTime() : Infinity,
-        sdt: chuanSdt(r[COT.sdt - 1])
+        sdt: chuanSdt(r[COT.sdt - 1]), nguoiLon: soNguyen(r[COT.nguoiLon - 1]),
+        soTien: soTienHopLe(r[COT.soTien - 1]), ghiChu: String(r[COT.ghiChu - 1] || '')
       });
     }
     return { caiDat: caiDat, hetCho: hetCho, soChoRieng: soChoRieng, don: don };
@@ -592,6 +803,11 @@
     if (so >= toiDa) return false;
     cache.put(khoa, String(so + 1), 700);
     return true;
+  }
+  // Số tiền: số nguyên dương dưới 1 tỷ (chữ "1.234.000" hoặc "1,234,000 đ" cũng đọc được); sai thì 0.
+  function soTienHopLe(x) {
+    var n = typeof x === 'number' ? Math.round(x) : parseInt(String(x === undefined || x === null ? '' : x).replace(/[^0-9]/g, ''), 10);
+    return isNaN(n) || n <= 0 || n >= 1e9 ? 0 : n;
   }
   function soNguyen(x) { var n = parseInt(x, 10); return isNaN(n) || n < 0 ? 0 : n; }
   function laNgay(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T00:00:00').getTime()); }

@@ -15,6 +15,9 @@ var hamLichCho = (typeof trangThaiNgay === 'function')
     giuChoOnline: typeof giuChoOnline === 'function' ? giuChoOnline : function () { return Promise.resolve({ ok: false, loi: 'chua-cai' }); },
     urlLichOnline: typeof urlLichOnline === 'function' ? urlLichOnline : function () { return ''; },
     theoDoiThanhToan: typeof theoDoiThanhToan === 'function' ? theoDoiThanhToan : function () { return function () {}; },
+    theoDoiNhieuDon: typeof theoDoiNhieuDon === 'function' ? theoDoiNhieuDon : function () { return { them: function () {}, bo: function () {}, dung: function () {} }; },
+    taiGiaDacBiet: typeof taiGiaDacBiet === 'function' ? taiGiaDacBiet : function () { return Promise.resolve([]); },
+    giaDacBietCuaNgay: typeof giaDacBietCuaNgay === 'function' ? giaDacBietCuaNgay : function () { return {}; },
     trangThaiDonOnline: typeof trangThaiDonOnline === 'function' ? trangThaiDonOnline : function () { return Promise.resolve(''); }
   }
   : (typeof require === 'function' ? require('./lich-cho.js')
@@ -153,8 +156,27 @@ function layDongDon(tau, don, bangTreEm) {
         });
       }
     }
+    // Tàu có phụ thu khi cả đơn chỉ 1 suất set menu (Indochina Queen: 100.000 VND/suất).
+    if (tau.phuThuSetMotKhach && dong.length === 1 && dong[0].soLuong === 1) {
+      dong.push({ ten: 'Phụ thu set menu cho 01 khách', gia: tau.phuThuSetMotKhach, soLuong: 1, thanhTien: tau.phuThuSetMotKhach });
+    }
   }
   return dong;
+}
+
+// Các loại set đã chọn, bỏ phần đuôi suất trẻ em ("Queen 2 – Trẻ em …" là loại "Queen 2").
+function cacLoaiSetDaChon(tau, don) {
+  var loai = [];
+  var nhom = hamHienThi.layThucDonTheoLoai(tau).setMenu;
+  for (var i = 0; i < nhom.length; i++) {
+    for (var j = 0; j < nhom[i].dong.length; j++) {
+      var mon = nhom[i].dong[j];
+      if (!soNguyen(don.mon && don.mon[mon.ma])) continue;
+      var goc = String(mon.ten).split(' – ')[0];
+      if (loai.indexOf(goc) === -1) loai.push(goc);
+    }
+  }
+  return loai;
 }
 
 // Quy định chung: 2 người lớn kèm 1 trẻ em (ít nhất 1 bé cho đoàn có người lớn).
@@ -262,6 +284,8 @@ function kiemTraBuoc1(don, danhSachTau, homNay) {
       else if (soNguyen(don.nguoiLon) < 1) loi.mon = 'Ít nhất 1 người lớn.';
     } else if (layDongDon(tau, don, null).length === 0) {
       loi.mon = 'Vui lòng chọn ít nhất 1 suất set menu.';
+    } else if (tau.motLoaiSetMoiDoan && cacLoaiSetDaChon(tau, don).length > 1) {
+      loi.mon = 'Theo quy định của tàu, mỗi đoàn chọn thống nhất 01 loại set menu (suất trẻ em cũng cùng loại đó).';
     }
   }
   return { hopLe: Object.keys(loi).length === 0, loi: loi };
@@ -449,10 +473,12 @@ function guiBaoDaChuyen(don, tau, bangTreEm, cauHinhThanhToan) {
     if (kqChuyen && kqChuyen.ok) { don.daChuyen = kqChuyen.vuot ? 'vuot' : 'ok'; don.vuotCho = kqChuyen.vuot || 0; }
     else if (kqChuyen) { don.daChuyen = kqChuyen.loi === 'da-huy' ? 'da-huy' : 'loi'; don.loiChuyen = kqChuyen.loi || ''; }
     var duLieu = taoDuLieuEmail(don, tau, bangTreEm, tk, linkXacNhan);
-    return guiEmailDatCho(duLieu, typeof fetch === 'function' ? fetch.bind(window) : null).then(function (ok) {
-      // FormSubmit lỗi: nhờ Google Sheet gửi email tới hộp thư nhận đơn.
-      if (ok) return true;
-      return hamLichCho.giuChoOnline({ action: 'email', maDon: don.maDon, duLieu: duLieu }).then(function (kq) { return !!(kq && kq.ok); });
+    var quaFormSubmit = function () { return guiEmailDatCho(duLieu, typeof fetch === 'function' ? fetch.bind(window) : null); };
+    // Có Google Sheet: Sheet gửi email trước (gửi từ Gmail của chủ Sheet nên vào hộp thư chính, không vào Spam như FormSubmit);
+    // Sheet lỗi thì mới gửi qua FormSubmit. Chưa cài Sheet thì chỉ có FormSubmit.
+    if (!hamLichCho.urlLichOnline()) return quaFormSubmit();
+    return hamLichCho.giuChoOnline({ action: 'email', maDon: don.maDon, duLieu: duLieu }).then(function (kq) {
+      return kq && kq.ok ? true : quaFormSubmit();
     });
   }).then(null, function () { return false; });
 }
@@ -509,8 +535,64 @@ function taoLinkVietQR(taiKhoan, soTien, noiDung) {
 }
 
 function tomTatDon(don, tau, bangTreEm) {
-  var dong = layDongDon(tau, don, bangTreEm);
-  return { dong: dong, tong: tinhTongDon(dong), khach: demKhach(don, tau, bangTreEm) };
+  // Giá riêng (phiếu nhập tay, giá ngày lễ) thay giá bảng của đúng món; dòng thêm cộng vào cuối.
+  var tauTinh = apGiaRieng(tau, chuanGiaRieng(don.giaRieng));
+  var dong = layDongDon(tauTinh, don, bangTreEm);
+  var them = chuanDongThem(don.dongThem);
+  for (var i = 0; i < them.length; i++) {
+    dong.push({ ten: them[i].ten, gia: them[i].gia, soLuong: them[i].soLuong, thanhTien: them[i].gia * them[i].soLuong, dongThem: true });
+  }
+  return { dong: dong, tong: tinhTongDon(dong), khach: demKhach(don, tauTinh, bangTreEm) };
+}
+
+// Giá riêng: { 'chiSoBang:chiSoDong': giá } (số nguyên dương dưới 1 tỷ, tối đa 60 món). Dữ liệu sai thì bỏ.
+function chuanGiaRieng(x) {
+  var ra = {};
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return ra;
+  var dem = 0;
+  for (var ma in x) {
+    if (!Object.prototype.hasOwnProperty.call(x, ma) || !/^\d{1,2}:\d{1,3}$/.test(ma)) continue;
+    var g = Number(x[ma]);
+    if (!isFinite(g) || g !== Math.round(g) || g <= 0 || g >= 1e9) continue;
+    ra[ma] = g;
+    if (++dem >= 60) break;
+  }
+  return ra;
+}
+// Dòng thêm: [{ ten, gia, soLuong }] tối đa 10 dòng; giá âm là giảm giá. Dòng thiếu tên hoặc giá thì bỏ.
+function chuanDongThem(x) {
+  if (!Array.isArray(x)) return [];
+  var ra = [];
+  for (var i = 0; i < x.length && ra.length < 10; i++) {
+    var d = x[i] || {};
+    var ten = String(d.ten === undefined || d.ten === null ? '' : d.ten).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 80);
+    var gia = Number(d.gia);
+    var sl = d.soLuong === undefined || d.soLuong === '' ? 1 : Number(d.soLuong);
+    if (!ten || !isFinite(gia) || gia !== Math.round(gia) || gia === 0 || Math.abs(gia) >= 1e9) continue;
+    if (!isFinite(sl) || sl !== Math.round(sl) || sl < 1 || sl > 999) continue;
+    ra.push({ ten: ten, gia: gia, soLuong: sl });
+  }
+  return ra;
+}
+// Bản sao của tàu với giá đã thay; không có giá riêng thì trả đúng tàu cũ.
+function apGiaRieng(tau, giaRieng) {
+  if (!tau || !giaRieng || !Object.keys(giaRieng).length) return tau;
+  var ban = {};
+  for (var k in tau) if (Object.prototype.hasOwnProperty.call(tau, k)) ban[k] = tau[k];
+  ban.bangGia = (tau.bangGia || []).map(function (bang, i) {
+    var moi = {};
+    for (var k2 in bang) if (Object.prototype.hasOwnProperty.call(bang, k2)) moi[k2] = bang[k2];
+    moi.dong = (bang.dong || []).map(function (d, j) {
+      var g = giaRieng[i + ':' + j];
+      if (!g) return d;
+      var dm = {};
+      for (var k3 in d) if (Object.prototype.hasOwnProperty.call(d, k3)) dm[k3] = d[k3];
+      dm.gia = g;
+      return dm;
+    });
+    return moi;
+  });
+  return ban;
 }
 
 // Khách đang xem web bằng tiếng Anh không (nút EN). Báo cho Ms Nguyên để trả lời bằng tiếng Anh.
@@ -1049,8 +1131,10 @@ function anhQRLoi(img) {
 }
 
 // Khách đã chọn hình thức chuyển khoản chưa (chọn xuất VAT ở bước trước là đã chọn tài khoản công ty).
+// Tài khoản công ty chỉ nhận khi khách đã điền thông tin xuất hóa đơn VAT (yêu cầu 07/12/2026);
+// không xuất VAT thì chỉ chuyển vào tài khoản cá nhân.
 function daChonTaiKhoan(don) {
-  return !!don.vat || don.taiKhoan === 'caNhan' || don.taiKhoan === 'congTy';
+  return !!don.vat || don.taiKhoan === 'caNhan';
 }
 
 function taoKhoiThanhToan(don, tau, bangTreEm, cauHinhThanhToan) {
@@ -1067,15 +1151,18 @@ function taoKhoiThanhToan(don, tau, bangTreEm, cauHinhThanhToan) {
     html += '<div class="chon-tai-khoan" role="radiogroup">';
     var cacTk = ['caNhan', 'congTy'];
     for (var i = 0; i < cacTk.length; i++) {
-      var chon = don.taiKhoan === cacTk[i];
-      html += '<label class="the-tai-khoan' + (chon ? ' dang-chon' : '') + '"><input type="radio" name="taiKhoan" value="' + cacTk[i] + '"' + (chon ? ' checked' : '') + '>' +
-        '<span><strong>' + e(cauHinhThanhToan[cacTk[i]].tieuDe) + '</strong><small>' + e(cauHinhThanhToan[cacTk[i]].nganHang + ' · ' + cauHinhThanhToan[cacTk[i]].chuTaiKhoan) + '</small></span></label>';
+      var chon = don.taiKhoan === cacTk[i] && cacTk[i] === 'caNhan';
+      var khoa = cacTk[i] === 'congTy';
+      html += '<label class="the-tai-khoan' + (chon ? ' dang-chon' : '') + (khoa ? ' bi-khoa' : '') + '"><input type="radio" name="taiKhoan" value="' + cacTk[i] + '"' + (chon ? ' checked' : '') + (khoa ? ' disabled' : '') + '>' +
+        '<span><strong>' + e(cauHinhThanhToan[cacTk[i]].tieuDe) + '</strong><small>' + e(cauHinhThanhToan[cacTk[i]].nganHang + ' · ' + cauHinhThanhToan[cacTk[i]].chuTaiKhoan) + '</small>' +
+        (khoa ? '<small class="can-vat">Chỉ nhận khi quý khách điền thông tin xuất hóa đơn VAT.</small>' : '') + '</span></label>';
     }
-    html += '</div>';
+    html += '</div><p class="hop-vat">Muốn chuyển khoản vào <b>tài khoản công ty</b>, quý khách vui lòng điền thông tin công ty (mã số thuế) để xuất hóa đơn VAT. ' +
+      '<button type="button" class="nut-phu" data-viec="dien-vat">Điền thông tin VAT</button></p>';
   } else {
     html += '<p class="hop-vat">Quý khách chọn <b>xuất hóa đơn VAT</b> nên vui lòng chuyển khoản vào tài khoản công ty.</p>';
   }
-  if (!daChonTaiKhoan(don)) return html + '<p class="hop-vat">Vui lòng chọn một trong hai hình thức chuyển khoản để hiện mã QR.</p>';
+  if (!daChonTaiKhoan(don)) return html + '<p class="hop-vat">Vui lòng chọn tài khoản cá nhân để hiện mã QR.</p>';
   html += '<div class="hop-chuyen-khoan">' +
     '<div class="qr"><img src="' + e(anhQR) + '" alt="Mã QR chuyển khoản ' + e(tk.nganHang + ' ' + tk.soTaiKhoan) + '" onerror="anhQRLoi(this)">' +
     '<small>' + (tk.anhQR ? 'Quét mã rồi nhập đúng số tiền và nội dung bên cạnh' : 'Quét bằng app ngân hàng – số tiền và nội dung đã điền sẵn') + '</small></div>' +
@@ -1164,7 +1251,14 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
   }
   hienNgayDaChon();
 
-  function tauHienTai() { return timTauTheoSlug(danhSachTau, don.slugTau); }
+  // Tàu đang chọn, đã áp giá đặc biệt (ngày lễ) của ngày đang chọn nếu có. don.giaRieng đi theo đơn tới email và trang xác nhận.
+  // Chế độ Ms Nguyên cũng áp giá đặc biệt (nhập lại đơn Zalo đúng giá ngày đó).
+  function tauHienTai() {
+    var goc = timTauTheoSlug(danhSachTau, don.slugTau);
+    don.giaRieng = goc && don.ngay ? hamLichCho.giaDacBietCuaNgay(goc, don.ngay) : {};
+    return apGiaRieng(goc, chuanGiaRieng(don.giaRieng));
+  }
+  var dauGiaDacBiet = '';
 
   function veMon() {
     khungMon.innerHTML = taoKhoiChonMon(tauHienTai(), don, bangTreEm, lienHe);
@@ -1172,10 +1266,18 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
   var thanhDuoi = document.getElementById('thanh-lien-he');
   var soKhachLich = 0;
   function veTomTat() {
+    // Đổi ngày / đổi tàu làm đổi giá đặc biệt: vẽ lại danh sách món để khách thấy đúng giá.
+    tauHienTai();
+    var dauMoi = don.slugTau + '|' + JSON.stringify(don.giaRieng || {});
+    if (dauMoi !== dauGiaDacBiet) { var lanDau = !dauGiaDacBiet; dauGiaDacBiet = dauMoi; if (!lanDau) veMon(); }
     var choMoi = soChoCuaDon(don, tauHienTai(), bangTreEm);
     var soMoi = choMoi.tong + '|' + choMoi.beMienPhi;
     if (typeof lich !== 'undefined' && lich && soMoi !== soKhachLich) { soKhachLich = soMoi; lich.ve(); boChonNgayHetCho(); }
-    if (khungTomTat) khungTomTat.innerHTML = taoTomTatDon(don, tauHienTai(), bangTreEm, '');
+    if (khungTomTat) {
+      khungTomTat.innerHTML = (don.giaRieng && Object.keys(don.giaRieng).length
+        ? '<p class="bao-gia-dac-biet">Ngày ' + escapeHtmlDatCho(dinhDangNgay(don.ngay)) + ' áp dụng giá đặc biệt (ngày lễ). Giá bên dưới đã cập nhật.</p>' : '') +
+        taoTomTatDon(don, tauHienTai(), bangTreEm, '');
+    }
     if (thanhDuoi) {
       var tong = tomTatDon(don, tauHienTai(), bangTreEm).tong;
       thanhDuoi.hidden = false;
@@ -1249,17 +1351,22 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
   // Ms Nguyên xác nhận xong thì màn hình chờ của khách tự đổi (cần lịch online; chưa cài thì giữ màn hình chờ).
   var khoDon = null;
   try { khoDon = window.localStorage; } catch (loiKho) { /* trình duyệt chặn: chỉ theo dõi khi còn mở trang */ }
-  var dangTheoDoi = {};
+  // Một đồng hồ cho mọi đơn trên trang (đơn vừa gửi + đơn cũ chưa có kết quả): 30 giây hỏi 1 lần cho tất cả.
+  var baoKetQuaTheoMa = {};
+  var boTheoDoi = null;
   function theoDoiDon(maDon, baoKetQua) {
-    if (dangTheoDoi[maDon]) dangTheoDoi[maDon]();
-    dangTheoDoi[maDon] = hamLichCho.theoDoiThanhToan(maDon, function (ttSheet) {
-      var tt = trangThaiTuSheet(ttSheet);
-      if (!tt) return;
-      if (tt === 'da-tt') quenDonChoXacNhan(maDon, khoDon);
-      doiTrangThaiDonCuaToi(maDon, tt, khoDon);
-      // Màn hình chờ và thông báo đầu trang chỉ đổi khi có kết quả cuối (đã thanh toán hoặc đã hủy).
-      if (tt === 'da-tt' || tt === 'huy') baoKetQua(tt);
-    });
+    if (!boTheoDoi) {
+      boTheoDoi = hamLichCho.theoDoiNhieuDon(function (ma, ttSheet) {
+        var tt = trangThaiTuSheet(ttSheet);
+        if (!tt) return;
+        if (tt === 'da-tt') quenDonChoXacNhan(ma, khoDon);
+        doiTrangThaiDonCuaToi(ma, tt, khoDon);
+        // Màn hình chờ và thông báo đầu trang chỉ đổi khi có kết quả cuối (đã thanh toán hoặc đã hủy).
+        if ((tt === 'da-tt' || tt === 'huy') && baoKetQuaTheoMa[ma]) baoKetQuaTheoMa[ma](tt);
+      });
+    }
+    baoKetQuaTheoMa[maDon] = baoKetQua;
+    boTheoDoi.them(maDon);
   }
   function theoDoiDonVuaGui(maDon) {
     if (cheDoMsNguyen || !hamLichCho.urlLichOnline()) return;
@@ -1433,6 +1540,8 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
       hamLichCho.giuChoOnline({
         action: 'giu', maDon: don.maDon, tau: don.slugTau, ngay: don.ngay,
         nguoiLon: cho.nguoiLon, treEm: cho.treEm, beMienPhi: cho.beMienPhi,
+        // Số tiền khách sẽ chuyển (đúng số trên mã QR): SePay đối chiếu để tự xác nhận khi tiền vào.
+        soTien: tomTatDon(don, tauHienTai(), bangTreEm).tong,
         hoTen: don.hoTen.trim(), sdt: chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai
       }).then(function (kq) {
         nut.disabled = false;
@@ -1537,6 +1646,16 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
     if (!cheDoMsNguyen) luuDonCuaToi(don, 'chua-chuyen', khoDon);
   });
   khungThanhToan.addEventListener('click', function (e) {
+    // Khách muốn chuyển vào tài khoản công ty: quay lại bước 2, tích sẵn "Xuất hóa đơn VAT".
+    if (e.target.closest('[data-viec="dien-vat"]')) {
+      el.vat.checked = true;
+      don.vat = true;
+      goc.querySelector('#khung-vat').hidden = false;
+      denBuoc(2);
+      var oTen = el.congTyTen || goc.querySelector('#khung-vat input');
+      if (oTen && oTen.focus) oTen.focus();
+      return;
+    }
     var nut = e.target.closest('[data-chep]');
     if (!nut) return;
     saoChepNoiDung(nut.getAttribute('data-chep'), function (ok) {
@@ -1550,6 +1669,13 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
   veTomTat();
   denBuocDau();
   theoDoiDonCu();
+  // Giá đặc biệt (ngày lễ) tải từ Google Sheet: có thì vẽ lại món và tổng tiền theo giá mới.
+  hamLichCho.taiGiaDacBiet().then(function (ds) {
+    if (!ds || !ds.length) return;
+    dauGiaDacBiet = '';
+    veMon();
+    veTomTat();
+  });
   function denBuocDau() {
     for (var i = 0; i < cacBuoc.length; i++) cacBuoc[i].hidden = cacBuoc[i].getAttribute('data-buoc') !== '1';
   }
@@ -1729,7 +1855,7 @@ function khoiChayTrangXacNhan() {
     var cho = soChoCuaDon(don, tau, GIA_TRE_EM);
     return giuChoOnline({
       action: 'xacNhan', maDon: don.maDon, ma: ma, tau: don.slugTau, ngay: don.ngay,
-      nguoiLon: cho.nguoiLon, treEm: cho.treEm, beMienPhi: cho.beMienPhi,
+      nguoiLon: cho.nguoiLon, treEm: cho.treEm, beMienPhi: cho.beMienPhi, soTien: tomTatDon(don, tau, GIA_TRE_EM).tong,
       hoTen: don.hoTen, sdt: chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai
     }).then(function (kq) {
       if (kq.ok && kq.moiTao) return ' Đơn chưa có trong Google Sheet nên web đã thêm dòng “Đã thanh toán”.' + (kq.vuot ? ' Ngày này đang vượt ' + kq.vuot + ' chỗ – kiểm tra với tàu.' : '');
@@ -1817,7 +1943,7 @@ if (typeof module !== 'undefined') {
   module.exports = {
     chuanHoaSoDienThoai, laEmail, laMaSoThue, timMon, layDongDon, tinhTongDon, demKhach, kiemTraBuoc1, kiemTraBuoc2,
     taoMaDon, laMaDon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
-    taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan,
+    taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan,
     dinhDangNgay, ngayHomNayDiaPhuong, docThamSoUrl, layGiaTreEm, DIA_CHI_NHAN_EMAIL, URL_FORMSUBMIT
   };
 }

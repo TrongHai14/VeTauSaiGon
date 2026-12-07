@@ -27,6 +27,7 @@ function taoSheetGia(macDinh) {
       },
       getDataRange() { return { getValues: () => o.o.map((r) => (r || []).slice()) }; },
       appendRow(r) { o.o.push(r.slice()); },
+      deleteRow(i) { o.o.splice(i - 1, 1); },
       setColumnWidth() {}, setFrozenRows() {}
     };
     return o;
@@ -75,9 +76,9 @@ const vnHomNay = new Date(Date.now() + 7 * 3600e3);
 const MA = 'VT' + String(vnHomNay.getUTCFullYear() % 100).padStart(2, '0') + String(vnHomNay.getUTCMonth() + 1).padStart(2, '0') + String(vnHomNay.getUTCDate()).padStart(2, '0');
 const giu = (them) => Object.assign({ action: 'giu', maDon: MA + 'AAAA', tau: 'indochina-queen', ngay: NGAY, nguoiLon: 2, treEm: 0, beMienPhi: 0, hoTen: 'A', sdt: '0948170036' }, them);
 
-test('sheet: cai dat tao 5 tab, mac dinh KHONG gioi han cho (dai ly phu thuoc tau), giu 1 gio, toi da 50 khach/don, 1 don moi SDT', () => {
+test('sheet: cai dat tao 7 tab (them Giao dich SePay, Gia dac biet), mac dinh KHONG gioi han cho (dai ly phu thuoc tau), giu 1 gio, toi da 50 khach/don, 1 don moi SDT', () => {
   const { tabs } = taoSheetGia(true);
-  assert.deepStrictEqual(Object.keys(tabs).sort(), ['Cài đặt', 'Ngày hết chỗ', 'Số chỗ riêng', 'Tổng hợp', 'Đơn giữ chỗ'].sort());
+  assert.deepStrictEqual(Object.keys(tabs).sort(), ['Cài đặt', 'Ngày hết chỗ', 'Số chỗ riêng', 'Tổng hợp', 'Đơn giữ chỗ', 'Giao dịch SePay', 'Giá đặc biệt'].sort());
   const cd = Object.fromEntries(tabs['Cài đặt'].o.slice(1).map((r) => [r[0], r[1]]));
   assert.strictEqual(cd['Số chỗ mỗi ngày'], '');
   assert.strictEqual(cd['Số giờ giữ chỗ chờ chuyển khoản'], 1);
@@ -707,8 +708,12 @@ test('thanh toan: phai chon 1 trong 2 moi hien QR; chon VAT la tai khoan cong ty
   assert.ok(chua.includes('Chuyển khoản cá nhân') && !chua.includes('không xuất hóa đơn') && chua.includes('Chuyển khoản công ty (xuất hóa đơn VAT)'));
   const canhan = tt({ taiKhoan: 'caNhan' });
   assert.ok(canhan.includes('vietqr') && canhan.includes('25960437') && canhan.includes(' checked'));
+  // Từ 07/12/2026: không xuất VAT thì không được chuyển vào tài khoản công ty (ô công ty bị khoá, có nút điền VAT).
   const congty = tt({ taiKhoan: 'congTy' });
-  assert.ok(congty.includes('vietqr') && congty.includes('4988888666'));
+  assert.ok(!congty.includes('vietqr') && !congty.includes('4988888666'), 'cong ty khong VAT thi khong co QR');
+  assert.ok(/value="congTy" disabled/.test(chua) && chua.includes('data-viec="dien-vat"'));
+  assert.strictEqual(dc.daChonTaiKhoan({ taiKhoan: 'congTy' }), false);
+  assert.strictEqual(dc.daChonTaiKhoan({ taiKhoan: 'congTy', vat: true }), true);
   const vat = tt({ taiKhoan: '', vat: true });
   assert.ok(vat.includes('4988888666') && !vat.includes('value="caNhan"'));
   assert.deepStrictEqual(['', 'rac', undefined].map((k) => dc.daChonTaiKhoan({ taiKhoan: k })), [false, false, false]);
@@ -720,13 +725,13 @@ test('thanh toan: phai chon 1 trong 2 moi hien QR; chon VAT la tai khoan cong ty
 
 test('email du phong: chi gui toi hop thu nhan don, du lieu xau bi tu choi, khong gui trung, co gioi han luot', () => {
   const s = taoSheetGia(true);
-  const gui = (them) => s.post(Object.assign({ action: 'email', maDon: MA + 'EM09', duLieu: { _subject: 'Đặt chỗ mới - Indochina Queen\nBcc: x@y.z', _captcha: 'false', 'Họ tên': 'A', 'Tổng tiền': '1.124.000 VND' } }, them));
+  const gui = (them) => s.post(Object.assign({ action: 'email', maDon: MA + 'EM09', duLieu: { _subject: 'Đặt chỗ mới - Indochina Queen\nBcc: x@y.z', _captcha: 'false', 'Họ tên': 'A', 'Tổng tiền': '1.210.000 VND' } }, them));
   assert.deepStrictEqual(gui(), { ok: true });
   assert.strictEqual(s.ctx.thu.length, 1);
   const thu = s.ctx.thu[0];
   assert.strictEqual(thu.to, 'bookingindochinaqueen@gmail.com');
   assert.ok(!/\n/.test(thu.subject) && thu.subject.includes(MA + 'EM09'), 'tieu de khong chen dong moi');
-  assert.ok(thu.body.includes('Họ tên: A') && thu.body.includes('Tổng tiền: 1.124.000 VND') && !thu.body.includes('_captcha'));
+  assert.ok(thu.body.includes('Họ tên: A') && thu.body.includes('Tổng tiền: 1.210.000 VND') && !thu.body.includes('_captcha'));
   assert.deepStrictEqual(gui(), { ok: true, daGui: true }, 'cung don trong 2 phut khong gui lai');
   assert.strictEqual(s.ctx.thu.length, 1);
   assert.deepStrictEqual(gui({ maDon: 'VT990101AAAA' }), { ok: false, loi: 'du-lieu' }, 'ma don qua ngay');
@@ -737,7 +742,7 @@ test('email du phong: chi gui toi hop thu nhan don, du lieu xau bi tu choi, khon
   assert.ok(s.ctx.thu.length <= 50, 'gioi han 50 email / 10 phut: ' + s.ctx.thu.length);
 });
 
-test('web: FormSubmit loi thi nho Google Sheet gui email; ca hai loi thi bao loi; FormSubmit ok thi khong goi Sheet', async () => {
+test('web: Google Sheet gui email truoc (khong vao Spam); Sheet loi thi FormSubmit; ca hai loi thi bao loi; Sheet ok thi khong goi FormSubmit', async () => {
   const dc = require('../js/dat-cho.js');
   const { DANH_SACH_TAU, GIA_TRE_EM } = require('../js/du-lieu-tau.js');
   const { CAU_HINH } = require('../js/cau-hinh.js');
@@ -753,16 +758,20 @@ test('web: FormSubmit loi thi nho Google Sheet gui email; ca hai loi thi bao loi
     return Promise.resolve({ json: () => ({ ok: sheetOk }) });
   }; };
   try {
-    const don = () => donCuaToi({ maDon: MA + 'EM20', tongLucDat: 1124000 });
+    const don = () => donCuaToi({ maDon: MA + 'EM20', tongLucDat: 1210000 });
     datFetch(false, true);
     assert.strictEqual(await dc.guiBaoDaChuyen(don(), tau, GIA_TRE_EM, CAU_HINH.thanhToan), true);
-    assert.deepStrictEqual(goi.splice(0), ['form', 'email']);
+    assert.deepStrictEqual(goi.splice(0), ['email'], 'Sheet gui duoc thi khong goi FormSubmit');
+    datFetch(true, false);
+    assert.strictEqual(await dc.guiBaoDaChuyen(don(), tau, GIA_TRE_EM, CAU_HINH.thanhToan), true);
+    assert.deepStrictEqual(goi.splice(0), ['email', 'form'], 'Sheet loi thi FormSubmit');
     datFetch(false, false);
     assert.strictEqual(await dc.guiBaoDaChuyen(don(), tau, GIA_TRE_EM, CAU_HINH.thanhToan), false);
     goi.length = 0;
+    global.CAU_HINH = { lichChoOnline: { url: '' } };
     datFetch(true, true);
     assert.strictEqual(await dc.guiBaoDaChuyen(don(), tau, GIA_TRE_EM, CAU_HINH.thanhToan), true);
-    assert.deepStrictEqual(goi, ['form']);
+    assert.deepStrictEqual(goi, ['form'], 'chua cai Sheet thi chi FormSubmit');
   } finally { global.fetch = fetchGoc; global.location = locGoc; global.CAU_HINH = chGoc; if (winGoc === undefined) delete global.window; else global.window = winGoc; }
 });
 
@@ -880,4 +889,237 @@ test('bao cao thang: theo ngay di, chi dem da thanh toan, co cho xac nhan va huy
   s.tabs[ten].o[0][0] = 'DA SUA';
   s.ctx.baoCaoThangTruoc();
   assert.strictEqual(s.tabs[ten].o[0][0], 'DA SUA', 'khong ghi de bao cao da co');
+});
+
+/* ---------- Đợt 06/12/2026: hỏi trạng thái gộp nhiều đơn + SePay ---------- */
+const maSePay = (s) => s.tabs['Cài đặt'].o.find((r) => r && r[0] === 'Mã webhook SePay (không chia sẻ)')[1];
+const sepay = (s, ma, gd) => JSON.parse(s.ctx.doPost({ parameter: { sepay: ma }, postData: { contents: JSON.stringify(gd) } }).s);
+const gdMau = (them) => Object.assign({ id: 1001, gateway: 'Vietcombank', transactionDate: '2026-12-06 20:00:00', accountNumber: '0123', code: null, content: 'MBVCB.123 ' + MA + 'SP01 chuyen tien', transferType: 'in', transferAmount: 1210000, referenceCode: 'FT1' }, them);
+
+test('sheet: trangThaiNhieu tra trang thai nhieu don trong 1 lan, bo ma sai, toi da 20, khong lo ten', () => {
+  const s = taoSheetGia(true);
+  s.post(giu({ maDon: MA + 'NH01', hoTen: 'Khach Bi Mat' }));
+  s.post(giu({ maDon: MA + 'NH02', sdt: '0901234567' }));
+  s.post({ action: 'daChuyen', maDon: MA + 'NH02', sdt: '0901234567' });
+  const kq = s.get({ action: 'trangThaiNhieu', maDon: [MA + 'NH01', (MA + 'nh02').toLowerCase(), MA + 'NH03', 'sai'].join(',') });
+  assert.deepStrictEqual(kq, { ok: true, trangThai: { [MA + 'NH01']: 'giu', [MA + 'NH02']: 'cho', [MA + 'NH03']: 'khong-co' } });
+  assert.ok(!JSON.stringify(kq).includes('Khach'));
+  assert.deepStrictEqual(s.get({ action: 'trangThaiNhieu', maDon: 'sai,,x' }), { ok: false, loi: 'du-lieu' });
+  const nhieu = Array.from({ length: 30 }, (_, i) => MA + 'Z' + String(i).padStart(3, '0'));
+  assert.strictEqual(Object.keys(s.get({ action: 'trangThaiNhieu', maDon: nhieu.join(',') }).trangThai).length, 20);
+});
+
+test('web: trangThaiNhieuDonOnline goi 1 lan cho nhieu ma; Apps Script cu (loi action) thi hoi tung don; loi mang tra rong', async () => {
+  const { trangThaiNhieuDonOnline } = require('../js/lich-cho.js');
+  const fetchGoc = global.fetch;
+  global.CAU_HINH = { lichChoOnline: { url: 'https://script.google.com/macros/s/x/exec' } };
+  try {
+    const goi = [];
+    global.fetch = (u) => { goi.push(u); return Promise.resolve({ json: () => ({ ok: true, trangThai: { VT261031AAAA: 'cho', VT261031BBBB: 'da-tt', LA: 'x' } }) }); };
+    assert.deepStrictEqual(await trangThaiNhieuDonOnline(['VT261031AAAA', 'VT261031BBBB']), { VT261031AAAA: 'cho', VT261031BBBB: 'da-tt' });
+    assert.strictEqual(goi.length, 1);
+    assert.ok(goi[0].includes('action=trangThaiNhieu&maDon=VT261031AAAA%2CVT261031BBBB'));
+    goi.length = 0;
+    global.fetch = (u) => { goi.push(u); return Promise.resolve({ json: () => (u.includes('trangThaiNhieu') ? { ok: false, loi: 'action' } : { ok: true, trangThai: 'huy' }) }); };
+    assert.deepStrictEqual(await trangThaiNhieuDonOnline(['VT261031AAAA', 'VT261031BBBB']), { VT261031AAAA: 'huy', VT261031BBBB: 'huy' });
+    assert.strictEqual(goi.length, 3, '1 lan gop that bai + 2 lan tung don');
+    global.fetch = () => Promise.reject(new Error('mang'));
+    assert.deepStrictEqual(await trangThaiNhieuDonOnline(['VT261031AAAA', 'VT261031BBBB']), {});
+    assert.deepStrictEqual(await trangThaiNhieuDonOnline([]), {});
+  } finally { global.fetch = fetchGoc; delete global.CAU_HINH; }
+});
+
+test('web: theoDoiNhieuDon dung 1 dong ho cho moi don; don xong thi bo khoi lan hoi sau; them ma luc dang hoi thi hoi ngay sau do; het don thi khong hen', async () => {
+  const { theoDoiNhieuDon } = require('../js/lich-cho.js');
+  const setGoc = global.setTimeout, clearGoc = global.clearTimeout;
+  const hen = [];
+  global.setTimeout = (fn) => { hen.push(fn); return hen.length; };
+  global.clearTimeout = (id) => { if (id) hen[id - 1] = null; };
+  const chay = () => { const f = hen.filter(Boolean); hen.length = 0; f.forEach((x) => x()); };
+  const nghi = () => new Promise((xong) => setImmediate(xong));
+  try {
+    const lanHoi = []; const bao = [];
+    let dap = {};
+    let traLoi = null;
+    const tb = theoDoiNhieuDon((ma, tt) => bao.push(ma + ':' + tt), (ds) => { lanHoi.push(ds.slice()); return new Promise((x) => { traLoi = () => x(dap); }); });
+    tb.them('VT261031AAAA');
+    tb.them('VT261031BBBB');
+    assert.deepStrictEqual(lanHoi, [['VT261031AAAA']], 'hoi ngay ma dau');
+    dap = { VT261031AAAA: 'cho' };
+    traLoi(); await nghi();
+    assert.deepStrictEqual(lanHoi[1], ['VT261031AAAA', 'VT261031BBBB'], 'ma them luc dang hoi duoc hoi ngay, gop chung');
+    dap = { VT261031AAAA: 'cho', VT261031BBBB: 'da-tt' };
+    traLoi(); await nghi();
+    assert.deepStrictEqual(bao, ['VT261031AAAA:cho', 'VT261031BBBB:da-tt'], 'khong bao lai trang thai cu');
+    assert.strictEqual(hen.filter(Boolean).length, 1, 'chi 1 dong ho');
+    chay();
+    assert.deepStrictEqual(lanHoi[2], ['VT261031AAAA'], 'don da thanh toan khong hoi nua');
+    dap = { VT261031AAAA: 'da-tt' };
+    traLoi(); await nghi();
+    assert.strictEqual(hen.filter(Boolean).length, 0, 'het don thi khong hen');
+    tb.them('VT261031CCCC');
+    tb.bo('VT261031CCCC');
+    dap = { VT261031CCCC: 'huy' };
+    traLoi(); await nghi();
+    assert.ok(!bao.includes('VT261031CCCC:huy'), 'don da bo thi khong bao');
+    tb.dung();
+    tb.them('VT261031DDDD');
+    assert.strictEqual(lanHoi.length, 4, 'da dung thi khong hoi');
+  } finally { global.setTimeout = setGoc; global.clearTimeout = clearGoc; }
+});
+
+test('sheet SePay: dung ma, du tien thi tu sang Da thanh toan; gui lai cung giao dich khong tinh 2 lan; web cua khach thay da-tt', () => {
+  const s = taoSheetGia(true);
+  assert.ok(s.tabs['Giao dịch SePay'], 'co tab giao dich');
+  assert.ok(maSePay(s).length >= 8, 'tu tao ma webhook');
+  s.post(giu({ maDon: MA + 'SP01', soTien: 1210000 }));
+  assert.strictEqual(s.tabs['Đơn giữ chỗ'].o[1][13], 1210000, 'luu so tien');
+  assert.deepStrictEqual(sepay(s, 'sai-ma', gdMau()), { success: false, loi: 'ma' });
+  assert.deepStrictEqual(hoiTT(s, MA + 'SP01').trangThai, 'giu', 'sai ma thi khong doi');
+  assert.deepStrictEqual(sepay(s, maSePay(s), gdMau()), { success: true });
+  assert.strictEqual(hoiTT(s, MA + 'SP01').trangThai, 'da-tt');
+  assert.deepStrictEqual(sepay(s, maSePay(s), gdMau()), { success: true, trung: true }, 'SePay gui lai');
+  const gd = s.tabs['Giao dịch SePay'].o;
+  assert.strictEqual(gd.length, 2);
+  assert.strictEqual(gd[1][6], MA + 'SP01');
+  assert.strictEqual(gd[1][7], 'Đã xác nhận tự động');
+  assert.ok(/SePay 1\.210\.000đ/.test(s.tabs['Đơn giữ chỗ'].o[1][12]), 'ghi chu don');
+  assert.ok((s.ctx.thu || []).some((t) => /Đã nhận đủ tiền đơn/.test(t.subject) && t.to === 'bookingindochinaqueen@gmail.com'));
+});
+
+test('sheet SePay: chuyen thieu -> Cho xac nhan, chuyen bu du thi Da thanh toan; ma don viet thuong/co gach; tien ra bo qua; khong ma don thi bao Ms Nguyen', () => {
+  const s = taoSheetGia(true);
+  s.post(giu({ maDon: MA + 'SP02', soTien: 1210000 }));
+  sepay(s, maSePay(s), gdMau({ id: 2001, transferAmount: 1000000, content: 'ck ' + MA.toLowerCase() + '-sp02' }));
+  assert.strictEqual(hoiTT(s, MA + 'SP02').trangThai, 'cho');
+  assert.ok(/Chuyển thiếu 210\.000đ/.test(s.tabs['Giao dịch SePay'].o[1][7]));
+  sepay(s, maSePay(s), gdMau({ id: 2002, transferAmount: 210000, content: MA + 'SP02' }));
+  assert.strictEqual(hoiTT(s, MA + 'SP02').trangThai, 'da-tt', 'cong 2 lan chuyen');
+  sepay(s, maSePay(s), gdMau({ id: 2003, transferType: 'out', content: MA + 'SP02' }));
+  assert.strictEqual(s.tabs['Giao dịch SePay'].o[3][7], 'Bỏ qua (tiền ra)');
+  const truoc = (s.ctx.thu || []).length;
+  sepay(s, maSePay(s), gdMau({ id: 2004, content: 'tien an toi' }));
+  assert.ok(/Không thấy mã đơn/.test(s.tabs['Giao dịch SePay'].o[4][7]));
+  assert.strictEqual((s.ctx.thu || []).length, truoc + 1);
+});
+
+test('sheet SePay: don huy, don khong co so tien, so tien thap bat thuong (duoi gia san) thi KHONG tu xac nhan', () => {
+  const s = taoSheetGia(true);
+  s.post(giu({ maDon: MA + 'SP03', soTien: 1210000 }));
+  s.tabs['Đơn giữ chỗ'].o[1][7] = 'Hủy';
+  sepay(s, maSePay(s), gdMau({ id: 3001, content: MA + 'SP03' }));
+  assert.strictEqual(hoiTT(s, MA + 'SP03').trangThai, 'huy');
+  s.post(giu({ maDon: MA + 'SP04', sdt: '0901111111' }));
+  sepay(s, maSePay(s), gdMau({ id: 3002, content: MA + 'SP04' }));
+  assert.strictEqual(hoiTT(s, MA + 'SP04').trangThai, 'cho', 'chua co so tien thi cho Ms Nguyen kiem tra');
+  // Sửa giá trên máy khách xuống 1.000đ rồi chuyển 1.000đ: dưới giá sàn 2 khách x 605.000 nên không tự xác nhận.
+  s.post(giu({ maDon: MA + 'SP05', sdt: '0902222222', soTien: 1000 }));
+  sepay(s, maSePay(s), gdMau({ id: 3003, content: MA + 'SP05', transferAmount: 1000 }));
+  assert.strictEqual(hoiTT(s, MA + 'SP05').trangThai, 'cho');
+});
+
+test('sheet SePay: gia san trong lich-cho.gs khop gia nguoi lon re nhat cua tung tau tren web', () => {
+  const { DANH_SACH_TAU } = require('../js/du-lieu-tau.js');
+  const { giaThapNhat } = require('../js/hien-thi.js');
+  const s = taoSheetGia(true);
+  const san = vm.runInContext('GIA_SAN', s.ctx);
+  for (const t of DANH_SACH_TAU) assert.strictEqual(san[t.slug], giaThapNhat(t), t.slug + ': sua GIA_SAN trong lich-cho.gs');
+});
+
+test('dat cho: gui giu cho kem so tien dung so tren ma QR; xac nhan cung gui so tien', () => {
+  const js = doc('js/dat-cho.js');
+  assert.ok(/action: 'giu'[\s\S]{0,400}soTien: tomTatDon\(don, tauHienTai\(\), bangTreEm\)\.tong/.test(js));
+  assert.ok(/action: 'xacNhan'[\s\S]{0,300}soTien: tomTatDon\(don, tau, GIA_TRE_EM\)\.tong/.test(js));
+});
+
+test('sheet: Sheet da cai ban cu, chay lai "Cai dat lan dau" thi them cot So tien, ma SePay, tab Giao dich ma khong mat don', () => {
+  const s = taoSheetGia(true);
+  s.post(giu({ maDon: MA + 'UP01' }));
+  const cd = s.tabs['Cài đặt'];
+  cd.o = cd.o.filter((r) => !(r && r[0] === 'Mã webhook SePay (không chia sẻ)'));
+  delete s.tabs['Giao dịch SePay'];
+  s.tabs['Đơn giữ chỗ'].o[0].length = 13;
+  s.ctx.caiDat();
+  assert.ok(maSePay(s));
+  assert.strictEqual(s.tabs['Đơn giữ chỗ'].o[0][13], 'Số tiền');
+  assert.ok(s.tabs['Giao dịch SePay']);
+  assert.strictEqual(hoiTT(s, MA + 'UP01').trangThai, 'giu');
+  s.ctx.caiDat();
+  assert.strictEqual(cd.o.filter((r) => r && r[0] === 'Mã webhook SePay (không chia sẻ)').length, 1, 'khong them trung');
+});
+
+/* ---------- Giá đặc biệt (ngày lễ) ---------- */
+test('sheet gia dac biet: luu can ma quan ly, doc lai dung, bo dot da qua, xoa ca dot; du lieu rac bi tu choi', () => {
+  const s = taoSheetGia(true);
+  const luu = (them) => s.post(Object.assign({ action: 'luuGiaDacBiet', ma: maQuanLy(s), tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-25', ghiChu: 'Giáng sinh', gia: { 'Buffet|Tầng 1': 800000, 'Set menu|Queen 1': '900.000', 'Buffet|Tầng 2': 0, '=HACK|x': 5 } }, them));
+  assert.deepStrictEqual(luu({ ma: 'sai' }), { ok: false, loi: 'ma' });
+  assert.deepStrictEqual(luu({ tu: '2099-12-25', den: '2099-12-24' }), { ok: false, loi: 'du-lieu' });
+  assert.deepStrictEqual(luu({ gia: { 'Buffet|Tầng 1': -1 } }), { ok: false, loi: 'du-lieu' });
+  const kq = luu();
+  assert.strictEqual(kq.ok, true);
+  assert.strictEqual(kq.soDong, 2, 'bo gia 0 va ten mon nguy hiem');
+  const ds = s.get({ action: 'giaDacBiet' }).ds;
+  assert.deepStrictEqual(ds.map((d) => [d.tau, d.tu, d.den, d.mon, d.gia, d.ghiChu]), [
+    ['indochina-queen', '2099-12-24', '2099-12-25', 'Buffet|Tầng 1', 800000, 'Giáng sinh'],
+    ['indochina-queen', '2099-12-24', '2099-12-25', 'Set menu|Queen 1', 900000, 'Giáng sinh']]);
+  s.tabs['Giá đặc biệt'].o.push(['Dcu', 'indochina-queen', '2020-01-01', '2020-01-02', 'Buffet|Tầng 1', 1, '', new Date()]);
+  assert.strictEqual(s.get({ action: 'giaDacBiet' }).ds.length, 2, 'dot da qua khong gui cho web');
+  assert.deepStrictEqual(s.post({ action: 'xoaGiaDacBiet', ma: 'sai', dot: kq.dot }), { ok: false, loi: 'ma' });
+  assert.deepStrictEqual(s.post({ action: 'xoaGiaDacBiet', ma: maQuanLy(s), dot: kq.dot }), { ok: true, soDong: 2 });
+  assert.strictEqual(s.get({ action: 'giaDacBiet' }).ds.length, 0);
+});
+
+test('sheet SePay: ngay co gia dac biet thi khong tu xac nhan', () => {
+  const s = taoSheetGia(true);
+  s.post({ action: 'luuGiaDacBiet', ma: maQuanLy(s), tau: 'indochina-queen', tu: NGAY, den: NGAY, gia: { 'Buffet|Tầng 1': 800000 } });
+  s.post(giu({ maDon: MA + 'LE01', soTien: 1600000 }));
+  sepay(s, maSePay(s), gdMau({ id: 5001, content: MA + 'LE01', transferAmount: 1600000 }));
+  assert.strictEqual(hoiTT(s, MA + 'LE01').trangThai, 'cho');
+  assert.ok(/giá đặc biệt/.test(s.tabs['Giao dịch SePay'].o[1][7]));
+});
+
+test('web: giaDacBietCuaNgay doi ten mon sang ma mon dung tau, dung khoang ngay; dot sau de dot truoc; tai loi thi rong', async () => {
+  const lc = require('../js/lich-cho.js');
+  const { DANH_SACH_TAU } = require('../js/du-lieu-tau.js');
+  const q = DANH_SACH_TAU.find((t) => t.slug === 'indochina-queen');
+  const ds = [
+    { dot: 'D1', tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-25', mon: 'Buffet|Tầng 1', gia: 800000 },
+    { dot: 'D2', tau: 'indochina-queen', tu: '2099-12-25', den: '2099-12-25', mon: 'Buffet|Tầng 1', gia: 850000 },
+    { dot: 'D1', tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-25', mon: 'Set menu|Queen 2', gia: 990000 },
+    { dot: 'D3', tau: 'indochina-star', tu: '2099-12-24', den: '2099-12-25', mon: 'Buffet|Tầng 1', gia: 1 },
+    { dot: 'D4', tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-25', mon: 'Buffet|Không có', gia: 1 }
+  ];
+  assert.deepStrictEqual(lc.giaDacBietCuaNgay(q, '2099-12-24', ds), { '0:0': 800000, '1:1': 990000 });
+  assert.deepStrictEqual(lc.giaDacBietCuaNgay(q, '2099-12-25', ds), { '0:0': 850000, '1:1': 990000 });
+  assert.deepStrictEqual(lc.giaDacBietCuaNgay(q, '2099-12-26', ds), {});
+  assert.strictEqual(lc.dotGiaDacBietCuaTau('indochina-queen', '2099-01-01', ds).length, 3);
+  const fetchGoc = global.fetch;
+  global.CAU_HINH = { lichChoOnline: { url: 'https://script.google.com/macros/s/x/exec' } };
+  try {
+    global.fetch = () => Promise.resolve({ json: () => ({ ok: true, ds: ds.concat([{ tau: 'x', tu: 'sai', den: '2099-01-01', mon: 'a|b', gia: 1 }]) }) });
+    assert.strictEqual((await lc.taiGiaDacBiet(true)).length, 5, 'bo dong sai');
+    global.fetch = () => Promise.reject(new Error('mang'));
+    assert.strictEqual((await lc.taiGiaDacBiet(true)).length, 5, 'loi mang thi giu ban da tai');
+  } finally { global.fetch = fetchGoc; delete global.CAU_HINH; }
+});
+
+test('quan ly gia: kiem tra dot gia, o gia du moi mon cua tau, danh sach thoat HTML; trang an khoi Google', () => {
+  const ql = require('../js/quan-ly-gia.js');
+  global.escapeHtml = require('../js/hien-thi.js').escapeHtml; global.dinhDangGia = require('../js/hien-thi.js').dinhDangGia;
+  try {
+    const { DANH_SACH_TAU } = require('../js/du-lieu-tau.js');
+    const q = DANH_SACH_TAU.find((t) => t.slug === 'indochina-queen');
+    const html = ql.taoOGiaLe(q);
+    assert.strictEqual((html.match(/data-mon="/g) || []).length, 13);
+    assert.ok(html.includes('data-mon="Set menu|Queen 5"'));
+    const kt = (v) => ql.kiemTraDotGia(Object.assign({ ma: 'm', tau: 'indochina-queen', tu: '2099-12-24', den: '', ghiChu: '', gia: { 'Buffet|Tầng 1': '800000' } }, v), '2026-12-07');
+    assert.deepStrictEqual(kt({}).loi, {});
+    assert.deepStrictEqual(kt({}).duLieu.gia, { 'Buffet|Tầng 1': 800000 });
+    assert.strictEqual(kt({}).duLieu.den, '2099-12-24', '1 ngay');
+    assert.ok(kt({ ma: '' }).loi.ma && kt({ tu: '' }).loi.tu && kt({ den: '2099-12-01' }).loi.den && kt({ gia: {} }).loi.gia && kt({ gia: { a: '1.5' } }).loi.gia);
+    const ds = ql.taoDanhSachDotGia([{ dot: 'D1', tau: 'indochina-queen', tu: '2099-12-24', den: '2099-12-24', mon: 'Buffet|Tầng 1', gia: 800000, ghiChu: '<img src=x>' }], DANH_SACH_TAU);
+    assert.ok(ds.includes('Indochina Queen') && ds.includes('24/12/2099') && ds.includes('data-xoa-dot="D1"') && !ds.includes('<img'));
+  } finally { delete global.escapeHtml; delete global.dinhDangGia; }
+  assert.ok(doc('quan-ly-gia.html').includes('noindex') && doc('robots.txt').includes('Disallow: /quan-ly-gia.html'));
+  for (const f of ['index.html', 'faq.html', 'dat-cho.html']) assert.ok(!doc(f).includes('quan-ly-gia.html'), f);
 });

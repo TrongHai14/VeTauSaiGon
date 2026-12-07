@@ -210,8 +210,8 @@ var CAU_HINH = {
   anhThucDon: {
     'indochina-star': {   // Indochina Star
       'Buffet': {
-        'Tầng 1': ['anh/indochina-star/menu/buffet-1.jpg', 'anh/indochina-star/menu/buffet-2.jpg', 'anh/indochina-star/menu/buffet-3.jpg'],
-        'Tầng 2': ['anh/indochina-star/menu/buffet-1.jpg', 'anh/indochina-star/menu/buffet-2.jpg', 'anh/indochina-star/menu/buffet-3.jpg'],
+        'Tầng 1': ['anh/indochina-star/menu/buffet-2027.jpg'],
+        'Tầng 2': ['anh/indochina-star/menu/buffet-2027.jpg'],
       },
     },
     'ben-nghe': {   // Bến Nghé
@@ -231,22 +231,21 @@ var CAU_HINH = {
     },
     'indochina-queen': {   // Indochina Queen
       'Buffet': {
-        'Tầng 1': ['anh/indochina-queen/menu/buffet-1.jpg', 'anh/indochina-queen/menu/buffet-2.jpg'],
-        'Tầng 2': ['anh/indochina-queen/menu/buffet-1.jpg', 'anh/indochina-queen/menu/buffet-2.jpg'],
-        'Tầng 3': ['anh/indochina-queen/menu/buffet-1.jpg', 'anh/indochina-queen/menu/buffet-2.jpg'],
+        'Tầng 1': ['anh/indochina-queen/menu/buffet-2027.jpg'],
+        'Tầng 2': ['anh/indochina-queen/menu/buffet-2027.jpg'],
+        'Tầng 3': ['anh/indochina-queen/menu/buffet-2027.jpg'],
       },
       'Set menu': {
-        'INDO7': ['anh/indochina-queen/menu/set-indo7.jpg'],
-        'INDO8': ['anh/indochina-queen/menu/set-indo8.jpg'],
-        'INDO9': ['anh/indochina-queen/menu/set-indo9.jpg'],
-        'INDO10': ['anh/indochina-queen/menu/set-indo10.jpg'],
-        'INDO11': ['anh/indochina-queen/menu/set-indo11.jpg'],
-        'INDO12': ['anh/indochina-queen/menu/set-indo12.jpg'],
-        'INDO13': ['anh/indochina-queen/menu/set-indo13.jpg'],
-        'INDO14': ['anh/indochina-queen/menu/set-indo14.jpg'],
-        'INDO15': ['anh/indochina-queen/menu/set-indo15.jpg'],
-        'INDO16': ['anh/indochina-queen/menu/set-indo16.jpg'],
-        'INDO17': ['anh/indochina-queen/menu/set-indo17.jpg'],
+        'Queen 1': ['anh/indochina-queen/menu/set-queen-1.jpg'],
+        'Queen 2': ['anh/indochina-queen/menu/set-queen-2.jpg'],
+        'Queen 3': ['anh/indochina-queen/menu/set-queen-3.jpg'],
+        'Queen 4': ['anh/indochina-queen/menu/set-queen-4.jpg'],
+        'Queen 5': ['anh/indochina-queen/menu/set-queen-5.jpg'],
+        'Queen 1 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-1.jpg'],
+        'Queen 2 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-2.jpg'],
+        'Queen 3 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-3.jpg'],
+        'Queen 4 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-4.jpg'],
+        'Queen 5 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-5.jpg'],
       },
     },
     'elite-of-saigon': {   // Elite of Saigon

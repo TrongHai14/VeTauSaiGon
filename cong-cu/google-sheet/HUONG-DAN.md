@@ -101,4 +101,27 @@ Cột **Ngày đi** và **SĐT** đang để dạng chữ, đừng đổi địn
 
 Link Web App giữ nguyên, không phải sửa gì trên web.
 
-Bản có **email dự phòng** (gửi đơn qua Gmail khi FormSubmit lỗi): lần triển khai đầu, Google hỏi quyền **gửi email thay bạn**, bấm **Cho phép**. Email chỉ gửi tới bookingindochinaqueen@gmail.com, từ tài khoản Google đang chạy Sheet. Gmail thường giới hạn khoảng 100 email mỗi ngày.
+Bản gửi email đơn qua Gmail: lần triển khai đầu, Google hỏi quyền **gửi email thay bạn**, bấm **Cho phép**. Email chỉ gửi tới bookingindochinaqueen@gmail.com, từ tài khoản Google đang chạy Sheet. Gmail thường giới hạn khoảng 100 email mỗi ngày.
+
+**Bản 07/12/2026** (email vào hộp thư chính, SePay, giá ngày lễ): sau khi triển khai phiên bản mới, chạy lại menu **Vé Tàu → Cài đặt lần đầu** một lần. Lệnh này không xoá dữ liệu cũ, chỉ thêm cột **Số tiền** ở tab Đơn giữ chỗ, dòng **Mã webhook SePay** ở tab Cài đặt, tab **Giao dịch SePay** và tab **Giá đặc biệt**.
+
+## Email đơn không vào thư rác
+
+Từ 07/12/2026 web nhờ Google Sheet gửi email đơn **trước** (gửi từ chính Gmail chạy Sheet nên Gmail tin tưởng), FormSubmit chỉ dùng khi Sheet lỗi. Để chắc chắn hơn, tạo bộ lọc trong hộp thư bookingindochinaqueen@gmail.com:
+
+1. Ô tìm kiếm Gmail → biểu tượng bộ lọc → ô **Tiêu đề** gõ `VT` (mọi email đơn đều có mã đơn VT…), hoặc ô **Từ** gõ `formsubmit.co`.
+2. **Tạo bộ lọc** → tích **Không bao giờ gửi đến Thư rác** (và **Đánh dấu là quan trọng** nếu muốn) → **Tạo bộ lọc**.
+3. Mở thư mục **Thư rác**, mở các email đơn cũ và bấm **Báo cáo không phải là thư rác** để Gmail học lại.
+
+## SePay: tiền vào là đơn tự xác nhận
+
+1. Đăng ký https://sepay.vn, liên kết tài khoản ngân hàng nhận tiền (cá nhân và/hoặc công ty).
+2. Ở tab **Cài đặt** của Sheet, chép giá trị dòng **Mã webhook SePay (không chia sẻ)**.
+3. Trong SePay: **Tích hợp → Webhooks → Thêm webhook**. URL: `<link Web App>?sepay=<mã vừa chép>`. Kiểu nội dung **application/json**, **Không xác thực**, sự kiện **Tiền vào**.
+4. Khách chuyển khoản đúng **mã đơn** (nội dung chuyển khoản mặc định) và **đủ số tiền** thì đơn tự sang **Đã thanh toán**, trang của khách tự báo "Giao dịch thành công", Ms Nguyên nhận email "Đã nhận đủ tiền đơn VT… – tạo phiếu gửi khách". Phiếu và code vé vẫn tạo ở trang xác nhận như cũ.
+5. Không tự xác nhận (đổi sang **Chờ xác nhận** và gửi email để kiểm tra tay) khi: chuyển thiếu, đơn đã Hủy, đơn không có số tiền, số tiền thấp bất thường, ngày đi có **giá đặc biệt**, hoặc đơn quá hạn mà ngày đó đã hết chỗ. Tiền vào không có mã đơn cũng được ghi lại và báo email.
+6. Mọi giao dịch ghi ở tab **Giao dịch SePay**. SePay gửi lại cùng giao dịch thì Sheet bỏ qua, không tính 2 lần. Google trả lời SePay qua một bước chuyển hướng nên SePay đôi khi báo "thất bại" dù Sheet đã ghi: xem tab Giao dịch SePay để chắc chắn.
+
+## Giá ngày lễ (giá đặc biệt)
+
+Mở **https://vetausaigon.vn/quan-ly-gia.html** (trang nội bộ, không có liên kết từ web khách). Nhập Mã quản lý, chọn tàu, khoảng ngày, gõ giá mới cho món cần đổi rồi **Lưu đợt giá**. Khách chọn ngày đó trên trang đặt chỗ thấy ngay giá mới (có dòng báo "áp dụng giá đặc biệt"); phiếu nhập tay cũng tự áp giá này. Xoá đợt ở danh sách bên dưới thì về giá thường. Cũng có thể sửa thẳng tab **Giá đặc biệt** trong Sheet (cột Món ghi đúng "Tên bảng|Tên món", ví dụ `Buffet|Tầng 1`, `Set menu|Queen 2`).

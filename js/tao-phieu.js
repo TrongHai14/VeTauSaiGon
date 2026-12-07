@@ -10,7 +10,49 @@ function kiemTraDonTay(don, tau, bangTreEm, homNay) {
   if (!ten || ten.length > 100) loi.hoTen = 'Vui lòng nhập họ tên khách (tối đa 100 ký tự).';
   if (chuanHoaSoDienThoai(don.soDienThoai) === null) loi.soDienThoai = 'Số điện thoại không hợp lệ.';
   if (tau && (tomTatDon(don, tau, bangTreEm).dong.length === 0 || (don.loai === 'buffet' && soNguyen(don.nguoiLon) < 1))) loi.mon = 'Vui lòng chọn thực đơn và ít nhất 1 người lớn.';
+  if (tau && tomTatDon(don, tau, bangTreEm).tong <= 0) loi.mon = 'Tổng tiền phải lớn hơn 0.';
+  // Dòng thêm gõ dở (có tên mà không có giá, hoặc ngược lại): báo để không mất dòng khi tạo phiếu.
+  var dsThem = Array.isArray(don.dongThem) ? don.dongThem : [];
+  if (typeof chuanDongThem === 'function' && dsThem.length !== chuanDongThem(dsThem).length) loi.dongThem = 'Mỗi dòng thêm cần nội dung, đơn giá khác 0 (giảm giá gõ số âm) và số lượng từ 1.';
+  // Chuyển vào tài khoản công ty bắt buộc có thông tin xuất VAT của khách.
+  if (don.taiKhoan === 'congTy') {
+    var ct = don.congTy || {};
+    if (!String(ct.ten || '').trim()) loi.congTyTen = 'Chuyển vào tài khoản công ty: nhập tên công ty xuất VAT.';
+    if (!(typeof laMaSoThue === 'function' ? laMaSoThue(String(ct.mst || '')) : /^\d{10}(-\d{3})?$/.test(String(ct.mst || '')))) loi.congTyMst = 'Mã số thuế gồm 10 số (hoặc 10 số-3 số).';
+  }
   return loi;
+}
+
+// Ô giá riêng cho từng món của loại đang chọn (để trống = giá bảng).
+function taoOGiaRieng(tau, loai, giaRieng) {
+  var e = escapeHtmlDatCho;
+  var nhom = tau ? hamHienThi.layThucDonTheoLoai(tau)[loai] || [] : [];
+  var html = '';
+  for (var i = 0; i < nhom.length; i++) {
+    for (var j = 0; j < nhom[i].dong.length; j++) {
+      var d = nhom[i].dong[j];
+      var gt = giaRieng && giaRieng[d.ma] ? giaRieng[d.ma] : '';
+      html += '<div class="o-nhap"><label>Giá riêng – ' + e(d.ten) + ' <small>(bảng: ' + e(soVnd(d.gia)) + ')</small>' +
+        '<input type="number" min="0" step="1000" inputmode="numeric" name="gia:' + e(d.ma) + '" value="' + gt + '" placeholder="' + d.gia + '"></label></div>';
+    }
+  }
+  return html;
+}
+
+// Một dòng thêm (nội dung, đơn giá, số lượng).
+function taoODongThem(d) {
+  var e = escapeHtmlDatCho;
+  d = d || {};
+  return '<div class="dong-them">' +
+    '<label>Nội dung<input type="text" name="dtTen" maxlength="80" value="' + e(d.ten || '') + '" placeholder="VD: Đặt thêm 2 khách ngày 24/12, Phụ thu ngày lễ"></label>' +
+    '<label>Đơn giá<input type="number" step="1000" name="dtGia" value="' + (d.gia || '') + '"></label>' +
+    '<label>SL<input type="number" min="1" name="dtSl" value="' + (d.soLuong || 1) + '"></label>' +
+    '<button type="button" class="nut-xoa-dong" data-xoa-dong aria-label="Xóa dòng">×</button></div>';
+}
+
+// Link mở lại phiếu để sửa: toàn bộ đơn nằm sau dấu #, không gửi lên máy chủ nào.
+function taoLinkSuaPhieu(goc, don) {
+  return goc + '#sua=' + maHoaDon(don);
 }
 
 // HTML phần chọn thực đơn của một tàu theo loại (buffet / set menu).
@@ -128,6 +170,7 @@ function taoPhieuChuyenKhoanHtml(don, tau, congTy, lienHe, bangTreEm, tk) {
     '<tr><td class="giua do">' + tt.khach.nguoiLon + '</td><td class="giua do">' + tt.khach.treEm50 + '</td><td class="giua do">' + tt.khach.treEmMienPhi + '</td></tr>' +
     dongMon +
     '<tr><td class="nhan">Tổng tiền</td><td colspan="3" class="giua do">' + e(soVnd(tt.tong)) + ' VND</td></tr>' +
+    (don.vat && don.congTy && don.congTy.ten ? '<tr><td class="nhan">Xuất VAT</td><td colspan="3">' + e(don.congTy.ten) + ' – MST ' + e(don.congTy.mst) + '</td></tr>' : '') +
     '</tbody></table>' +
     '<p class="phieu-luu-y">Quý khách kiểm tra thông tin trên. Nếu đúng, xin chuyển khoản theo mã QR bên dưới; nếu sai, xin báo Ms Nguyên trước khi chuyển. Phiếu này chưa phải vé; sau khi nhận đủ tiền, Ms Nguyên sẽ gửi phiếu xác nhận và code vé điện tử qua Zalo. Nếu tàu hết chỗ ngày đã chọn, quý khách được hoàn 100% hoặc đổi sang ngày khác.</p>' +
     '<div class="phieu-chuyen-khoan">' + (anhQR ? '<img src="' + e(anhQR) + '" alt="Mã QR chuyển khoản">' : '') +
@@ -182,6 +225,11 @@ function khoiChayTrangTaoPhieu(cheDo) {
   var oThongBao = goc.querySelector('#thong-bao');
   var khungPhieu = goc.querySelector('#khung-phieu');
   var khuVucPhieu = goc.querySelector('#khu-vuc-phieu');
+  var khungGia = goc.querySelector('#khung-gia-rieng');
+  var khungThem = goc.querySelector('#khung-dong-them');
+  var khoiGiaRieng = goc.querySelector('#khoi-gia-rieng');
+  var khoiLinkSua = goc.querySelector('#link-sua-phieu');
+  var oLinkSua = goc.querySelector('#o-link-sua');
   var maDon = taoMaDon(new Date(), Math.random);
   var ngayDatDon = ngayHomNayDiaPhuong(new Date());
   var kho = null;
@@ -204,32 +252,70 @@ function khoiChayTrangTaoPhieu(cheDo) {
     el.loai.innerHTML = html;
     if (cu && el.loai.querySelector('option[value="' + cu + '"]')) el.loai.value = cu;
     khungMon.innerHTML = tau ? taoOChonMonTay(tau, el.loai.value) : '';
+    if (khungGia) khungGia.innerHTML = tau ? taoOGiaRieng(tau, el.loai.value, null) : '';
     capNhatTong();
   }
+  function hienVat() {
+    var co = el.taiKhoan.value === 'congTy';
+    var cacO = goc.querySelectorAll('.khoi-vat-tay');
+    for (var i = 0; i < cacO.length; i++) cacO[i].hidden = !co;
+  }
+  function giaTriO(o) { return o && typeof o.value === 'string' ? o.value.trim() : ''; }
+  if (el.taiKhoan.addEventListener) el.taiKhoan.addEventListener('change', hienVat);
+  if (khoiGiaRieng) khoiGiaRieng.addEventListener('click', function (e) {
+    if (e.target.closest('[data-them-dong]')) {
+      khungThem.insertAdjacentHTML('beforeend', taoODongThem());
+      var moi = khungThem.lastElementChild.querySelector('input');
+      if (moi) moi.focus();
+      return;
+    }
+    var nutXoa = e.target.closest('[data-xoa-dong]');
+    if (nutXoa) { nutXoa.closest('.dong-them').remove(); capNhatTong(); anPhieuCu(); }
+  });
 
   function docDon() {
     var don = {
       slugTau: el.tau.value, ngay: el.ngay.value, loai: el.loai.value, buffetMa: '', nguoiLon: 0, treEm50: 0, treEmMienPhi: 0, mon: {},
-      hoTen: el.hoTen.value, soDienThoai: el.soDienThoai.value, email: '', ghiChu: '', vat: false,
-      congTy: { ten: '', mst: '', diaChi: '', email: '' }, taiKhoan: el.taiKhoan.value, maDon: maDon,
-      ngayDat: ngayDatDon
+      hoTen: el.hoTen.value, soDienThoai: el.soDienThoai.value, email: '', ghiChu: '', vat: el.taiKhoan.value === 'congTy',
+      congTy: { ten: giaTriO(el.congTyTen), mst: giaTriO(el.congTyMst), diaChi: '', email: '' }, taiKhoan: el.taiKhoan.value, maDon: maDon,
+      ngayDat: ngayDatDon, giaRieng: {}, dongThem: []
     };
+    // Giá đặc biệt (ngày lễ) của ngày đi tự áp trước; ô giá riêng gõ tay đè lên.
+    var tauGia = tauDangChon();
+    if (tauGia && don.ngay && typeof hamLichCho.giaDacBietCuaNgay === 'function') {
+      var dacBiet = hamLichCho.giaDacBietCuaNgay(tauGia, don.ngay);
+      for (var kDB in dacBiet) if (Object.prototype.hasOwnProperty.call(dacBiet, kDB)) don.giaRieng[kDB] = dacBiet[kDB];
+    }
+    var oGia = khungGia ? khungGia.querySelectorAll('[name^="gia:"]') : [];
+    for (var g = 0; g < oGia.length; g++) {
+      var giaSo = soNguyen(oGia[g].value);
+      if (giaSo > 0) don.giaRieng[oGia[g].name.slice(4)] = giaSo;
+    }
+    var hang = khungThem ? khungThem.querySelectorAll('.dong-them') : [];
+    for (var h = 0; h < hang.length; h++) {
+      var ten = hang[h].querySelector('[name="dtTen"]').value.trim();
+      var giaChu = hang[h].querySelector('[name="dtGia"]').value.trim();
+      if (!ten && !giaChu) continue;
+      don.dongThem.push({ ten: ten, gia: giaChu === '' ? 0 : Number(giaChu), soLuong: Number(hang[h].querySelector('[name="dtSl"]').value || 1) });
+    }
     var o = khungMon.querySelectorAll('[name]');
     for (var i = 0; i < o.length; i++) {
-      var ten = o[i].name;
-      if (ten.indexOf('mon:') === 0) {
+      var tenO = o[i].name;
+      if (tenO.indexOf('mon:') === 0) {
         var so = soNguyen(o[i].value);
-        if (so > 0) don.mon[ten.slice(4)] = so;
-      } else if (ten === 'buffetMa') don.buffetMa = o[i].value;
-      else don[ten] = soNguyen(o[i].value);
+        if (so > 0) don.mon[tenO.slice(4)] = so;
+      } else if (tenO === 'buffetMa') don.buffetMa = o[i].value;
+      else don[tenO] = soNguyen(o[i].value);
     }
     return don;
   }
 
   function capNhatTong() {
     var tau = tauDangChon();
-    var tong = tau ? tomTatDon(docDon(), tau, GIA_TRE_EM).tong : 0;
-    oTong.textContent = tong > 0 ? hamHienThi.dinhDangGia(tong) : '—';
+    var donTong = docDon();
+    var tong = tau ? tomTatDon(donTong, tau, GIA_TRE_EM).tong : 0;
+    var coLe = tau && donTong.ngay && typeof hamLichCho.giaDacBietCuaNgay === 'function' && Object.keys(hamLichCho.giaDacBietCuaNgay(tau, donTong.ngay)).length > 0;
+    oTong.textContent = tong > 0 ? hamHienThi.dinhDangGia(tong) + (coLe ? ' (đã áp giá đặc biệt ngày lễ)' : '') : '—';
   }
 
   function baoLoi(loi) {
@@ -251,8 +337,14 @@ function khoiChayTrangTaoPhieu(cheDo) {
 
   el.tau.addEventListener('change', veLoai);
   el.loai.addEventListener('change', veLoai);
+  function hienLinkSua(don) {
+    if (!khoiLinkSua) return;
+    oLinkSua.value = taoLinkSuaPhieu(location.origin + location.pathname, don);
+    khoiLinkSua.hidden = false;
+  }
   function anPhieuCu() {
     lanKy++;
+    if (khoiLinkSua) khoiLinkSua.hidden = true;
     if (!donDaTao) return;
     donDaTao = null;
     khuVucPhieu.hidden = true;
@@ -263,6 +355,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
   form.addEventListener('change', anPhieuCu);
   el.ngay.min = hamLichCho.ngayHomNayVN();
   veLoai();
+  if (typeof hamLichCho.taiGiaDacBiet === 'function') hamLichCho.taiGiaDacBiet().then(function () { capNhatTong(); });
 
   function veDanhSachCho() {
     var khung = document.getElementById('ds-phieu-cho');
@@ -282,17 +375,35 @@ function khoiChayTrangTaoPhieu(cheDo) {
     el.ngay.value = d.ngay;
     el.hoTen.value = d.hoTen;
     el.soDienThoai.value = d.soDienThoai;
-    el.taiKhoan.value = d.taiKhoan;
+    el.taiKhoan.value = d.taiKhoan === 'congTy' ? 'congTy' : 'caNhan';
+    if (el.congTyTen) el.congTyTen.value = (d.congTy && d.congTy.ten) || '';
+    if (el.congTyMst) el.congTyMst.value = (d.congTy && d.congTy.mst) || '';
+    hienVat();
+    if (el.codeVe && d.codeVe) el.codeVe.value = d.codeVe;
     var o = khungMon.querySelectorAll('[name]');
     for (var i = 0; i < o.length; i++) {
       var ten = o[i].name;
       if (ten.indexOf('mon:') === 0) o[i].value = (d.mon && d.mon[ten.slice(4)]) || 0;
       else if (d[ten] !== undefined) o[i].value = d[ten];
     }
+    var giaR = chuanGiaRieng(d.giaRieng);
+    var them = chuanDongThem(d.dongThem);
+    if (khungGia) khungGia.innerHTML = taoOGiaRieng(tauDangChon(), el.loai.value, giaR);
+    if (khungThem) khungThem.innerHTML = them.map(taoODongThem).join('');
+    if (khoiGiaRieng && (Object.keys(giaR).length || them.length)) khoiGiaRieng.open = true;
     capNhatTong();
     var tau = tauDangChon();
     var lech = tau && typeof d.tongLucDat === 'number' && tomTatDon(docDon(), tau, GIA_TRE_EM).tong !== d.tongLucDat;
     thongBao(lech ? 'Bảng giá đã đổi so với lúc gửi phiếu: khách đã thấy ' + soVnd(d.tongLucDat) + ' VND. Kiểm tra đúng số tiền đã nhận trước khi tạo phiếu.' : 'Đã điền từ phiếu gửi khách, mã đơn ' + d.maDon + '. Kiểm tra tiền đã vào rồi tích ô bên dưới.', lech ? 'loi-gui' : 'da-gui');
+  }
+  // Mở từ link sửa phiếu (#sua=...): điền lại đủ thông tin, giữ nguyên mã đơn để sửa hoặc thêm dòng rồi tạo lại.
+  if (/^#sua=/.test(location.hash || '')) {
+    var donSua = giaiMaDon(location.hash.slice(5));
+    if (donSua && laDonHopLe(donSua) && timTauTheoSlug(DANH_SACH_TAU, donSua.slugTau)) {
+      dienTuPhieuCho(donSua);
+      phieuTuDanhSach = null;
+      thongBao('Đã mở phiếu ' + donSua.maDon + ' để sửa. Sửa hoặc thêm dòng rồi bấm tạo phiếu lại (giữ nguyên mã đơn).', 'da-gui');
+    } else thongBao('Link sửa phiếu bị lỗi hoặc không đầy đủ. Vui lòng điền thông tin bằng tay.', 'loi-gui');
   }
   if (laPhieuCK) {
     veDanhSachCho();
@@ -329,6 +440,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
       don.tongLucDat = tomTatDon(don, tau, GIA_TRE_EM).tong;
       luuPhieuCho(don, kho);
       veDanhSachCho();
+      hienLinkSua(don);
       var coQR = tkCK.anhQR || typeof qrcode === 'function';
       thongBao(coQR ? 'Đã tạo phiếu và đưa vào danh sách chờ. Tải ảnh phiếu gửi khách kiểm tra và chuyển khoản.' : 'Chưa tải được thư viện mã QR nên phiếu chưa có QR. Kiểm tra mạng rồi tải lại trang.', coQR ? 'da-gui' : 'loi-gui');
       khuVucPhieu.hidden = false;
@@ -358,6 +470,8 @@ function khoiChayTrangTaoPhieu(cheDo) {
         trangThai: 'Đã thanh toán.', codeVe: codeVe, ngayXacNhan: ngayXacNhan, xacThuc: kq.xacThuc
       });
       donDaTao = don;
+      don.codeVe = codeVe;
+      hienLinkSua(don);
       // Đơn đã có phiếu xác nhận thì ra khỏi danh sách chờ.
       xoaPhieuCho(don.maDon, kho);
       thongBao(kq.xacThuc ? 'Đã ký phiếu, có mã QR kiểm tra vé. Tải ảnh phiếu rồi gửi cho khách.' : kq.lyDo, kq.xacThuc ? 'da-gui' : 'loi-gui');
@@ -372,7 +486,13 @@ function khoiChayTrangTaoPhieu(cheDo) {
     if (!nut) return;
     var viec = nut.getAttribute('data-hanh-dong');
     if (viec === 'in') { window.print(); return; }
-    if (viec === 'phieu-moi') { location.reload(); return; }
+    if (viec === 'phieu-moi') { location.href = location.pathname; return; }
+    if (viec === 'chep-link') {
+      saoChepNoiDung(oLinkSua.value, function (ok) {
+        thongBao(ok ? 'Đã sao chép link sửa phiếu. Lưu vào Zalo để lần sau mở lại sửa hoặc thêm dòng.' : 'Không sao chép được, hãy bôi đen ô link rồi chép.', ok ? 'da-gui' : 'loi-gui');
+      });
+      return;
+    }
     if (viec === 'chep-tin') {
       saoChepNoiDung(soanTinChuyenKhoan(donDaTao, tauDangChon(), GIA_TRE_EM, layTaiKhoan(CAU_HINH.thanhToan, donDaTao)), function (ok) {
         thongBao(ok ? 'Đã sao chép thông tin chuyển khoản. Dán vào Zalo để gửi khách.' : 'Không sao chép được, vui lòng thử lại.', ok ? 'da-gui' : 'loi-gui');

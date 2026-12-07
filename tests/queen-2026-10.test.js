@@ -10,16 +10,17 @@ const queen = tau('indochina-queen');
 const star = tau('indochina-star');
 const don = (slug, them) => Object.assign({ slugTau: slug, loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {} }, them);
 
-test('Queen va Star: cung chinh sach tre em tren trang tau', () => {
-  assert.deepStrictEqual(queen.chinhSachTreEm, star.chinhSachTreEm);
-  assert.ok(queen.chinhSachTreEm.some((d) => /0-4 tuổi/.test(d)) && queen.chinhSachTreEm.some((d) => /5-9 tuổi/.test(d)));
+test('Queen (07/12/2026): buffet giong Star; set menu theo quy dinh rieng (duoi 5 mien phi, 5-9 tuoi 70%)', () => {
+  assert.ok(queen.chinhSachTreEm.some((d) => /Buffet – trẻ em từ 0-4 tuổi/.test(d)) && queen.chinhSachTreEm.some((d) => /Buffet – trẻ em từ 5-9 tuổi.*50%/.test(d)));
+  assert.ok(queen.chinhSachTreEm.some((d) => /Set menu – trẻ em từ 05 đến 09 tuổi: áp dụng 70%/.test(d)));
   assert.ok(!queen.chinhSachTreEm.some((d) => /năm sinh|01–03|04–09/.test(d)), 'bo chinh sach cu cua Queen');
+  assert.ok(!star.chinhSachTreEm.some((d) => /70%/.test(d)), 'Star khong doi');
 });
 
-test('Queen va Star: o dem tre em buffet giong nhau (0-4 mien phi, 5-9 tinh 50%, tu 10 tuoi nguoi lon)', () => {
+test('Queen va Star: o dem tre em buffet giong nhau; set menu Queen duoi 05 tuoi mien phi', () => {
   assert.deepStrictEqual(GIA_TRE_EM['indochina-queen'].buffet, GIA_TRE_EM['indochina-star'].buffet);
-  assert.match(GIA_TRE_EM['indochina-queen'].setMenu.mienPhi, /0–4 tuổi/);
-  assert.match(GIA_TRE_EM['indochina-queen'].setMenu.ghiChu, /5–9 tuổi/);
+  assert.match(GIA_TRE_EM['indochina-queen'].setMenu.mienPhi, /Dưới 05 tuổi/);
+  assert.match(GIA_TRE_EM['indochina-queen'].setMenu.ghiChu, /70%/);
 });
 
 test('Queen: khong con canh bao tong tre; tinh tien giong Star', () => {
@@ -37,7 +38,7 @@ test('Queen: khong con canh bao tong tre; tinh tien giong Star', () => {
 test('Queen: 2 NL + 2 be mien phi -> be thu 2 tinh 50% (giong Star)', () => {
   const d = don('indochina-queen', { buffetMa: '0:1', treEmMienPhi: 2 });
   assert.deepStrictEqual(dc.demKhach(d, queen, GIA_TRE_EM), { nguoiLon: 2, treEm50: 1, treEmMienPhi: 1 });
-  assert.strictEqual(dc.tomTatDon(d, queen, GIA_TRE_EM).tong, 616000 * 2 + 308000);
+  assert.strictEqual(dc.tomTatDon(d, queen, GIA_TRE_EM).tong, 660000 * 2 + 330000);
 });
 
 test('Cac tau khac khong bi anh huong', () => {

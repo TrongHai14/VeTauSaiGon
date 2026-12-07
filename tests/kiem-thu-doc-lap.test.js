@@ -25,7 +25,7 @@ const tong = (d, slug) => dc.tomTatDon(d, tau(slug || d.slugTau), GIA_TRE_EM);
 test('buffet 1 nguoi lon + 1 be mien phi: be khong tinh tien', () => {
   const d = don({ nguoiLon: 1, treEmMienPhi: 1 });
   const tt = tong(d);
-  assert.strictEqual(tt.tong, 616000);
+  assert.strictEqual(tt.tong, 660000);
   assert.deepStrictEqual(tt.khach, { nguoiLon: 1, treEm50: 0, treEmMienPhi: 1 });
   assert.strictEqual(dc.soBeMienPhiVuot(d), 0);
   assert.strictEqual(dc.canhBaoTreEm(d, tau('indochina-queen')), null);
@@ -36,7 +36,7 @@ test('buffet 3 nguoi lon + 3 be mien phi: chi 1 be mien phi, 2 be con lai tinh 5
   assert.strictEqual(dc.soTreToiDa(3), 1);
   assert.strictEqual(dc.soBeMienPhiVuot(d), 2);
   const tt = tong(d);
-  assert.strictEqual(tt.tong, 3 * 616000 + 2 * 308000);
+  assert.strictEqual(tt.tong, 3 * 660000 + 2 * 330000);
   assert.deepStrictEqual(tt.khach, { nguoiLon: 3, treEm50: 2, treEmMienPhi: 1 });
   assert.strictEqual(dc.canhBaoTreEm(d, tau('indochina-queen')), null, 'Queen (giong Star tu 19/10/2026): be vuot da tu tinh 50%');
   assert.strictEqual(dc.canhBaoTreEm(Object.assign({}, d, { slugTau: 'indochina-star', buffetMa: '0:0' }), tau('indochina-star')), null, 'Star: be vuot da tu tinh 50%');
@@ -95,8 +95,18 @@ test('set menu Elite: Menu Tre em dem la tre em, Menu Au la nguoi lon', () => {
   assert.deepStrictEqual(tt.khach, { nguoiLon: 2, treEm50: 1, treEmMienPhi: 1 });
 });
 
-test('set menu Queen: tong theo tung mon x so suat', () => {
-  assert.strictEqual(tong(don({ loai: 'setMenu', mon: { '1:0': 2, '1:10': 1, '1:3': 0 } })).tong, 2 * 723600 + 1641600);
+test('set menu Queen: tong theo tung mon x so suat; 1 khach thi phu thu 100.000; khac loai set thi bao loi', () => {
+  assert.strictEqual(tong(don({ loai: 'setMenu', mon: { '1:1': 2, '1:6': 1, '1:3': 0 } })).tong, 2 * 850000 + 595000);
+  const mot = tong(don({ loai: 'setMenu', mon: { '1:0': 1 } }));
+  assert.strictEqual(mot.tong, 650000 + 100000);
+  assert.ok(mot.dong.some((d) => d.ten === 'Phụ thu set menu cho 01 khách'));
+  const khac = { slugTau: 'indochina-queen', ngay: '2999-06-20', loai: 'setMenu', mon: { '1:0': 2, '1:1': 2 }, nguoiLon: 0, treEm50: 0, treEmMienPhi: 0 };
+  assert.match(dc.kiemTraBuoc1(khac, DANH_SACH_TAU, '2026-12-07').loi.mon || '', /thống nhất 01 loại set menu/);
+  const cung = Object.assign({}, khac, { mon: { '1:1': 2, '1:6': 1 } });
+  assert.ok(!dc.kiemTraBuoc1(cung, DANH_SACH_TAU, '2026-12-07').loi.mon, 'set nguoi lon + tre em cung loai');
+  // Tàu khác không có phụ thu 1 khách.
+  const sp = tong(don({ slugTau: 'saigon-princess', loai: 'setMenu', mon: { '0:0': 1 } }));
+  assert.ok(!sp.dong.some((d) => /Phụ thu set menu/.test(d.ten)));
 });
 
 test('Elite buffet: 1 hang duy nhat', () => {

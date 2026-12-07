@@ -7,10 +7,12 @@ function khoiChayTrangDonCuaToi() {
   var kho = null;
   try { kho = window.localStorage; } catch (loi) { /* trình duyệt chặn: danh sách trống */ }
   var dangMo = {};
-  var dangTheoDoi = {};
+  // Một đồng hồ cho mọi đơn: 30 giây hỏi 1 lần cho tất cả đơn đang chờ (trước đây mỗi đơn hỏi riêng).
+  var boTheoDoi = null;
   var dangGui = {};
   var baoLoiGui = {};
   var daHoiMotLan = {};
+  var daThem = {};
   function capNhatTuSheet(ma) {
     return function (ttSheet) {
       var tt = trangThaiTuSheet(ttSheet);
@@ -53,16 +55,15 @@ function khoiChayTrangDonCuaToi() {
   // Đơn chưa có kết quả thì hỏi định kỳ, kể cả đơn khách chưa bấm "Tôi đã chuyển khoản" mà Ms Nguyên đã xác nhận qua Zalo.
   function theoDoi(ds) {
     if (!coOnline) return;
-    // Đơn đã bị xoá (kể cả ở tab khác) thì thôi hỏi.
-    Object.keys(dangTheoDoi).forEach(function (ma) {
-      if (!ds.some(function (b) { return b.don.maDon === ma; })) { dangTheoDoi[ma](); delete dangTheoDoi[ma]; }
-    });
+    if (!boTheoDoi) boTheoDoi = hamLichCho.theoDoiNhieuDon(function (ma, tt) { capNhatTuSheet(ma)(tt); });
     var homNay = hamLichCho.ngayHomNayVN();
+    // Đơn đã bị xoá (kể cả ở tab khác), đã thanh toán hoặc đã qua ngày đi thì thôi hỏi.
+    var canTheo = {};
     ds.forEach(function (b) {
-      var ma = b.don.maDon;
-      if (dangTheoDoi[ma] || b.trangThai === 'da-tt' || b.don.ngay < homNay) return;
-      dangTheoDoi[ma] = hamLichCho.theoDoiThanhToan(ma, capNhatTuSheet(ma));
+      if (b.trangThai !== 'da-tt' && b.don.ngay >= homNay) canTheo[b.don.maDon] = true;
     });
+    Object.keys(daThem).forEach(function (ma) { if (!canTheo[ma]) { boTheoDoi.bo(ma); delete daThem[ma]; } });
+    Object.keys(canTheo).forEach(function (ma) { if (!daThem[ma]) { daThem[ma] = true; boTheoDoi.them(ma); } });
     // Đơn đã thanh toán: hỏi lại 1 lần mỗi khi mở trang, phòng khi Ms Nguyên đổi trạng thái trong Sheet.
     ds.forEach(function (b) {
       var ma = b.don.maDon;
@@ -100,7 +101,7 @@ function khoiChayTrangDonCuaToi() {
       ve();
     } else if (viec === 'xoa') {
       if (!window.confirm('Xóa đơn ' + ma + ' khỏi danh sách trên máy này? Đơn đã gửi cho Ms Nguyên vẫn được xử lý.')) return;
-      if (dangTheoDoi[ma]) { dangTheoDoi[ma](); delete dangTheoDoi[ma]; }
+      if (boTheoDoi && daThem[ma]) { boTheoDoi.bo(ma); delete daThem[ma]; }
       xoaDonCuaToi(ma, kho);
       quenDonChoXacNhan(ma, kho);
       ve();

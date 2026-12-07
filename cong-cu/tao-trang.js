@@ -462,12 +462,22 @@ ${header('')}
           </div>
           <div class="luoi-form" id="khung-mon-tay" style="margin-top:12px"></div>
           <p class="loi" data-loi="mon"></p>
+          <details class="khoi-gia-rieng" id="khoi-gia-rieng">
+            <summary>Giá riêng và dòng thêm <small>(ngày lễ, khách đặt thêm, giảm giá)</small></summary>
+            <p class="ghi-chu">Ô giá riêng để trống thì dùng giá bảng. Dòng thêm dùng cho khách đặt thêm lần sau, phụ thu ngày lễ hoặc giảm giá (gõ số âm).</p>
+            <div class="luoi-form" id="khung-gia-rieng"></div>
+            <div id="khung-dong-them"></div>
+            <button type="button" class="nut nut-vien nut-nho" data-them-dong>+ Thêm dòng</button>
+            <p class="loi" data-loi="dongThem"></p>
+          </details>
           <p style="margin:12px 0"><b>Tổng thanh toán: <span id="tong-tay">—</span></b></p>
           <h2>Khách hàng</h2>
           <div class="luoi-form">
             <div class="o-nhap"><label for="tp-ten">Họ tên</label><input type="text" id="tp-ten" name="hoTen" autocomplete="off"><p class="loi" data-loi="hoTen"></p></div>
             <div class="o-nhap"><label for="tp-sdt">Số điện thoại</label><input type="tel" inputmode="tel" id="tp-sdt" name="soDienThoai" autocomplete="off"><p class="loi" data-loi="soDienThoai"></p></div>
-            <div class="o-nhap"><label for="tp-tk">Tài khoản nhận tiền</label><select id="tp-tk" name="taiKhoan"><option value="caNhan">Tài khoản cá nhân</option><option value="congTy">Tài khoản công ty</option></select><p class="loi" data-loi="taiKhoan"></p></div>
+            <div class="o-nhap"><label for="tp-tk">Tài khoản nhận tiền</label><select id="tp-tk" name="taiKhoan"><option value="caNhan">Tài khoản cá nhân</option><option value="congTy">Tài khoản công ty (bắt buộc thông tin VAT)</option></select><p class="loi" data-loi="taiKhoan"></p></div>
+            <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-ten">Tên công ty (xuất VAT)</label><input type="text" id="tp-ct-ten" name="congTyTen" autocomplete="off"><p class="loi" data-loi="congTyTen"></p></div>
+            <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-mst">Mã số thuế</label><input type="text" inputmode="numeric" id="tp-ct-mst" name="congTyMst" autocomplete="off"><p class="loi" data-loi="congTyMst"></p></div>
             <div class="o-nhap ca-dong"><label for="code-ve">Code vé điện tử <small>(để trống: web tự tạo; tàu có cấp code riêng thì gõ vào đây)</small></label><input type="text" id="code-ve" name="codeVe" autocomplete="off"><p class="loi" data-loi="codeVe"></p></div>
           </div>
           <label class="o-chon" style="margin-top:14px"><input type="checkbox" name="daNhanTien"><span><strong>Tôi đã kiểm tra: tài khoản đã nhận đủ tiền</strong><small>Đúng số tiền ở trên</small></span></label>
@@ -478,6 +488,10 @@ ${header('')}
       <section class="cot-phieu" id="khu-vuc-phieu" hidden>
         <div class="cot-phieu-tieu-de"><h2>Phiếu xác nhận</h2></div>
         <div class="khung-phieu" id="khung-phieu"></div>
+        <div class="link-sua-phieu" id="link-sua-phieu" hidden>
+          <label for="o-link-sua">Link sửa phiếu <small>(lưu lại hoặc gửi cho nhau qua Zalo; mở link là có đủ thông tin để sửa, thêm dòng, tạo lại phiếu)</small></label>
+          <div class="hang-link"><input type="text" id="o-link-sua" readonly><button type="button" class="nut nut-vien nut-nho" data-hanh-dong="chep-link">Sao chép link</button></div>
+        </div>
         <div class="nhom-nut-gui">
           <button type="button" class="nut nut-xanh" data-hanh-dong="tai-anh">Tải ảnh phiếu</button>
           <button type="button" class="nut nut-vien" data-hanh-dong="in">In / Lưu PDF</button>
@@ -516,12 +530,22 @@ ${header('')}
           </div>
           <div class="luoi-form" id="khung-mon-tay" style="margin-top:12px"></div>
           <p class="loi" data-loi="mon"></p>
+          <details class="khoi-gia-rieng" id="khoi-gia-rieng">
+            <summary>Giá riêng và dòng thêm <small>(ngày lễ, khách đặt thêm, giảm giá)</small></summary>
+            <p class="ghi-chu">Ô giá riêng để trống thì dùng giá bảng. Dòng thêm dùng cho khách đặt thêm lần sau, phụ thu ngày lễ hoặc giảm giá (gõ số âm).</p>
+            <div class="luoi-form" id="khung-gia-rieng"></div>
+            <div id="khung-dong-them"></div>
+            <button type="button" class="nut nut-vien nut-nho" data-them-dong>+ Thêm dòng</button>
+            <p class="loi" data-loi="dongThem"></p>
+          </details>
           <p style="margin:12px 0"><b>Tổng thanh toán: <span id="tong-tay">—</span></b></p>
           <h2>Khách hàng</h2>
           <div class="luoi-form">
             <div class="o-nhap"><label for="tp-ten">Họ tên</label><input type="text" id="tp-ten" name="hoTen" autocomplete="off"><p class="loi" data-loi="hoTen"></p></div>
             <div class="o-nhap"><label for="tp-sdt">Số điện thoại</label><input type="tel" inputmode="tel" id="tp-sdt" name="soDienThoai" autocomplete="off"><p class="loi" data-loi="soDienThoai"></p></div>
-            <div class="o-nhap"><label for="tp-tk">Tài khoản nhận tiền</label><select id="tp-tk" name="taiKhoan"><option value="caNhan">Tài khoản cá nhân</option><option value="congTy">Tài khoản công ty</option></select><p class="loi" data-loi="taiKhoan"></p></div>
+            <div class="o-nhap"><label for="tp-tk">Tài khoản nhận tiền</label><select id="tp-tk" name="taiKhoan"><option value="caNhan">Tài khoản cá nhân</option><option value="congTy">Tài khoản công ty (bắt buộc thông tin VAT)</option></select><p class="loi" data-loi="taiKhoan"></p></div>
+            <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-ten">Tên công ty (xuất VAT)</label><input type="text" id="tp-ct-ten" name="congTyTen" autocomplete="off"><p class="loi" data-loi="congTyTen"></p></div>
+            <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-mst">Mã số thuế</label><input type="text" inputmode="numeric" id="tp-ct-mst" name="congTyMst" autocomplete="off"><p class="loi" data-loi="congTyMst"></p></div>
           </div>
           <div class="nut-buoc"><button type="submit" class="nut">Tạo phiếu có QR</button></div>
           <p class="thong-bao" id="thong-bao" role="status"></p>
@@ -530,6 +554,10 @@ ${header('')}
       <section class="cot-phieu" id="khu-vuc-phieu" hidden>
         <div class="cot-phieu-tieu-de"><h2>Phiếu gửi khách</h2></div>
         <div class="khung-phieu" id="khung-phieu"></div>
+        <div class="link-sua-phieu" id="link-sua-phieu" hidden>
+          <label for="o-link-sua">Link sửa phiếu <small>(lưu lại hoặc gửi cho nhau qua Zalo; mở link là có đủ thông tin để sửa, thêm dòng, tạo lại phiếu)</small></label>
+          <div class="hang-link"><input type="text" id="o-link-sua" readonly><button type="button" class="nut nut-vien nut-nho" data-hanh-dong="chep-link">Sao chép link</button></div>
+        </div>
         <div class="nhom-nut-gui">
           <button type="button" class="nut nut-xanh" data-hanh-dong="tai-anh">Tải ảnh phiếu</button>
           <button type="button" class="nut nut-vien" data-hanh-dong="chep-tin">Sao chép STK</button>
@@ -544,6 +572,40 @@ ${footer('', true)}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 ${script('', SCRIPT_CHUNG.concat(['dat-cho.js', 'tao-phieu.js']))}
   <script>khoiChayTrangTaoPhieu('chuyen-khoan');</script>
+</body>
+</html>
+`);
+
+// ---------- quan-ly-gia.html (nội bộ: anh Hải và Ms Nguyên đặt giá đặc biệt ngày lễ; lưu ở Google Sheet, cần Mã quản lý) ----------
+ghi('quan-ly-gia.html', `${dau('', { tieuDe: 'Quản lý giá ngày lễ | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ đặt giá đặc biệt cho ngày lễ.', anh: '', url: TEN_MIEN + '/quan-ly-gia.html', anChiMuc: true })}
+<body class="trang-dat-cho">
+${header('')}
+  <main class="khung" id="quan-ly-gia" data-khong-dich>
+    <div class="dau-trang-dat">
+      <h1>Quản lý giá ngày lễ</h1>
+      <p>Trang nội bộ. Đặt giá riêng cho một tàu trong một khoảng ngày (Giáng sinh, Tết, lễ…). Khách chọn ngày đó trên web sẽ thấy và thanh toán theo giá mới; phiếu nhập tay cũng tự áp giá này. Cần <b>Mã quản lý</b> (tab Cài đặt trong Google Sheet). Giá lưu trong tab <b>Giá đặc biệt</b> của Google Sheet, không cần sửa code.</p>
+    </div>
+    <p class="thong-bao" id="qlg-chua-cai" hidden>Web chưa nối Google Sheet (lichChoOnline.url trong js/cau-hinh.js đang trống) nên chưa dùng được trang này.</p>
+    <form class="the-form" id="form-gia-le" novalidate>
+      <h2>Thêm đợt giá</h2>
+      <div class="luoi-form">
+        <div class="o-nhap ca-dong"><label for="qlg-ma">Mã quản lý</label><input type="password" id="qlg-ma" name="ma" autocomplete="off"><p class="loi" data-loi="ma"></p></div>
+        <div class="o-nhap"><label for="qlg-tau">Du thuyền</label><select id="qlg-tau" name="tau"></select></div>
+        <div class="o-nhap"><label for="qlg-ghi-chu">Tên đợt <small>(vd Giáng sinh 2026)</small></label><input type="text" id="qlg-ghi-chu" name="ghiChu" maxlength="100"></div>
+        <div class="o-nhap"><label for="qlg-tu">Từ ngày</label><input type="date" id="qlg-tu" name="tu"><p class="loi" data-loi="tu"></p></div>
+        <div class="o-nhap"><label for="qlg-den">Đến ngày <small>(1 ngày thì để trống)</small></label><input type="date" id="qlg-den" name="den"><p class="loi" data-loi="den"></p></div>
+      </div>
+      <h3 style="margin-top:14px">Giá mới mỗi khách <small>(để trống món nào thì món đó giữ giá thường)</small></h3>
+      <div class="luoi-form" id="qlg-mon"></div>
+      <p class="loi" data-loi="gia"></p>
+      <div class="nut-buoc"><button type="submit" class="nut">Lưu đợt giá</button></div>
+      <p class="thong-bao" id="qlg-thong-bao" role="status"></p>
+    </form>
+    <section class="the-form" style="margin-top:18px"><h2>Các đợt giá đang có</h2><div id="qlg-ds"><p>Đang tải…</p></div></section>
+  </main>
+${footer('', true)}
+${script('', SCRIPT_CHUNG.concat(['quan-ly-gia.js']))}
+  <script>khoiChayTrangQuanLyGia();</script>
 </body>
 </html>
 `);
@@ -643,6 +705,6 @@ ${script('/', SCRIPT_CHUNG)}
 const trangCongKhai = ['', 'dat-cho.html', 'chinh-sach.html', 'faq.html'].concat(DANH_SACH_TAU.map((t) => 'tau/' + t.slug + '.html'));
 ghi('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   trangCongKhai.map((p) => '  <url><loc>' + TEN_MIEN + '/' + p + '</loc></url>').join('\n') + '\n</urlset>\n');
-ghi('robots.txt', 'User-agent: *\nDisallow: /xac-nhan.html\nDisallow: /kiem-tra-ve.html\nDisallow: /tao-phieu.html\nDisallow: /phieu-chuyen-khoan.html\nDisallow: /don-cua-toi.html\n\nSitemap: ' + TEN_MIEN + '/sitemap.xml\n');
+ghi('robots.txt', 'User-agent: *\nDisallow: /xac-nhan.html\nDisallow: /kiem-tra-ve.html\nDisallow: /tao-phieu.html\nDisallow: /phieu-chuyen-khoan.html\nDisallow: /don-cua-toi.html\nDisallow: /quan-ly-gia.html\n\nSitemap: ' + TEN_MIEN + '/sitemap.xml\n');
 
 console.log('Đã tạo lại', 10 + DANH_SACH_TAU.length, 'trang.');

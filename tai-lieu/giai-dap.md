@@ -164,3 +164,13 @@ Queen và Star cùng một chính sách trẻ em, nên Queen dùng y như Star:
 - Từ 10 tuổi (trên 1,3m): tính vé người lớn.
 
 Bỏ các quy định riêng ở mục 7 (tính tuổi theo năm sinh, mốc 01–03/04–09, cảnh báo "2 người lớn chỉ kèm 1 trẻ em" tính trên tổng số trẻ, set menu có tôm càng/cua tính 70%).
+
+## 9. Indochina Queen và Indochina Star – cập nhật 07/12/2026 (thay mục 5, 6, 8 ở những chỗ khác nhau)
+
+Nguồn: ảnh trong `Anh tung tau/goc-2027/` (ảnh gốc, không đưa lên web) và ảnh "Quy định áp dụng set menu" của Queen. Web ghi **giá công bố** (không ghi giá lữ hành).
+
+- Giờ chạy cả 2 tàu: đón khách 18h00 – **khai tiệc 18h45** – tàu chạy 19h45 – cập bến 21h15.
+- **Star buffet:** tầng 1 **660.000**, tầng 2 **770.000** VND/khách. Lộ trình: Cảng Sài Gòn – Bến Nhà Rồng – Bến Bạch Đằng – Cầu Ba Son – Landmark 81 – quay lại Cảng Sài Gòn.
+- **Queen buffet:** tầng 1 **605.000**, tầng 2 **660.000**, tầng 3 **715.000** VND/khách; sảnh VIP phục vụ set menu. Lộ trình: Cảng Sài Gòn – Bến Nhà Rồng – Cầu Đi Bộ Quận 1 – Cầu Tân Thuận (Quận 7) – quay lại Cảng Sài Gòn.
+- **Queen set menu** (thay INDO7–INDO17): Queen 1 650.000 · Queen 2 850.000 · Queen 3 1.100.000 · Queen 4 1.300.000 · Queen 5 1.500.000. Suất trẻ em 5–9 tuổi = 70% (455.000 · 595.000 · 770.000 · 910.000 · 1.050.000).
+- **Chính sách set menu chỉ của Queen:** món lẩu từ 4 khách (dưới 4 khách đổi món, giữ lẩu phụ thu 45.000/khách); trẻ dưới 5 tuổi miễn phí, 5–9 tuổi 70%, từ 10 tuổi 100%; đặt 1 khách phụ thu 100.000/suất (web tự cộng); mỗi đoàn chọn 1 loại set (web bắt lỗi). Buffet Queen vẫn giữ chính sách trẻ em như Star. Các tàu khác không đổi.
