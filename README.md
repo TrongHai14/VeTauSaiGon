@@ -220,6 +220,15 @@ Khách đặt qua Zalo hoặc điện thoại: mở `https://vetausaigon.vn/tao-
 - Chọn tài khoản công ty thì bắt buộc nhập tên công ty và mã số thuế của khách (xuất VAT).
 - Đơn tạo ở đây không tự ghi vào Google Sheet.
 
+## Trang demo (xem thử trước khi đưa lên web thật)
+
+Trang demo: https://tronghai14.github.io/VeTauSaiGon-demo/ (repo riêng `TrongHai14/VeTauSaiGon-demo`, không phải vetausaigon.vn).
+
+- Sửa xong, commit, rồi chạy `node cong-cu/dua-len-demo.js`: bản demo được dựng từ các file đã commit và đẩy lên repo demo. Web thật không đổi.
+- Bản demo tự chặn Google, tắt Google Sheet (không giữ chỗ, không ghi đơn), tắt email FormSubmit, làm mờ mã QR và số tài khoản, hiện băng đỏ "BẢN DEMO" trên mọi trang.
+- Anh Hải và Ms Nguyên xem ưng thì mới `git push origin master` để đưa lên web thật.
+- Chỉ dựng để mở xem trên máy, không đẩy: `node cong-cu/dua-len-demo.js --khong-day`.
+
 ## Giao diện sáng / tối
 
 Nút mặt trời / mặt trăng ở cuối menu. Lựa chọn lưu trên máy khách, mặc định là nền sáng. Màu nền tối nằm ở cuối `css/style.css` (`html[data-giao-dien="toi"]`). Phiếu xác nhận luôn giữ nền trắng.
