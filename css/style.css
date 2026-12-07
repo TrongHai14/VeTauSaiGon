@@ -910,7 +910,7 @@ html[data-giao-dien="toi"] .tt-huy { background: #3f1a1c; color: #ff9d9f; }
 html[data-giao-dien="toi"] .bao-gia-dac-biet { background: #3b2512; color: #fdba74; }
 
 /* Trang chinh-sua.html (bản demo): sửa giá, menu, chính sách */
-#chinh-sua textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--vien); border-radius: 8px; }
+#chinh-sua textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--vien); border-radius: var(--bo-goc); }
 .khoi-bang-sua { margin: 18px 0; padding: 14px; border: 1px solid var(--vien); border-radius: var(--bo-goc); background: var(--nen); }
 .dong-mon-sua, .dong-km-sua { padding: 10px 0; border-bottom: 1px dashed var(--vien); }
 .dong-mon-sua .nut-nho, .dong-km-sua .nut-nho { margin-top: 6px; }
