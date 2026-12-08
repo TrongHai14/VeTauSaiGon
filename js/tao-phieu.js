@@ -478,7 +478,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
         var phieuMay = timPhieuCho(maDonMo, kho);
         if (phieuMay && timTauTheoSlug(DANH_SACH_TAU, phieuMay.slugTau)) { kqDon = { don: phieuMay, loai: 'chuyen-khoan' }; }
         else {
-          baoMo(kqDon.loi === 'khong-co' ? 'Chưa có đơn ' + maDonMo + ' trên Google Sheet. Phiếu tạo trước khi có ô này thì mở bằng link sửa phiếu, rồi tạo lại để lưu lên Sheet.' : 'Chưa mở được đơn (' + kqDon.loi + '). Kiểm tra mạng và Apps Script bản mới.', 'loi-gui');
+          baoMo(kqDon.loi === 'khong-co' ? 'Chưa có đơn ' + maDonMo + ' trên Google Sheet. Phiếu tạo trước khi có ô này thì mở bằng link sửa phiếu, rồi tạo lại để lưu lên Sheet.' : (kqDon.loi === 'action' ? 'Google Sheet chưa cập nhật Apps Script bản mới, nên chưa mở đơn theo mã được.' : 'Chưa mở được đơn (' + kqDon.loi + '). Kiểm tra mạng rồi thử lại.'), 'loi-gui');
           return;
         }
       }
