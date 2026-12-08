@@ -447,7 +447,7 @@ ${script('', SCRIPT_CHUNG)}
 // Ô mở đơn đã tạo theo mã đơn (2 trang phiếu nhắn riêng; chỉ hiện khi có Google Sheet).
 const KHOI_MO_DON = `    <section class="the-form" id="khoi-mo-don" style="margin-bottom:18px" hidden>
       <h2>Mở đơn đã tạo</h2>
-      <p class="ghi-chu">Mỗi phiếu tạo ở 2 trang phiếu nhắn riêng được lưu vào Google Sheet theo mã đơn. Gõ mã đơn để mở lại trên máy nào cũng được, sửa, thêm hoặc bớt rồi tạo phiếu lại (giữ nguyên mã đơn).</p>
+      <p class="ghi-chu">Gõ mã đơn của phiếu nhắn riêng hoặc của đơn khách tự đặt trên web để mở lại trên máy nào cũng được, sửa, thêm hoặc bớt rồi tạo phiếu lại (giữ nguyên mã đơn).</p>
       <div class="luoi-form">
         <div class="o-nhap"><label for="mo-ma-don">Mã đơn</label><input type="text" id="mo-ma-don" autocomplete="off" placeholder="VT261208ABCD"></div>
         <div class="o-nhap"><label for="mo-ma-ql">Mã quản lý <small>(tab “Cài đặt” trong Google Sheet; máy này sẽ nhớ)</small></label><input type="password" id="mo-ma-ql" autocomplete="off"></div>

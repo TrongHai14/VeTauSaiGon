@@ -232,11 +232,23 @@ function taoGoiLuuPhieu(ma, don, loai, demo, tong) {
   return { action: 'luuPhieu', ma: ma, maDon: don.maDon, loai: loai === 'xac-nhan' ? 'xac-nhan' : 'chuyen-khoan', hoTen: String(don.hoTen || '').trim(), tong: tong, duLieu: maHoaDon(don), demo: !!demo };
 }
 // Kết quả timPhieu từ Sheet → { don, loai } hoặc { loi: 'ma' | 'khong-co' | 'hong' | ... }.
+// loai: 'chuyen-khoan' | 'xac-nhan' (phiếu nhắn riêng), 'web' (khách tự đặt trên web),
+// 'web-thieu' (đơn web cũ chưa lưu món: chỉ điền sẵn tàu, ngày, số khách, tên, SĐT; soTien là số khách đã thấy).
 function docKetQuaTimPhieu(kq, maDon, dsTau) {
   if (!kq || !kq.ok) return { loi: (kq && kq.loi) || 'mang' };
+  if (kq.loai === 'web-thieu') {
+    var cb = kq.coBan || {};
+    var so = function (x) { var n = parseInt(x, 10); return isNaN(n) || n < 0 ? 0 : n; };
+    var sdt = String(cb.sdt || '').replace(/\D/g, '');
+    if (/^\d{9}$/.test(sdt)) sdt = '0' + sdt;
+    var donThieu = { slugTau: String(cb.tau || ''), ngay: String(cb.ngay || ''), loai: 'buffet', buffetMa: '', nguoiLon: so(cb.nguoiLon), treEm50: so(cb.treEm), treEmMienPhi: so(cb.beMienPhi), mon: {},
+      hoTen: String(cb.hoTen || '').trim() || 'Khách', soDienThoai: sdt, maDon: maDon, taiKhoan: 'caNhan', vat: false };
+    if (!laDonHopLe(donThieu) || !timTauTheoSlug(dsTau, donThieu.slugTau)) return { loi: 'hong' };
+    return { don: donThieu, loai: 'web-thieu', soTien: so(cb.soTien) };
+  }
   var don = giaiMaDon(kq.duLieu);
   if (!don || !laDonHopLe(don) || don.maDon !== maDon || !timTauTheoSlug(dsTau, don.slugTau)) return { loi: 'hong' };
-  return { don: don, loai: kq.loai === 'xac-nhan' ? 'xac-nhan' : 'chuyen-khoan' };
+  return { don: don, loai: kq.loai === 'xac-nhan' ? 'xac-nhan' : kq.loai === 'web' ? 'web' : 'chuyen-khoan' };
 }
 
 function khoiChayTrangTaoPhieu(cheDo) {
@@ -478,7 +490,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
         var phieuMay = timPhieuCho(maDonMo, kho);
         if (phieuMay && timTauTheoSlug(DANH_SACH_TAU, phieuMay.slugTau)) { kqDon = { don: phieuMay, loai: 'chuyen-khoan' }; }
         else {
-          baoMo(kqDon.loi === 'khong-co' ? 'Chưa có đơn ' + maDonMo + ' trên Google Sheet. Phiếu tạo trước khi có ô này thì mở bằng link sửa phiếu, rồi tạo lại để lưu lên Sheet.' : (kqDon.loi === 'action' ? 'Google Sheet chưa cập nhật Apps Script bản mới, nên chưa mở đơn theo mã được.' : 'Chưa mở được đơn (' + kqDon.loi + '). Kiểm tra mạng rồi thử lại.'), 'loi-gui');
+          baoMo(kqDon.loi === 'khong-co' ? 'Không tìm thấy đơn ' + maDonMo + ' (cả phiếu nhắn riêng lẫn đơn khách đặt trên web). Kiểm tra lại mã. Phiếu nhắn riêng tạo trước 08/12/2026 thì mở bằng link sửa phiếu, rồi tạo lại để lưu lên Sheet.' : (kqDon.loi === 'action' ? 'Google Sheet chưa cập nhật Apps Script bản mới, nên chưa mở đơn theo mã được.' : 'Chưa mở được đơn (' + kqDon.loi + '). Kiểm tra mạng rồi thử lại.'), 'loi-gui');
           return;
         }
       }
@@ -486,7 +498,9 @@ function khoiChayTrangTaoPhieu(cheDo) {
       var lech = dienTuPhieuCho(kqDon.don);
       phieuTuDanhSach = null;
       var chu = 'Đã mở đơn ' + maDonMo + ' (' + kqDon.don.hoTen + '). Sửa, thêm hoặc bớt rồi bấm tạo phiếu lại: giữ nguyên mã đơn.';
-      if (laPhieuCK && kqDon.loai === 'xac-nhan') chu = 'Đơn ' + maDonMo + ' đã có phiếu xác nhận (khách đã thanh toán). Muốn sửa phiếu xác nhận thì mở mã này ở trang Tạo phiếu.';
+      if (kqDon.loai === 'web-thieu') chu = 'Đơn ' + maDonMo + ' khách đặt trên web (đơn cũ, Sheet chưa lưu món): đã điền tàu, ngày, số khách, tên, SĐT. Chọn lại món' + (kqDon.soTien ? ', khách đã thấy tổng ' + soVnd(kqDon.soTien) + ' VND' : '') + ', rồi tạo phiếu (giữ nguyên mã đơn).';
+      else if (kqDon.loai === 'web') chu = 'Đã mở đơn ' + maDonMo + ' khách đặt trên web (' + kqDon.don.hoTen + '). Sửa, thêm hoặc bớt rồi tạo phiếu (giữ nguyên mã đơn).';
+      else if (laPhieuCK && kqDon.loai === 'xac-nhan') chu = 'Đơn ' + maDonMo + ' đã có phiếu xác nhận (khách đã thanh toán). Muốn sửa phiếu xác nhận thì mở mã này ở trang Tạo phiếu.';
       else if (!laPhieuCK && kqDon.loai === 'chuyen-khoan') chu = 'Đã mở phiếu chuyển khoản ' + maDonMo + ' (' + kqDon.don.hoTen + '). Sửa nếu cần, kiểm tra tiền đã vào rồi tích ô bên dưới để tạo phiếu xác nhận.';
       baoMo(chu, laPhieuCK && kqDon.loai === 'xac-nhan' ? 'loi-gui' : 'da-gui');
       if (!lech) thongBao(chu, 'da-gui');

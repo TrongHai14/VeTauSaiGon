@@ -30,8 +30,8 @@
   // Trần tuyệt đối mỗi đơn online, kể cả khi không có hạn mức (chống gửi số khách ảo).
   var TRAN_KHACH_MOI_DON = 200;
   // Cột của tab "Đơn giữ chỗ" (bắt đầu từ 1).
-  var COT = { maDon: 1, tau: 2, ngay: 3, nguoiLon: 4, treEm: 5, beMienPhi: 6, soCho: 7, trangThai: 8, giuDen: 9, taoLuc: 10, hoTen: 11, sdt: 12, ghiChu: 13, soTien: 14 };
-  var TIEU_DE_DON = ['Mã đơn', 'Tàu (mã)', 'Ngày đi', 'Người lớn', 'Trẻ em (tính vé)', 'Bé miễn phí', 'Số chỗ', 'Trạng thái', 'Giữ đến', 'Tạo lúc', 'Họ tên', 'SĐT', 'Ghi chú', 'Số tiền'];
+  var COT = { maDon: 1, tau: 2, ngay: 3, nguoiLon: 4, treEm: 5, beMienPhi: 6, soCho: 7, trangThai: 8, giuDen: 9, taoLuc: 10, hoTen: 11, sdt: 12, ghiChu: 13, soTien: 14, duLieu: 15 };
+  var TIEU_DE_DON = ['Mã đơn', 'Tàu (mã)', 'Ngày đi', 'Người lớn', 'Trẻ em (tính vé)', 'Bé miễn phí', 'Số chỗ', 'Trạng thái', 'Giữ đến', 'Tạo lúc', 'Họ tên', 'SĐT', 'Ghi chú', 'Số tiền', 'Dữ liệu đơn (không sửa tay)'];
   // SePay: giá người lớn rẻ nhất của từng tàu (lấy từ js/du-lieu-tau.js, npm test báo khi lệch).
   // Đơn có "Số tiền" thấp hơn số người lớn × giá này là bất thường: không tự xác nhận, để Ms Nguyên kiểm tra.
   var GIA_SAN = { 'indochina-queen': 562000, 'indochina-star': 616000, 'ben-nghe': 469000, 'elite-of-saigon': 1969000, 'saigon-princess': 950000, 'ben-thanh-princess': 950000 };
@@ -94,6 +94,7 @@
     layTab(TAB.tongHop);
     // Bản cũ đã cài: thêm cột "Số tiền", dòng cài đặt SePay và tab "Giao dịch SePay" mà không đụng dữ liệu cũ.
     if (!don.getRange(1, COT.soTien).getValues()[0][0]) don.getRange(1, COT.soTien).setValue(TIEU_DE_DON[COT.soTien - 1]).setFontWeight('bold');
+    if (!don.getRange(1, COT.duLieu).getValues()[0][0]) don.getRange(1, COT.duLieu).setValue(TIEU_DE_DON[COT.duLieu - 1]).setFontWeight('bold');
     var dsCaiDat = cd.getDataRange().getValues().map(function (r) { return String(r[0]).trim(); });
     if (dsCaiDat.indexOf(CD.sepay) === -1) {
       cd.appendRow([CD.sepay, taoMaBiMat(), 'Dán vào cuối link webhook trong SePay: <link Web App>?sepay=<mã này>. Tiền vào đúng mã đơn và đủ số tiền thì đơn tự sang "Đã thanh toán".']);
@@ -290,7 +291,9 @@
     }
     var gio = Number(cd[CD.gioGiu]) || 1;
     var giuDen = new Date(bayGio + gio * 3600 * 1000);
-    var dong = [maDon, tau, ngay, nguoiLon, treEm, beMienPhi, soCho, TT.giu, giuDen, new Date(bayGio), chuSach(d.hoTen, 100), sdt, '', soTienHopLe(d.soTien)];
+    var dong = [maDon, tau, ngay, nguoiLon, treEm, beMienPhi, soCho, TT.giu, giuDen, new Date(bayGio), chuSach(d.hoTen, 100), sdt, '', soTienHopLe(d.soTien),
+      // Cả đơn đã mã hoá (món, giá riêng…): để anh Hải, Ms Nguyên mở lại theo mã đơn ở trang phiếu nhắn riêng.
+      /^[A-Za-z0-9_\-]{10,20000}$/.test(String(d.duLieu || '')) ? String(d.duLieu) : ''];
     if (viTri > 0) tab.getRange(viTri, 1, 1, dong.length).setValues([dong]);
     else { tab.appendRow(dong); viTri = tab.getLastRow(); }
     tab.getRange(viTri, COT.ngay).setNumberFormat('@').setValue(ngay);
@@ -884,9 +887,24 @@
     if (!/^VT\d{6}[A-Z0-9]{4}$/.test(maDon)) return { ok: false, loi: 'du-lieu' };
     var tab = SpreadsheetApp.getActive().getSheetByName(tabPhieu(d.demo === true));
     var dong = tab ? dongPhieu(tab, maDon) : 0;
-    if (!dong) return { ok: false, loi: 'khong-co' };
+    if (!dong) return d.demo === true ? { ok: false, loi: 'khong-co' } : timDonWeb(maDon);
     var hang = tab.getRange(dong, 1, 1, TIEU_DE_PHIEU.length).getValues()[0];
     return { ok: true, duLieu: String(hang[5]), loai: /^Xác nhận/.test(String(hang[1])) ? 'xac-nhan' : 'chuyen-khoan' };
+  }
+
+  // Đơn khách tự đặt trên web (tab "Đơn giữ chỗ"): có cột Dữ liệu đơn thì trả cả đơn;
+  // đơn cũ chưa có cột đó thì trả phần cơ bản (tàu, ngày, số khách, tên, SĐT, số tiền) để điền sẵn, chọn lại món.
+  function timDonWeb(maDon) {
+    var tab = SpreadsheetApp.getActive().getSheetByName(TAB.don);
+    var dong = tab ? dongPhieu(tab, maDon) : 0;
+    if (!dong) return { ok: false, loi: 'khong-co' };
+    var r = tab.getRange(dong, 1, 1, COT.duLieu).getValues()[0];
+    var duLieu = String(r[COT.duLieu - 1] || '');
+    if (duLieu) return { ok: true, duLieu: duLieu, loai: 'web' };
+    return { ok: true, loai: 'web-thieu', coBan: {
+      tau: String(r[COT.tau - 1]).trim(), ngay: chuanNgay(r[COT.ngay - 1]), nguoiLon: soNguyen(r[COT.nguoiLon - 1]), treEm: soNguyen(r[COT.treEm - 1]),
+      beMienPhi: soNguyen(r[COT.beMienPhi - 1]), hoTen: String(r[COT.hoTen - 1] || ''), sdt: String(r[COT.sdt - 1] || ''), soTien: soTienHopLe(r[COT.soTien - 1])
+    } };
   }
 
   /* ---------- Tiện ích ---------- */

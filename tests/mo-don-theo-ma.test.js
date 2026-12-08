@@ -53,3 +53,19 @@ test('2 trang phieu nhan rieng co o "Mo don da tao"; trang khach khong co', () =
   const ma = doc('js/tao-phieu.js');
   assert.ok(ma.includes("luuLenSoPhieu(don, 'chuyen-khoan'") && ma.includes("luuLenSoPhieu(don, 'xac-nhan'"), 'tao phieu xong tu luu len Sheet');
 });
+
+test('mo don theo ma: don web day du va don web cu (chi phan co ban) deu dien duoc', () => {
+  const c = napTaoPhieu();
+  const web = c.docKetQuaTimPhieu({ ok: true, loai: 'web', duLieu: dc.maHoaDon(don) }, 'VT261208ABCD', DANH_SACH_TAU);
+  assert.strictEqual(web.loai, 'web');
+  assert.strictEqual(web.don.nguoiLon, 4);
+  const cu = c.docKetQuaTimPhieu({ ok: true, loai: 'web-thieu', coBan: { tau: 'indochina-star', ngay: '2099-03-10', nguoiLon: 3, treEm: 1, beMienPhi: 0, hoTen: 'Chị B', sdt: '912345678', soTien: 2000000 } }, 'VT261208RAXJ', DANH_SACH_TAU);
+  assert.strictEqual(cu.loai, 'web-thieu');
+  assert.strictEqual(cu.soTien, 2000000);
+  assert.strictEqual(JSON.stringify([cu.don.slugTau, cu.don.nguoiLon, cu.don.treEm50, cu.don.soDienThoai, cu.don.maDon]), JSON.stringify(['indochina-star', 3, 1, '0912345678', 'VT261208RAXJ']));
+  assert.strictEqual(c.docKetQuaTimPhieu({ ok: true, loai: 'web-thieu', coBan: { tau: 'tau-la', ngay: '2099-03-10', hoTen: 'x' } }, 'VT261208RAXJ', DANH_SACH_TAU).loi, 'hong');
+});
+
+test('dat cho tren web gui ca don (duLieu) khi giu cho', () => {
+  assert.ok(/action: 'giu'[\s\S]{0,600}duLieu: maHoaDon\(don\)/.test(doc('js/dat-cho.js')));
+});

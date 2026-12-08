@@ -1547,7 +1547,9 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
         nguoiLon: cho.nguoiLon, treEm: cho.treEm, beMienPhi: cho.beMienPhi,
         // Số tiền khách sẽ chuyển (đúng số trên mã QR): SePay đối chiếu để tự xác nhận khi tiền vào.
         soTien: tomTatDon(don, tauHienTai(), bangTreEm).tong,
-        hoTen: don.hoTen.trim(), sdt: chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai
+        hoTen: don.hoTen.trim(), sdt: chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai,
+        // Cả đơn (món, số khách): anh Hải, Ms Nguyên mở lại theo mã đơn ở trang phiếu nhắn riêng để sửa, thêm bớt.
+        duLieu: maHoaDon(don)
       }).then(function (kq) {
         nut.disabled = false;
         thongBao('', '');

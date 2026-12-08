@@ -1180,3 +1180,18 @@ test('sheet: so phieu nhan rieng luu theo ma don (ghi de khi sua), tim lai bang 
   assert.strictEqual(s.post({ action: 'timPhieu', ma, maDon: 'VT261208DEMO' }).loi, 'khong-co');
   assert.strictEqual(s.post({ action: 'timPhieu', ma, maDon: 'VT261208DEMO', demo: true }).ok, true);
 });
+
+test('sheet: don khach dat tren web luu ca don (cot Du lieu don); timPhieu mo duoc don web, don web cu thi tra phan co ban', () => {
+  const s = taoSheetGia();
+  const ma = s.tabs['Cài đặt'].o.find((r) => r[0] === 'Mã quản lý (không chia sẻ)')[1];
+  assert.ok(s.post(giu({ maDon: MA + 'WEB1', duLieu: 'eyJtYURvbiI6IlZUMSJ9' })).ok);
+  assert.ok(s.post(giu({ maDon: MA + 'WEB2', sdt: '0912345678', duLieu: '<rac>' })).ok);
+  const d1 = s.post({ action: 'timPhieu', ma, maDon: MA + 'WEB1' });
+  assert.deepStrictEqual([d1.ok, d1.loai, d1.duLieu], [true, 'web', 'eyJtYURvbiI6IlZUMSJ9']);
+  const d2 = s.post({ action: 'timPhieu', ma, maDon: MA + 'WEB2' });
+  assert.strictEqual(d2.loai, 'web-thieu');
+  assert.strictEqual(JSON.stringify(d2.coBan), JSON.stringify({ tau: 'indochina-queen', ngay: NGAY, nguoiLon: 2, treEm: 0, beMienPhi: 0, hoTen: 'A', sdt: '0912345678', soTien: 0 }));
+  assert.strictEqual(s.post({ action: 'timPhieu', ma: 'sai', maDon: MA + 'WEB1' }).loi, 'ma');
+  // Bản demo không đọc đơn thật của khách.
+  assert.strictEqual(s.post({ action: 'timPhieu', ma, maDon: MA + 'WEB1', demo: true }).loi, 'khong-co');
+});
