@@ -1195,3 +1195,25 @@ test('sheet: don khach dat tren web luu ca don (cot Du lieu don); timPhieu mo du
   // Bản demo không đọc đơn thật của khách.
   assert.strictEqual(s.post({ action: 'timPhieu', ma, maDon: MA + 'WEB1', demo: true }).loi, 'khong-co');
 });
+
+test('sheet: phieu nhan rieng ghi luon vao tab Don giu cho (tinh cho, trang thai); xac nhan thi Da thanh toan; demo thi khong', () => {
+  const s = taoSheetGia();
+  const ma = s.tabs['Cài đặt'].o.find((r) => r[0] === 'Mã quản lý (không chia sẻ)')[1];
+  const goi = (them) => Object.assign({ action: 'luuPhieu', ma, maDon: 'VT261208EUCU', loai: 'chuyen-khoan', hoTen: 'test', tong: 1830000, duLieu: 'eyJtYURvbiI6IlZUMjYxMjA4RVVDVSJ9',
+    tau: 'saigon-princess', ngay: NGAY, sdt: '0819891439', nguoiLon: 2, treEm: 0, beMienPhi: 0 }, them);
+  assert.ok(s.post(goi()).ok);
+  const don = () => s.tabs['Đơn giữ chỗ'].o.filter((r) => r && r[0] === 'VT261208EUCU');
+  assert.strictEqual(don().length, 1);
+  assert.deepStrictEqual([don()[0][1], don()[0][3], don()[0][6], don()[0][7], don()[0][10], don()[0][11], don()[0][12], don()[0][13]],
+    ['saigon-princess', 2, 2, 'Giữ chỗ', 'test', '0819891439', 'Phiếu nhắn riêng', 1830000]);
+  assert.strictEqual(s.get({ action: 'trangThai', maDon: 'VT261208EUCU' }).trangThai, 'giu');
+  // Thêm 2 khách rồi tạo phiếu xác nhận: cùng dòng, đổi số khách và trạng thái.
+  assert.ok(s.post(goi({ loai: 'xac-nhan', nguoiLon: 4, tong: 3660000 })).ok);
+  assert.strictEqual(don().length, 1);
+  assert.deepStrictEqual([don()[0][3], don()[0][7], don()[0][13]], [4, 'Đã thanh toán', 3660000]);
+  // Sửa lại phiếu chuyển khoản sau khi đã thanh toán: không hạ trạng thái.
+  assert.ok(s.post(goi({ nguoiLon: 5 })).ok);
+  assert.strictEqual(don()[0][7], 'Đã thanh toán');
+  assert.ok(s.post(goi({ maDon: 'VT261208DEMO', demo: true })).ok);
+  assert.strictEqual(s.tabs['Đơn giữ chỗ'].o.filter((r) => r && r[0] === 'VT261208DEMO').length, 0);
+});

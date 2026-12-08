@@ -228,8 +228,12 @@ function chuanMaDonGo(chu) {
   var ma = String(chu || '').replace(/\s+/g, '').toUpperCase();
   return /^VT\d{6}[A-Z0-9]{4}$/.test(ma) ? ma : '';
 }
-function taoGoiLuuPhieu(ma, don, loai, demo, tong) {
-  return { action: 'luuPhieu', ma: ma, maDon: don.maDon, loai: loai === 'xac-nhan' ? 'xac-nhan' : 'chuyen-khoan', hoTen: String(don.hoTen || '').trim(), tong: tong, duLieu: maHoaDon(don), demo: !!demo };
+// cho: { nguoiLon, treEm, beMienPhi } (soChoCuaDon) để Sheet ghi đơn vào tab "Đơn giữ chỗ" và tính chỗ.
+function taoGoiLuuPhieu(ma, don, loai, demo, tong, cho) {
+  cho = cho || {};
+  return { action: 'luuPhieu', ma: ma, maDon: don.maDon, loai: loai === 'xac-nhan' ? 'xac-nhan' : 'chuyen-khoan', hoTen: String(don.hoTen || '').trim(), tong: tong, duLieu: maHoaDon(don), demo: !!demo,
+    tau: don.slugTau, ngay: don.ngay, sdt: (typeof chuanHoaSoDienThoai === 'function' && chuanHoaSoDienThoai(don.soDienThoai)) || String(don.soDienThoai || ''),
+    nguoiLon: cho.nguoiLon || 0, treEm: cho.treEm || 0, beMienPhi: cho.beMienPhi || 0 };
 }
 // Kết quả timPhieu từ Sheet → { don, loai } hoặc { loi: 'ma' | 'khong-co' | 'hong' | ... }.
 // loai: 'chuyen-khoan' | 'xac-nhan' (phiếu nhắn riêng), 'web' (khách tự đặt trên web),
@@ -473,8 +477,8 @@ function khoiChayTrangTaoPhieu(cheDo) {
     var ma = docMaQuanLy();
     if (!ma) { baoSheet('Chưa lưu lên Google Sheet: nhập Mã quản lý ở ô “Mở đơn đã tạo” phía trên rồi tạo phiếu lại, để lần sau mở lại bằng mã đơn ' + don.maDon + '.', 'loi-gui'); return; }
     baoSheet('Đang lưu phiếu lên Google Sheet…', '');
-    guiSoPhieu(taoGoiLuuPhieu(ma, don, loai, soPhieu.demo, tong)).then(function (kq) {
-      if (kq && kq.ok) { nhoMaQuanLy(ma); baoSheet('Đã lưu lên Google Sheet. Lần sau gõ mã đơn ' + don.maDon + ' ở ô “Mở đơn đã tạo” (máy nào cũng được) để sửa, thêm bớt.', 'da-gui'); }
+    guiSoPhieu(taoGoiLuuPhieu(ma, don, loai, soPhieu.demo, tong, tauDangChon() ? soChoCuaDon(don, tauDangChon(), GIA_TRE_EM) : null)).then(function (kq) {
+      if (kq && kq.ok) { nhoMaQuanLy(ma); baoSheet('Đã lưu lên Google Sheet (tab Đơn giữ chỗ và Phiếu nhắn riêng). Lần sau gõ mã đơn ' + don.maDon + ' ở ô “Mở đơn đã tạo” (máy nào cũng được) để sửa, thêm bớt.', 'da-gui'); }
       else if (kq && kq.loi === 'ma') { nhoMaQuanLy(''); baoSheet('Chưa lưu lên Google Sheet: Mã quản lý không đúng.', 'loi-gui'); }
       else baoSheet('Chưa lưu lên Google Sheet (' + ((kq && kq.loi) || 'lỗi') + '). Kiểm tra đã cập nhật Apps Script bản mới chưa, rồi tạo phiếu lại.', 'loi-gui');
     }, function () { baoSheet('Chưa lưu lên Google Sheet: lỗi mạng. Tạo phiếu lại khi có mạng.', 'loi-gui'); });

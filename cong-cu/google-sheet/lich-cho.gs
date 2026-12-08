@@ -877,7 +877,29 @@
     var dong = dongPhieu(tab, maDon);
     if (dong) tab.getRange(dong, 1, 1, hang.length).setValues([hang]);
     else tab.appendRow(hang);
+    if (d.demo !== true) ghiDonNhanRieng(d, maDon, duLieu);
     return { ok: true };
+  }
+  // Phiếu nhắn riêng cũng là 1 đơn trong tab "Đơn giữ chỗ" (tính chỗ, theo dõi trạng thái như đơn web).
+  // Phiếu chuyển khoản → "Giữ chỗ" (không hạn); phiếu xác nhận → "Đã thanh toán". Không hạ trạng thái đã thanh toán.
+  function ghiDonNhanRieng(d, maDon, duLieu) {
+    var tau = String(d.tau || '');
+    var ngay = String(d.ngay || '');
+    if (DS_TAU.indexOf(tau) === -1 || !/^\d{4}-\d{2}-\d{2}$/.test(ngay)) return;
+    var nguoiLon = soNguyen(d.nguoiLon), treEm = soNguyen(d.treEm), beMienPhi = soNguyen(d.beMienPhi);
+    var bang = docBang();
+    var soCho = nguoiLon + treEm + (laCo(bang.caiDat[CD.tinhBe]) ? beMienPhi : 0);
+    var tab = layTab(TAB.don);
+    var viTri = timDongDon(bang, maDon);
+    var cu = viTri > 0 ? tab.getRange(viTri, 1, 1, COT.duLieu).getValues()[0] : null;
+    var tt = d.loai === 'xac-nhan' || (cu && chuanTrangThai(cu[COT.trangThai - 1]) === TT.daTT) ? TT.daTT : TT.giu;
+    var ghiChu = cu && String(cu[COT.ghiChu - 1] || '') ? cu[COT.ghiChu - 1] : 'Phiếu nhắn riêng';
+    var hang = [maDon, tau, ngay, nguoiLon, treEm, beMienPhi, soCho, tt, '', cu ? cu[COT.taoLuc - 1] : new Date(),
+      String(d.hoTen || '').slice(0, 100), String(d.sdt || ''), ghiChu, soTienHopLe(d.tong) || '', duLieu];
+    if (viTri > 0) tab.getRange(viTri, 1, 1, hang.length).setValues([hang]);
+    else { tab.appendRow(hang); viTri = tab.getLastRow(); }
+    tab.getRange(viTri, COT.ngay).setNumberFormat('@').setValue(ngay);
+    tab.getRange(viTri, COT.sdt).setNumberFormat('@').setValue(String(d.sdt || ''));
   }
   // POST { action: 'timPhieu', ma, maDon, demo } → { ok, duLieu, loai } hoặc { ok: false, loi: 'khong-co' }
   function timPhieu(d) {
