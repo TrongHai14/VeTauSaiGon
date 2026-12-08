@@ -214,6 +214,31 @@ function kyPhieuRieng(don, tau, bangTreEm, codeVe, ngayXacNhan) {
 }
 
 // cheDo 'chuyen-khoan': trang phieu-chuyen-khoan.html, ra phiếu cho khách kiểm tra trước khi chuyển (không code vé).
+// Sổ phiếu trên Google Sheet (tab "Phiếu nhắn riêng"): lưu mỗi phiếu theo mã đơn để anh Hải và Ms Nguyên
+// gõ mã đơn ở máy nào cũng mở lại được, sửa hoặc thêm bớt. Bản demo dùng tab riêng "(demo)".
+var KHOA_MA_QUAN_LY_PHIEU = 'veTauSaiGon.maQuanLyLich';
+function nguonSoPhieu(cauHinh) {
+  var that = cauHinh && cauHinh.lichChoOnline && cauHinh.lichChoOnline.url;
+  if (that) return { url: that, demo: false };
+  var demo = cauHinh && cauHinh.duLieuDemo && cauHinh.duLieuDemo.url;
+  return demo ? { url: demo, demo: true } : { url: '', demo: false };
+}
+// Mã đơn gõ tay: bỏ khoảng trắng, chữ hoa; sai dạng VTyymmddXXXX thì trả ''.
+function chuanMaDonGo(chu) {
+  var ma = String(chu || '').replace(/\s+/g, '').toUpperCase();
+  return /^VT\d{6}[A-Z0-9]{4}$/.test(ma) ? ma : '';
+}
+function taoGoiLuuPhieu(ma, don, loai, demo, tong) {
+  return { action: 'luuPhieu', ma: ma, maDon: don.maDon, loai: loai === 'xac-nhan' ? 'xac-nhan' : 'chuyen-khoan', hoTen: String(don.hoTen || '').trim(), tong: tong, duLieu: maHoaDon(don), demo: !!demo };
+}
+// Kết quả timPhieu từ Sheet → { don, loai } hoặc { loi: 'ma' | 'khong-co' | 'hong' | ... }.
+function docKetQuaTimPhieu(kq, maDon, dsTau) {
+  if (!kq || !kq.ok) return { loi: (kq && kq.loi) || 'mang' };
+  var don = giaiMaDon(kq.duLieu);
+  if (!don || !laDonHopLe(don) || don.maDon !== maDon || !timTauTheoSlug(dsTau, don.slugTau)) return { loi: 'hong' };
+  return { don: don, loai: kq.loai === 'xac-nhan' ? 'xac-nhan' : 'chuyen-khoan' };
+}
+
 function khoiChayTrangTaoPhieu(cheDo) {
   var laPhieuCK = cheDo === 'chuyen-khoan';
   if (typeof apDungCauHinhChung === 'function') apDungCauHinhChung('');
@@ -395,6 +420,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
     var tau = tauDangChon();
     var lech = tau && typeof d.tongLucDat === 'number' && tomTatDon(docDon(), tau, GIA_TRE_EM).tong !== d.tongLucDat;
     thongBao(lech ? 'Bảng giá đã đổi so với lúc gửi phiếu: khách đã thấy ' + soVnd(d.tongLucDat) + ' VND. Kiểm tra đúng số tiền đã nhận trước khi tạo phiếu.' : 'Đã điền từ phiếu gửi khách, mã đơn ' + d.maDon + '. Kiểm tra tiền đã vào rồi tích ô bên dưới.', lech ? 'loi-gui' : 'da-gui');
+    return !!lech;
   }
   // Mở từ link sửa phiếu (#sua=...): điền lại đủ thông tin, giữ nguyên mã đơn để sửa hoặc thêm dòng rồi tạo lại.
   if (/^#sua=/.test(location.hash || '')) {
@@ -404,6 +430,82 @@ function khoiChayTrangTaoPhieu(cheDo) {
       phieuTuDanhSach = null;
       thongBao('Đã mở phiếu ' + donSua.maDon + ' để sửa. Sửa hoặc thêm dòng rồi bấm tạo phiếu lại (giữ nguyên mã đơn).', 'da-gui');
     } else thongBao('Link sửa phiếu bị lỗi hoặc không đầy đủ. Vui lòng điền thông tin bằng tay.', 'loi-gui');
+  }
+  // ---- Mở đơn đã tạo theo mã đơn (Google Sheet, dùng chung mọi máy) và tự lưu mỗi lần tạo phiếu ----
+  var soPhieu = nguonSoPhieu(typeof CAU_HINH !== 'undefined' ? CAU_HINH : null);
+  var khoiMo = document.getElementById('khoi-mo-don');
+  var oMaDonMo = document.getElementById('mo-ma-don');
+  var oMaQl = document.getElementById('mo-ma-ql');
+  var oTbMo = document.getElementById('thong-bao-mo-don');
+  var oSheet = null;
+  if (khoiLinkSua) {
+    oSheet = document.createElement('p');
+    oSheet.className = 'ghi-chu';
+    oSheet.hidden = true;
+    khoiLinkSua.parentNode.insertBefore(oSheet, khoiLinkSua);
+  }
+  function docMaQuanLy() {
+    var go = oMaQl ? oMaQl.value.trim() : '';
+    if (go) return go;
+    try { return (kho && kho.getItem(KHOA_MA_QUAN_LY_PHIEU)) || ''; } catch (loiMa) { return ''; }
+  }
+  function nhoMaQuanLy(ma) { try { if (kho) { if (ma) kho.setItem(KHOA_MA_QUAN_LY_PHIEU, ma); else kho.removeItem(KHOA_MA_QUAN_LY_PHIEU); } } catch (loiMa) { /* bỏ qua */ } }
+  function baoMo(chu, lop) { if (oTbMo) { oTbMo.textContent = chu; oTbMo.className = 'thong-bao' + (lop ? ' ' + lop : ''); } }
+  function guiSoPhieu(goi) {
+    return fetch(soPhieu.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(goi) })
+      .then(function (tl) { return tl.json(); });
+  }
+  function baoSheet(chu, lop) { if (oSheet) { oSheet.textContent = chu; oSheet.className = 'ghi-chu' + (lop ? ' ' + lop : ''); oSheet.hidden = !chu; } }
+  function luuLenSoPhieu(don, loai, tong) {
+    if (!soPhieu.url || typeof fetch !== 'function') return;
+    var ma = docMaQuanLy();
+    if (!ma) { baoSheet('Chưa lưu lên Google Sheet: nhập Mã quản lý ở ô “Mở đơn đã tạo” phía trên rồi tạo phiếu lại, để lần sau mở lại bằng mã đơn ' + don.maDon + '.', 'loi-gui'); return; }
+    baoSheet('Đang lưu phiếu lên Google Sheet…', '');
+    guiSoPhieu(taoGoiLuuPhieu(ma, don, loai, soPhieu.demo, tong)).then(function (kq) {
+      if (kq && kq.ok) { nhoMaQuanLy(ma); baoSheet('Đã lưu lên Google Sheet. Lần sau gõ mã đơn ' + don.maDon + ' ở ô “Mở đơn đã tạo” (máy nào cũng được) để sửa, thêm bớt.', 'da-gui'); }
+      else if (kq && kq.loi === 'ma') { nhoMaQuanLy(''); baoSheet('Chưa lưu lên Google Sheet: Mã quản lý không đúng.', 'loi-gui'); }
+      else baoSheet('Chưa lưu lên Google Sheet (' + ((kq && kq.loi) || 'lỗi') + '). Kiểm tra đã cập nhật Apps Script bản mới chưa, rồi tạo phiếu lại.', 'loi-gui');
+    }, function () { baoSheet('Chưa lưu lên Google Sheet: lỗi mạng. Tạo phiếu lại khi có mạng.', 'loi-gui'); });
+  }
+  function moDonTuSheet(maDonMo) {
+    var ma = docMaQuanLy();
+    if (!ma) { baoMo('Nhập Mã quản lý (tab “Cài đặt” trong Google Sheet).', 'loi-gui'); if (oMaQl) oMaQl.focus(); return; }
+    baoMo('Đang tìm đơn ' + maDonMo + '…', '');
+    guiSoPhieu({ action: 'timPhieu', ma: ma, maDon: maDonMo, demo: soPhieu.demo }).then(function (kq) {
+      var kqDon = docKetQuaTimPhieu(kq, maDonMo, DANH_SACH_TAU);
+      if (kqDon.loi === 'ma') { nhoMaQuanLy(''); baoMo('Mã quản lý không đúng.', 'loi-gui'); return; }
+      if (kqDon.loi) {
+        var phieuMay = timPhieuCho(maDonMo, kho);
+        if (phieuMay && timTauTheoSlug(DANH_SACH_TAU, phieuMay.slugTau)) { kqDon = { don: phieuMay, loai: 'chuyen-khoan' }; }
+        else {
+          baoMo(kqDon.loi === 'khong-co' ? 'Chưa có đơn ' + maDonMo + ' trên Google Sheet. Phiếu tạo trước khi có ô này thì mở bằng link sửa phiếu, rồi tạo lại để lưu lên Sheet.' : 'Chưa mở được đơn (' + kqDon.loi + '). Kiểm tra mạng và Apps Script bản mới.', 'loi-gui');
+          return;
+        }
+      }
+      nhoMaQuanLy(ma);
+      var lech = dienTuPhieuCho(kqDon.don);
+      phieuTuDanhSach = null;
+      var chu = 'Đã mở đơn ' + maDonMo + ' (' + kqDon.don.hoTen + '). Sửa, thêm hoặc bớt rồi bấm tạo phiếu lại: giữ nguyên mã đơn.';
+      if (laPhieuCK && kqDon.loai === 'xac-nhan') chu = 'Đơn ' + maDonMo + ' đã có phiếu xác nhận (khách đã thanh toán). Muốn sửa phiếu xác nhận thì mở mã này ở trang Tạo phiếu.';
+      else if (!laPhieuCK && kqDon.loai === 'chuyen-khoan') chu = 'Đã mở phiếu chuyển khoản ' + maDonMo + ' (' + kqDon.don.hoTen + '). Sửa nếu cần, kiểm tra tiền đã vào rồi tích ô bên dưới để tạo phiếu xác nhận.';
+      baoMo(chu, laPhieuCK && kqDon.loai === 'xac-nhan' ? 'loi-gui' : 'da-gui');
+      if (!lech) thongBao(chu, 'da-gui');
+      form.scrollIntoView({ behavior: 'smooth' });
+    }, function () { baoMo('Lỗi mạng, chưa mở được đơn. Thử lại.', 'loi-gui'); });
+  }
+  if (khoiMo && soPhieu.url) {
+    khoiMo.hidden = false;
+    try { if (kho && oMaQl) oMaQl.value = kho.getItem(KHOA_MA_QUAN_LY_PHIEU) || ''; } catch (loiMa) { /* bỏ qua */ }
+    var moTheoO = function () {
+      var maDonMo = chuanMaDonGo(oMaDonMo.value);
+      if (!maDonMo) { baoMo('Mã đơn có dạng VT + 6 số + 4 ký tự, ví dụ VT261208ABCD.', 'loi-gui'); oMaDonMo.focus(); return; }
+      oMaDonMo.value = maDonMo;
+      moDonTuSheet(maDonMo);
+    };
+    khoiMo.querySelector('[data-mo-don]').addEventListener('click', moTheoO);
+    [oMaDonMo, oMaQl].forEach(function (o) {
+      if (o) o.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); moTheoO(); } });
+    });
   }
   if (laPhieuCK) {
     veDanhSachCho();
@@ -423,7 +525,8 @@ function khoiChayTrangTaoPhieu(cheDo) {
     if (thamSo.ma) {
       var phieuCho = timPhieuCho(thamSo.ma, kho);
       if (phieuCho && timTauTheoSlug(DANH_SACH_TAU, phieuCho.slugTau)) dienTuPhieuCho(phieuCho);
-      else thongBao('Không thấy phiếu ' + thamSo.ma + ' trên máy này. Vui lòng điền thông tin bằng tay.', 'loi-gui');
+      else if (soPhieu.url && docMaQuanLy() && chuanMaDonGo(thamSo.ma)) moDonTuSheet(chuanMaDonGo(thamSo.ma));
+      else thongBao('Không thấy phiếu ' + thamSo.ma + ' trên máy này. Gõ mã đơn vào ô “Mở đơn đã tạo” ở trên để mở từ Google Sheet.', 'loi-gui');
     }
   }
 
@@ -441,6 +544,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
       luuPhieuCho(don, kho);
       veDanhSachCho();
       hienLinkSua(don);
+      luuLenSoPhieu(don, 'chuyen-khoan', don.tongLucDat);
       var coQR = tkCK.anhQR || typeof qrcode === 'function';
       thongBao(coQR ? 'Đã tạo phiếu và đưa vào danh sách chờ. Tải ảnh phiếu gửi khách kiểm tra và chuyển khoản.' : 'Chưa tải được thư viện mã QR nên phiếu chưa có QR. Kiểm tra mạng rồi tải lại trang.', coQR ? 'da-gui' : 'loi-gui');
       khuVucPhieu.hidden = false;
@@ -474,6 +578,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
       hienLinkSua(don);
       // Đơn đã có phiếu xác nhận thì ra khỏi danh sách chờ.
       xoaPhieuCho(don.maDon, kho);
+      luuLenSoPhieu(don, 'xac-nhan', tomTatDon(don, tau, GIA_TRE_EM).tong);
       thongBao(kq.xacThuc ? 'Đã ký phiếu, có mã QR kiểm tra vé. Tải ảnh phiếu rồi gửi cho khách.' : kq.lyDo, kq.xacThuc ? 'da-gui' : 'loi-gui');
       khuVucPhieu.hidden = false;
       canhPhieuVuaKhung(khungPhieu);

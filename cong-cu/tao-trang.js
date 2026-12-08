@@ -444,6 +444,19 @@ ${script('', SCRIPT_CHUNG)}
 </html>
 `);
 
+// Ô mở đơn đã tạo theo mã đơn (2 trang phiếu nhắn riêng; chỉ hiện khi có Google Sheet).
+const KHOI_MO_DON = `    <section class="the-form" id="khoi-mo-don" style="margin-bottom:18px" hidden>
+      <h2>Mở đơn đã tạo</h2>
+      <p class="ghi-chu">Mỗi phiếu tạo ở 2 trang phiếu nhắn riêng được lưu vào Google Sheet theo mã đơn. Gõ mã đơn để mở lại trên máy nào cũng được, sửa, thêm hoặc bớt rồi tạo phiếu lại (giữ nguyên mã đơn).</p>
+      <div class="luoi-form">
+        <div class="o-nhap"><label for="mo-ma-don">Mã đơn</label><input type="text" id="mo-ma-don" autocomplete="off" placeholder="VT261208ABCD"></div>
+        <div class="o-nhap"><label for="mo-ma-ql">Mã quản lý <small>(tab “Cài đặt” trong Google Sheet; máy này sẽ nhớ)</small></label><input type="password" id="mo-ma-ql" autocomplete="off"></div>
+      </div>
+      <div class="nut-buoc"><button type="button" class="nut nut-vien" data-mo-don>Mở đơn</button></div>
+      <p class="thong-bao" id="thong-bao-mo-don" role="status"></p>
+    </section>
+`;
+
 // ---------- tao-phieu.html (khách nhắn riêng: tự điền thông tin rồi tạo phiếu; không có liên kết từ trang khách) ----------
 ghi('tao-phieu.html', `${dau('', { tieuDe: 'Tạo phiếu cho khách nhắn riêng | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ tạo phiếu xác nhận dịch vụ du thuyền.', anh: '', url: TEN_MIEN + '/tao-phieu.html', anChiMuc: true })}
 <body class="trang-dat-cho">
@@ -453,7 +466,7 @@ ${header('')}
       <h1>Tạo phiếu cho khách nhắn riêng</h1>
       <p>Trang nội bộ. Điền thông tin khách đặt qua Zalo hoặc điện thoại để ra phiếu xác nhận dịch vụ du thuyền. Chỉ tạo phiếu khi đã thấy tiền vào tài khoản. Tạo trên máy đã cài khoá ký của Ms Nguyên (máy dùng trang xác nhận đơn) thì phiếu có mã QR kiểm tra vé hợp lệ.</p>
     </div>
-    <div class="bo-cuc-dat">
+${KHOI_MO_DON}    <div class="bo-cuc-dat">
       <div class="cot-form">
         <form class="the-form" id="form-tao-phieu" novalidate>
           <h2>Thông tin đơn</h2>
@@ -521,7 +534,7 @@ ${header('')}
       <p>Trang nội bộ cho khách nhắn riêng, không liên quan đơn đặt trên web. <b>Phần 1:</b> gửi phiếu có QR cho khách kiểm tra và chuyển khoản. <b>Phần 2:</b> khách chuyển xong, bấm nút ở danh sách chờ để tạo phiếu xác nhận có code vé. Danh sách chỉ lưu trên máy này.</p>
     </div>
     <section class="the-form" style="margin-bottom:18px"><h2>Đang chờ khách chuyển khoản</h2><div id="ds-phieu-cho"></div></section>
-    <div class="bo-cuc-dat">
+${KHOI_MO_DON}    <div class="bo-cuc-dat">
       <div class="cot-form">
         <form class="the-form" id="form-tao-phieu" novalidate>
           <h2>Thông tin đơn</h2>

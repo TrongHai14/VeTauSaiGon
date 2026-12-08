@@ -1154,3 +1154,29 @@ test('sheet: ban sua (trang chinh-sua) - doc, luu, bo; sai ma bi tu choi; anh ta
   assert.deepStrictEqual(kq, { ok: true, url: 'https://drive.google.com/thumbnail?id=ID123&sz=w1600' });
   assert.ok(/^ben-nghe-Set A-.+\.jpg$/.test(tep[0].ten), tep[0].ten);
 });
+
+test('sheet: so phieu nhan rieng luu theo ma don (ghi de khi sua), tim lai bang ma don; can ma quan ly; demo tab rieng', () => {
+  const s = taoSheetGia();
+  const ma = s.tabs['Cài đặt'].o.find((r) => r[0] === 'Mã quản lý (không chia sẻ)')[1];
+  const goi = (them) => Object.assign({ action: 'luuPhieu', ma, maDon: 'VT261208ABCD', loai: 'chuyen-khoan', hoTen: 'Khách A', tong: 1124000, duLieu: 'eyJtYURvbiI6IlZUMjYxMjA4QUJDRCJ9' }, them);
+  assert.strictEqual(s.post(goi({ ma: 'sai' })).loi, 'ma');
+  assert.strictEqual(s.post(goi({ maDon: 'ABC' })).loi, 'du-lieu');
+  assert.strictEqual(s.post(goi({ loai: 'khac' })).loi, 'du-lieu');
+  assert.strictEqual(s.post(goi({ duLieu: '<script>' })).loi, 'du-lieu');
+  assert.ok(s.post(goi()).ok);
+  assert.ok(s.post(goi({ loai: 'xac-nhan', tong: 1686000, duLieu: 'eyJtYURvbiI6IlZUMjYxMjA4QUJDRCIsIngiOjF9' })).ok);
+  const tab = s.tabs['Phiếu nhắn riêng'].o;
+  assert.strictEqual(tab.length, 2, '1 dong tieu de + 1 dong don (ghi de)');
+  assert.strictEqual(tab[1][3], 1686000);
+  assert.strictEqual(s.post({ action: 'timPhieu', ma: 'sai', maDon: 'VT261208ABCD' }).loi, 'ma');
+  const kq = s.post({ action: 'timPhieu', ma, maDon: ' vt261208abcd ' });
+  assert.strictEqual(kq.ok, true);
+  assert.strictEqual(kq.loai, 'xac-nhan');
+  assert.strictEqual(kq.duLieu, 'eyJtYURvbiI6IlZUMjYxMjA4QUJDRCIsIngiOjF9');
+  assert.strictEqual(s.post({ action: 'timPhieu', ma, maDon: 'VT261208ZZZZ' }).loi, 'khong-co');
+  // Bản demo ghi tab riêng, không lẫn với đơn thật.
+  assert.ok(s.post(goi({ maDon: 'VT261208DEMO', demo: true })).ok);
+  assert.ok(s.tabs['Phiếu nhắn riêng (demo)']);
+  assert.strictEqual(s.post({ action: 'timPhieu', ma, maDon: 'VT261208DEMO' }).loi, 'khong-co');
+  assert.strictEqual(s.post({ action: 'timPhieu', ma, maDon: 'VT261208DEMO', demo: true }).ok, true);
+});

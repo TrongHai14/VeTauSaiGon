@@ -126,6 +126,10 @@ Từ 07/12/2026 web nhờ Google Sheet gửi email đơn **trước** (gửi t�
 
 Mở **https://vetausaigon.vn/quan-ly-gia.html** (trang nội bộ, không có liên kết từ web khách). Nhập Mã quản lý, chọn tàu, khoảng ngày, gõ giá mới cho món cần đổi rồi **Lưu đợt giá**. Khách chọn ngày đó trên trang đặt chỗ thấy ngay giá mới (có dòng báo "áp dụng giá đặc biệt"); phiếu nhập tay cũng tự áp giá này. Xoá đợt ở danh sách bên dưới thì về giá thường. Cũng có thể sửa thẳng tab **Giá đặc biệt** trong Sheet (cột Món ghi đúng "Tên bảng|Tên món", ví dụ `Buffet|Tầng 1`, `Set menu|INDO8`).
 
+## Mở lại đơn nhắn riêng theo mã đơn
+
+Mỗi lần tạo phiếu ở `phieu-chuyen-khoan.html` hoặc `tao-phieu.html`, web lưu cả đơn vào tab **Phiếu nhắn riêng** theo mã đơn (bản demo lưu vào tab **Phiếu nhắn riêng (demo)**). Sửa rồi tạo lại thì ghi đè đúng dòng đó. Muốn sửa, thêm hoặc bớt: gõ mã đơn và Mã quản lý vào ô **Mở đơn đã tạo** ở đầu trang, bấm **Mở đơn**, sửa rồi tạo phiếu lại. Máy nào cũng mở được. Không sửa tay cột "Dữ liệu".
+
 ## Trang chỉnh sửa giá, menu, chính sách (bản demo)
 
 Mở **https://tronghai14.github.io/VeTauSaiGon-demo/chinh-sua.html** (trang nội bộ trên bản demo). Nhập Mã quản lý, chọn tàu, sửa:

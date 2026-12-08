@@ -14,7 +14,7 @@
    * Khách trên web chỉ thấy ngày "còn chỗ" hoặc "hết chỗ", không thấy con số.
    */
   
-  var TAB = { caiDat: 'Cài đặt', hetCho: 'Ngày hết chỗ', soCho: 'Số chỗ riêng', don: 'Đơn giữ chỗ', tongHop: 'Tổng hợp', giaoDich: 'Giao dịch SePay', giaDB: 'Giá đặc biệt', banSua: 'Bản sửa (demo)' };
+  var TAB = { caiDat: 'Cài đặt', hetCho: 'Ngày hết chỗ', soCho: 'Số chỗ riêng', don: 'Đơn giữ chỗ', tongHop: 'Tổng hợp', giaoDich: 'Giao dịch SePay', giaDB: 'Giá đặc biệt', banSua: 'Bản sửa (demo)', phieu: 'Phiếu nhắn riêng' };
   // Tab "Giá đặc biệt" (giá ngày lễ): mỗi dòng 1 món của 1 đợt. Món ghi "Tên bảng|Tên món" đúng như trên web, vd "Buffet|Tầng 1".
   var TIEU_DE_GIA_DB = ['Đợt', 'Tàu (mã)', 'Từ ngày', 'Đến ngày', 'Món', 'Giá', 'Ghi chú', 'Tạo lúc'];
   var TT = { giu: 'Giữ chỗ', choXN: 'Chờ xác nhận', daTT: 'Đã thanh toán', huy: 'Hủy', hetHan: 'Hết hạn' };
@@ -171,6 +171,8 @@
       if (duLieu.action === 'xoaGiaDacBiet') return traJson(xoaGiaDacBiet(duLieu));
       if (duLieu.action === 'luuBanSua') return traJson(luuBanSua(duLieu));
       if (duLieu.action === 'taiAnhSua') return traJson(taiAnhSua(duLieu));
+      if (duLieu.action === 'luuPhieu') return traJson(luuPhieu(duLieu));
+      if (duLieu.action === 'timPhieu') return traJson(timPhieu(duLieu));
       return traJson({ ok: false, loi: 'action' });
     } catch (loi) {
       // Email dự phòng lỗi (thường do chưa cấp quyền gửi email): báo kèm lý do để biết cách sửa.
@@ -842,6 +844,49 @@
     var tep = thuMuc.createFile(Utilities.newBlob(bytes, 'image/jpeg', ten));
     tep.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
     return { ok: true, url: 'https://drive.google.com/thumbnail?id=' + tep.getId() + '&sz=w1600' };
+  }
+
+  /* ---------- Phiếu nhắn riêng (trang phieu-chuyen-khoan.html và tao-phieu.html) ---------- */
+  // Mỗi mã đơn 1 dòng: tạo hay sửa phiếu đều ghi đè dòng đó. Anh Hải và Ms Nguyên gõ mã đơn ở máy nào cũng mở lại được để sửa, thêm bớt.
+  // Cột "Dữ liệu" là toàn bộ đơn đã mã hoá (không sửa tay). Bản demo ghi vào tab riêng "Phiếu nhắn riêng (demo)".
+  var TIEU_DE_PHIEU = ['Mã đơn', 'Phiếu', 'Họ tên', 'Tổng tiền', 'Sửa lúc', 'Dữ liệu (không sửa tay)'];
+  function tabPhieu(demo) { return demo ? TAB.phieu + ' (demo)' : TAB.phieu; }
+  function dongPhieu(tab, maDon) {
+    if (tab.getLastRow() < 2) return 0;
+    var ds = tab.getRange(2, 1, tab.getLastRow() - 1, 1).getValues();
+    for (var i = 0; i < ds.length; i++) if (String(ds[i][0]).trim().toUpperCase() === maDon) return i + 2;
+    return 0;
+  }
+  // POST { action: 'luuPhieu', ma, maDon, loai: 'chuyen-khoan' | 'xac-nhan', hoTen, tong, duLieu, demo }
+  function luuPhieu(d) {
+    var bang = docBang();
+    if (!bang.caiDat[CD.ma] || String(d.ma || '') !== String(bang.caiDat[CD.ma])) return { ok: false, loi: 'ma' };
+    var maDon = String(d.maDon || '').trim().toUpperCase();
+    var loai = d.loai === 'xac-nhan' ? 'Xác nhận (đã thanh toán)' : d.loai === 'chuyen-khoan' ? 'Chuyển khoản (chờ khách)' : '';
+    var duLieu = String(d.duLieu || '');
+    if (!/^VT\d{6}[A-Z0-9]{4}$/.test(maDon) || !loai || !/^[A-Za-z0-9_\-]{10,30000}$/.test(duLieu)) return { ok: false, loi: 'du-lieu' };
+    var tab = layTab(tabPhieu(d.demo === true));
+    if (tab.getLastRow() < 1) {
+      tab.getRange(1, 1, 1, TIEU_DE_PHIEU.length).setValues([TIEU_DE_PHIEU]).setFontWeight('bold');
+      tab.setFrozenRows(1);
+    }
+    var hang = [maDon, loai, String(d.hoTen || '').slice(0, 100), soTienHopLe(d.tong) || '', new Date(), duLieu];
+    var dong = dongPhieu(tab, maDon);
+    if (dong) tab.getRange(dong, 1, 1, hang.length).setValues([hang]);
+    else tab.appendRow(hang);
+    return { ok: true };
+  }
+  // POST { action: 'timPhieu', ma, maDon, demo } → { ok, duLieu, loai } hoặc { ok: false, loi: 'khong-co' }
+  function timPhieu(d) {
+    var bang = docBang();
+    if (!bang.caiDat[CD.ma] || String(d.ma || '') !== String(bang.caiDat[CD.ma])) return { ok: false, loi: 'ma' };
+    var maDon = String(d.maDon || '').trim().toUpperCase();
+    if (!/^VT\d{6}[A-Z0-9]{4}$/.test(maDon)) return { ok: false, loi: 'du-lieu' };
+    var tab = SpreadsheetApp.getActive().getSheetByName(tabPhieu(d.demo === true));
+    var dong = tab ? dongPhieu(tab, maDon) : 0;
+    if (!dong) return { ok: false, loi: 'khong-co' };
+    var hang = tab.getRange(dong, 1, 1, TIEU_DE_PHIEU.length).getValues()[0];
+    return { ok: true, duLieu: String(hang[5]), loai: /^Xác nhận/.test(String(hang[1])) ? 'xac-nhan' : 'chuyen-khoan' };
   }
 
   /* ---------- Tiện ích ---------- */
