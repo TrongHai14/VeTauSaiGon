@@ -554,6 +554,13 @@ function khoiChayTrangTaoPhieu(cheDo) {
     var tau = tauDangChon();
     anPhieuCu();
     if (!baoLoi(kiemTraDonTay(don, tau, GIA_TRE_EM, hamLichCho.ngayHomNayVN()))) return;
+    // Có Google Sheet thì bắt buộc Mã quản lý: phiếu nào tạo ra cũng được lưu vào tab Đơn giữ chỗ.
+    if (soPhieu.url && typeof fetch === 'function' && !docMaQuanLy()) {
+      thongBao('Nhập Mã quản lý (tab “Cài đặt” trong Google Sheet) ở ô phía trên trước, để phiếu được lưu lên Google Sheet. Mỗi máy chỉ nhập 1 lần.', 'loi-gui');
+      baoMo('Nhập Mã quản lý vào đây rồi bấm tạo phiếu lại.', 'loi-gui');
+      if (oMaQl) { oMaQl.scrollIntoView({ behavior: 'smooth', block: 'center' }); oMaQl.focus(); }
+      return;
+    }
     if (laPhieuCK) {
       var tkCK = layTaiKhoan(CAU_HINH.thanhToan, don);
       khungPhieu.innerHTML = taoPhieuChuyenKhoanHtml(don, tau, CONG_TY, LIEN_HE, GIA_TRE_EM, tkCK);
