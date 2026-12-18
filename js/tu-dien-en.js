@@ -540,6 +540,8 @@ var TU_DIEN_EN = {
   'Số điện thoại (Zalo)': 'Phone number (Zalo)',
   'Email': 'Email',
   'Ghi chú': 'Notes',
+  'Tên khách': 'Guest name',
+  'Số điện thoại': 'Phone number',
   '(không bắt buộc)': '(optional)',
   'Sinh nhật, kỷ niệm, số bé dùng set menu…': 'Birthday, anniversary, number of children having set menus…',
   'Tôi cần xuất hóa đơn VAT': 'I need a VAT invoice',

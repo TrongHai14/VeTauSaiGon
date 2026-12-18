@@ -18,6 +18,11 @@
   --dong-dam: #7A5C30;    /* đồng đậm: chữ nhỏ trên nền kem (đủ tương phản) */
   --navy-dem: #14213D;
   --gia: #1B2A41;
+  /* Màu trạng thái: bản trầm, nhạt để hợp tông kem – navy */
+  --ok: #3F6B4E; --ok-nen: #EAEFE6;
+  --chu-y: #8A5A1F; --chu-y-nen: #F5EBDA;
+  --loi-mau: #9B3B32; --loi-nen: #F6E6E1;
+  --mo: #A8A39A;   /* chữ mờ: ngày đã qua, hết chỗ */
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   /* Bo góc nhỏ cho toàn web (nút, ô nhập, thẻ, khung). Hình tròn (50%) giữ nguyên. */
   --bo-goc: 8px;
@@ -838,6 +843,7 @@ html[data-giao-dien="toi"] {
   --xanh: #C9A86B; --xanh-dam: #D9BE88; --xanh-nhat: #1E2A3F; --cam: #C9A86B; --cam-nhat: #2A2519;
   --chu: #ECE6DA; --chu-phu: #A9AFBA; --nen: #0F1726; --trang: #162033; --vien: #2A3549; --xanh-la: #7CC39C;
   --dong: #C9A86B; --dong-dam: #D9BE88; --gia: #E3C98F;
+  --ok: #9CC7A8; --ok-nen: #1C2E29; --chu-y: #E2BE85; --chu-y-nen: #2C2619; --loi-mau: #E8A39A; --loi-nen: #33201F; --mo: #5D6677;
   --bong: 0 1px 2px rgba(0, 0, 0, .3); --bong-dam: 0 18px 40px -20px rgba(0, 0, 0, .6);
 }
 html[data-giao-dien="toi"] .o-nhap input, html[data-giao-dien="toi"] .o-nhap select, html[data-giao-dien="toi"] .o-nhap textarea,
@@ -1253,3 +1259,81 @@ html[data-giao-dien="toi"] .so-don { color: #14213D; }
 @media (prefers-reduced-motion: reduce) {
   .the-tau-anh img, .menu-chinh a::after { transition: none; }
 }
+
+/* =====================================================================
+   PHỐI MÀU ĐỒNG BỘ (18/12/2026): mọi khối nhỏ, nhãn, trạng thái dùng
+   chung một bảng màu; khối trong thẻ không tô nền riêng, chỉ kẻ viền mảnh.
+   ===================================================================== */
+/* Khối ghi chú bên trong thẻ: nền trong suốt, viền mảnh – tránh nhiều mảng màu xen nhau */
+.o-chon, .hop-vat, .tom-tat-gia, .hop-trong, .loi-nhan, .hop-phu-thu, .link-sua-phieu, .khoi-bang-sua, .thong-so-tau div {
+  background: transparent; border: 1px solid var(--vien); border-radius: 4px;
+}
+.khuyen-mai, .hop-ms-nguyen { background: transparent; border: 1px solid var(--vien); border-left: 2px solid var(--dong); border-radius: 4px; }
+.khuyen-mai h3 { color: var(--chu); }
+.thong-bao:not(:empty) { background: transparent; border: 1px solid var(--vien); color: var(--chu); }
+.nhan-nho, .nut-chep { background: transparent; border: 1px solid var(--vien); color: var(--chu); }
+.anh-mon, .the-tau-anh, .luoi-anh button, .luoi-anh-nho button { background: #E9E2D6; }
+
+/* Trạng thái: còn chỗ / chú ý / lỗi – cùng độ trầm */
+.thong-bao.da-gui, .giu-cho, .tt-xong { background: var(--ok-nen); color: var(--ok); border-color: transparent; }
+.canh-bao-tre, .ve-ngay-lech, .bao-gia-dac-biet, .tt-chua { background: var(--chu-y-nen); color: var(--chu-y); border-color: transparent; }
+.thong-bao.loi-gui, .qr-loi, .tt-huy { background: var(--loi-nen); color: var(--loi-mau); border-color: transparent; }
+.tt-cho { background: var(--xanh-nhat); color: var(--chu); }
+.loi, .khoa-loi { color: var(--loi-mau); }
+.khoa-canh-bao, .the-tai-khoan small.can-vat { color: var(--chu-y); }
+.khoa-ok { color: var(--ok); }
+.o-nhap.co-loi input, .o-nhap.co-loi select { border-color: var(--loi-mau); }
+.nut-xoa-dong:hover { color: var(--loi-mau); border-color: var(--loi-mau); }
+.dau-thanh-cong, .ve-dung .ve-dau { background: var(--ok); }
+.ve-dung h1 { color: var(--ok); }
+.ve-sai .ve-dau { background: var(--loi-mau); }
+.ve-sai h1 { color: var(--loi-mau); }
+.the-tai-khoan.bi-khoa { background: transparent; }
+
+/* Lịch: ô trống viền mảnh, không tô nhiều màu */
+.lich-ngay { background: transparent; border-color: var(--vien); }
+.lich-con small { color: var(--ok); }
+.lich-it { background: transparent; }
+.lich-it small { color: var(--chu-y); }
+.lich-het { background: transparent; border-color: transparent; color: var(--mo); }
+.lich-het small { color: var(--mo); }
+.lich-qua { background: transparent; border-color: transparent; color: var(--mo); }
+.cham-con { background: var(--ok); }
+.cham-it { background: var(--chu-y); }
+.cham-het { background: var(--mo); }
+.lich-ngay.chon, .lich-ngay.chon small { color: #FBF8F3; }
+#ngay-da-chon { color: var(--dong-dam); }
+
+/* Nút chọn ngôn ngữ: đang chọn chỉ tô nhẹ */
+.chon-ngon-ngu button[aria-pressed="true"] { background: var(--xanh-nhat); color: var(--chu); }
+
+/* Zalo, Messenger, gọi: cùng một kiểu tròn navy, chữ kem */
+.nut-zalo { background: var(--cam); }
+.nut-zalo:hover { background: #2A3D5C; }
+.lh-noi-messenger .lh-noi-tron, .lh-noi-zalo .lh-noi-tron { background: var(--navy-dem); color: #F4EEE3; box-shadow: 0 10px 24px -10px rgba(20, 33, 61, .55); }
+.nut-mxh-facebook:hover, .nut-mxh-zalo:hover, .nut-mxh-tiktok:hover { background: transparent; border-color: #D9BE88; color: #D9BE88 !important; }
+
+/* Ô thông tin khách trong "Chi tiết đơn" */
+.tt-khach { list-style: none; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--vien); font-size: 14px; }
+.tt-khach li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.tt-khach li span { color: var(--chu-phu); flex: none; }
+.tt-khach li b { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.tt-khach li b.tt-trong { color: var(--mo); font-weight: 400; }
+
+/* Giao diện tối */
+html[data-giao-dien="toi"] .anh-mon, html[data-giao-dien="toi"] .the-tau-anh,
+html[data-giao-dien="toi"] .luoi-anh button, html[data-giao-dien="toi"] .luoi-anh-nho button { background: #1E2A3F; }
+html[data-giao-dien="toi"] .lich-it, html[data-giao-dien="toi"] .lich-het { background: transparent; }
+html[data-giao-dien="toi"] .lich-it small { color: var(--chu-y); }
+html[data-giao-dien="toi"] .lich-con small { color: var(--ok); }
+html[data-giao-dien="toi"] .lich-het, html[data-giao-dien="toi"] .lich-het small, html[data-giao-dien="toi"] .lich-qua { color: var(--mo); }
+html[data-giao-dien="toi"] .canh-bao-tre, html[data-giao-dien="toi"] .ve-ngay-lech, html[data-giao-dien="toi"] .bao-gia-dac-biet,
+html[data-giao-dien="toi"] .tt-chua { background: var(--chu-y-nen); color: var(--chu-y); }
+html[data-giao-dien="toi"] .giu-cho, html[data-giao-dien="toi"] .thong-bao.da-gui, html[data-giao-dien="toi"] .tt-xong { background: var(--ok-nen); color: var(--ok); }
+html[data-giao-dien="toi"] .thong-bao.loi-gui, html[data-giao-dien="toi"] .qr-loi, html[data-giao-dien="toi"] .tt-huy { background: var(--loi-nen); color: var(--loi-mau); }
+html[data-giao-dien="toi"] .tt-cho { background: var(--xanh-nhat); color: var(--chu); }
+html[data-giao-dien="toi"] .khoa-canh-bao { color: var(--chu-y); }
+html[data-giao-dien="toi"] .khoa-loi, html[data-giao-dien="toi"] .loi { color: var(--loi-mau); }
+html[data-giao-dien="toi"] ol.cac-buoc-dat li.xong b { background: var(--dong); color: #14213D; }
+html[data-giao-dien="toi"] .chon-ngon-ngu button[aria-pressed="true"] { background: var(--xanh-nhat); color: var(--chu); }
+html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-ngay.chon small { color: #14213D; }

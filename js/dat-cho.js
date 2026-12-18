@@ -1115,6 +1115,14 @@ function taoTomTatDon(don, tau, bangTreEm, tienTo) {
   var html = '<div class="tt-tau">' + (anhDaiDien ? hamHienThi.taoAnh(anhDaiDien.src, '', tienTo, false, tau.ten) : '') +
     '<div><strong>' + e(tau.ten) + '</strong><span>' + (laNgayCoThat(don.ngay) ? 'Ngày ' + e(dinhDangNgay(don.ngay)) : 'Chưa chọn ngày') +
     (tau.gioChay && tau.gioChay.donKhach ? ' · Đón ' + e(tau.gioChay.donKhach) : '') + '</span></div></div>';
+  // Thông tin khách (tự cập nhật khi khách gõ) để khách kiểm tra lại trước khi đặt.
+  var oKhach = function (nhan, giaTri) {
+    var gt = String(giaTri || '').trim();
+    return '<li><span>' + nhan + '</span><b' + (gt ? '' : ' class="tt-trong"') + '>' + (gt ? e(gt) : '—') + '</b></li>';
+  };
+  html += '<ul class="tt-khach">' + oKhach('Tên khách', don.hoTen) +
+    oKhach('Số điện thoại', don.soDienThoai ? (chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai) : '') +
+    oKhach('Ghi chú', don.ghiChu) + '</ul>';
   if (tt.dong.length === 0) return html + '<p class="ghi-chu">Chưa chọn thực đơn.</p>';
   html += '<ul class="tt-dong">';
   for (var i = 0; i < tt.dong.length; i++) {
@@ -1329,6 +1337,13 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
     if (dung) xoaLoiTruong(ten);
   }
   form.addEventListener('input', xoaLoiKhiSua);
+  // Tên, số điện thoại, ghi chú hiện ngay trong khung "Chi tiết đơn" khi khách gõ.
+  form.addEventListener('input', function (e) {
+    var ten = e.target && e.target.name;
+    if (ten !== 'hoTen' && ten !== 'soDienThoai' && ten !== 'ghiChu') return;
+    don[ten] = e.target.value;
+    veTomTat();
+  });
   form.addEventListener('change', xoaLoiKhiSua);
 
   function baoLoi(ketQua, thuTu) {

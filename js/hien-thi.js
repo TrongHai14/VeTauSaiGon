@@ -187,7 +187,7 @@ function laCheDoThietKe() {
 function taoAnhCho(dong1, dong2) {
   var e = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">' +
-    '<defs><linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a4a"/><stop offset="1" stop-color="#0770cd"/></linearGradient></defs>' +
+    '<defs><linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14213D"/><stop offset="1" stop-color="#2A3D5C"/></linearGradient></defs>' +
     '<rect width="800" height="500" fill="url(#n)"/>' +
     '<g fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3">' +
     '<path d="M0 380q100-30 200 0t200 0 200 0 200 0"/><path d="M0 420q100-30 200 0t200 0 200 0 200 0"/><path d="M0 460q100-30 200 0t200 0 200 0 200 0"/></g>' +
