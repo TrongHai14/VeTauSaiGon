@@ -11,7 +11,7 @@ global.CAU_HINH = CAU_HINH;
 const { escapeHtml: e, taoKhoiChinhSach, taoTrangTau, taoTheTau, giaThapNhat, layNhanTau, dinhDangGia } = require(path.join(GOC, 'js/hien-thi.js'));
 
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-  '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">';
+  '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">';
 const SVG = (noiDung) => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + noiDung + '</svg>';
 const ICON_TAU = SVG('<path d="M3 17l1.5 3h15L21 17"/><path d="M5 17l-1-5h16l-1 5"/><path d="M7 12V7h10v5"/><path d="M12 4v3"/>');
 const ICON_DT = SVG('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>');
@@ -43,7 +43,7 @@ function dau(tt, { tieuDe, moTa, anh, url, anChiMuc, duLieu }) {
 ${anh && fs.existsSync(path.join(GOC, anh)) ? '  <meta property="og:image" content="' + TEN_MIEN + '/' + anh + '">\n' : ''}  <meta property="og:url" content="${url}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
-${anChiMuc ? '' : '  <link rel="canonical" href="' + url + '">\n'}  <meta name="theme-color" content="#0194f3">
+${anChiMuc ? '' : '  <link rel="canonical" href="' + url + '">\n'}  <meta name="theme-color" content="#1B2A41">
   <link rel="icon" type="image/png" href="${tt}anh/logo/logo-nguyen-nguyen-trong-suot.png">
   <link rel="apple-touch-icon" href="${tt}anh/logo/logo-nguyen-nguyen-trong-suot.png">${anChiMuc ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}
   ${FONT}
