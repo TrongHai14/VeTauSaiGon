@@ -274,7 +274,7 @@ function taoKetQuaKiemTra(kq, homNay, e) {
     '<dt>Tàu</dt><dd>' + e(v.tt) + '</dd>' +
     '<dt>Ngày lên tàu</dt><dd>' + e(dinhDangNgayVe(v.n)) + '</dd>' +
     '<dt>Họ tên</dt><dd data-khong-dich>' + e(v.h) + '</dd>' +
-    '<dt>Điện thoại</dt><dd data-khong-dich>' + e(anSoDienThoai(v.s)) + '</dd>' +
+    (v.s ? '<dt>Điện thoại</dt><dd data-khong-dich>' + e(anSoDienThoai(v.s)) + '</dd>' : '') +
     '<dt>Số khách</dt><dd>' + e(v.nl + ' người lớn' + (v.te ? ' · ' + v.te + ' trẻ em' : '') + (v.mp ? ' · ' + v.mp + ' bé miễn phí' : '')) + '</dd>' +
     '<dt>Mã đơn</dt><dd data-khong-dich>' + e(v.m) + '</dd>' +
     (v.c ? '<dt>Code vé</dt><dd data-khong-dich>' + e(v.c) + '</dd>' : '') +

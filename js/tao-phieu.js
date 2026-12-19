@@ -8,7 +8,8 @@ function kiemTraDonTay(don, tau, bangTreEm, homNay) {
   if (!laNgayCoThat(don.ngay) || don.ngay < homNay) loi.ngay = 'Vui lòng chọn ngày đi từ hôm nay trở đi.';
   var ten = String(don.hoTen || '').trim();
   if (!ten || ten.length > 100) loi.hoTen = 'Vui lòng nhập họ tên khách (tối đa 100 ký tự).';
-  if (chuanHoaSoDienThoai(don.soDienThoai) === null) loi.soDienThoai = 'Số điện thoại không hợp lệ.';
+  // Phiếu nhắn riêng: SĐT không bắt buộc; có gõ thì phải đúng.
+  if (String(don.soDienThoai || '').trim() && chuanHoaSoDienThoai(don.soDienThoai) === null) loi.soDienThoai = 'Số điện thoại không hợp lệ (hoặc để trống).';
   if (tau && (tomTatDon(don, tau, bangTreEm).dong.length === 0 || (don.loai === 'buffet' && soNguyen(don.nguoiLon) < 1))) loi.mon = 'Vui lòng chọn thực đơn và ít nhất 1 người lớn.';
   if (tau && tomTatDon(don, tau, bangTreEm).tong <= 0) loi.mon = 'Tổng tiền phải lớn hơn 0.';
   // Dòng thêm gõ dở (có tên mà không có giá, hoặc ngược lại): báo để không mất dòng khi tạo phiếu.
@@ -137,7 +138,7 @@ function taoDanhSachPhieuCho(ds, danhSachTau, bangTreEm) {
     // Phiếu tạo ở trang giá 2027 / cọc 50% thì mở tiếp ở đúng trang đó.
     var trang = d.gia2027 ? 'tao-phieu-2027.html' : (d.coc50 ? 'tao-phieu-coc.html' : 'tao-phieu.html');
     var nhanThem = (d.coc50 ? ' · cọc 50%' : '') + (d.gia2027 ? ' · giá 2027' : '');
-    return '<div class="dong-phieu-cho"><div><b>' + e(d.hoTen.trim()) + '</b> · ' + e(chuanHoaSoDienThoai(d.soDienThoai) || d.soDienThoai) +
+    return '<div class="dong-phieu-cho"><div><b>' + e(d.hoTen.trim()) + '</b>' + (d.soDienThoai ? ' · ' + e(chuanHoaSoDienThoai(d.soDienThoai) || d.soDienThoai) : '') +
       '<br>' + e(tau.ten) + ' · ' + e(dinhDangNgay(d.ngay)) + ' · ' + e(soVnd(tomTatDon(d, tau, bangTreEm).tong)) + ' VND' + e(nhanThem) + '<br><small>Mã đơn ' + e(d.maDon) + '</small></div>' +
       '<div class="nut-phieu-cho"><a class="nut" href="' + trang + '?ma=' + encodeURIComponent(d.maDon) + '">Khách đã chuyển: tạo phiếu xác nhận</a>' +
       '<button type="button" class="nut nut-vien" data-xoa-phieu="' + e(d.maDon) + '">Xóa</button></div></div>';
@@ -167,7 +168,7 @@ function taoPhieuChuyenKhoanHtml(don, tau, congTy, lienHe, bangTreEm, tk, coc50)
     '<p class="phieu-ngay">Mã đơn <b>' + e(don.maDon) + '</b></p>' +
     '<table><tbody>' +
     '<tr><td class="nhan">Họ và tên</td><td colspan="3">' + e(don.hoTen.trim().toUpperCase()) + '</td></tr>' +
-    '<tr><td class="nhan">Điện thoại</td><td colspan="3">' + e(chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai) + '</td></tr>' +
+    (String(don.soDienThoai || '').trim() ? '<tr><td class="nhan">Điện thoại</td><td colspan="3">' + e(chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai) + '</td></tr>' : '') +
     '<tr><td class="nhan">Du thuyền</td><td colspan="3">' + e(tau.ten) + ' (' + e(TEN_LOAI_DICH_VU[don.loai]) + ')</td></tr>' +
     '<tr><td class="nhan">Ngày lên tàu</td><td colspan="3" class="do">' + e(dinhDangNgay(don.ngay)) + '</td></tr>' +
     '<tr><td class="nhan" rowspan="2">Số lượng khách</td>' +
@@ -668,7 +669,8 @@ function khoiChayTrangTaoPhieu(cheDo) {
     thongBao('Đang tạo ảnh phiếu…', '');
     xuatAnhPhieu(document.getElementById('phieu')).then(function (blob) {
       taiFileVeMay(blob, (laPhieuCK ? (laPhieuCoc() ? 'phieu-chuyen-khoan-coc-' : 'phieu-thong-tin-') : (laPhieuCoc() ? 'phieu-dat-coc-' : 'phieu-xac-nhan-')) + donDaTao.maDon + '.png');
-      thongBao('Đã tải ảnh phiếu. Gửi ảnh này cho khách qua Zalo (SĐT ' + chuanHoaSoDienThoai(donDaTao.soDienThoai) + ').', 'da-gui');
+      var sdtKhach = chuanHoaSoDienThoai(donDaTao.soDienThoai);
+      thongBao('Đã tải ảnh phiếu. Gửi ảnh này cho khách qua Zalo' + (sdtKhach ? ' (SĐT ' + sdtKhach + ')' : '') + '.', 'da-gui');
     }, function () {
       thongBao('Chưa tạo được ảnh. Dùng nút “In / Lưu PDF” hoặc chụp màn hình phiếu.', 'loi-gui');
     });

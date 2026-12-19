@@ -108,3 +108,25 @@ test('trang phiếu chuyển khoản: thường chọn sẵn Chuyển đủ; -co
     assert.ok(doc('robots.txt').includes('Disallow: /' + f));
   }
 });
+
+// ---------- SĐT không bắt buộc ở phiếu nhắn riêng ----------
+test('phiếu nhắn riêng: bỏ trống SĐT vẫn hợp lệ; gõ sai thì báo; phiếu ẩn dòng điện thoại', () => {
+  const ctx = taoCtxCK();
+  ctx.laNgayCoThat = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+  ctx.soNguyen = (x) => { const n = parseInt(x, 10); return isNaN(n) || n < 0 ? 0 : n; };
+  const tau = duLieuCK.DANH_SACH_TAU.find((t) => t.slug === 'indochina-queen');
+  const khongSdt = Object.assign({}, donCK, { soDienThoai: '' });
+  assert.strictEqual(ctx.kiemTraDonTay(khongSdt, tau, duLieuCK.GIA_TRE_EM, '2026-12-19').soDienThoai, undefined);
+  assert.ok(ctx.kiemTraDonTay(Object.assign({}, donCK, { soDienThoai: '123' }), tau, duLieuCK.GIA_TRE_EM, '2026-12-19').soDienThoai);
+  assert.strictEqual(dcCK.laDonHopLe(khongSdt), true);
+  assert.strictEqual(dcCK.laDonHopLe(Object.assign({}, donCK, { soDienThoai: undefined })), false);
+  const ck = ctx.taoPhieuChuyenKhoanHtml(khongSdt, tau, duLieuCK.CONG_TY, duLieuCK.LIEN_HE, duLieuCK.GIA_TRE_EM, tkCK);
+  assert.ok(!ck.includes('>Điện thoại<'));
+  assert.ok(ctx.taoPhieuChuyenKhoanHtml(donCK, tau, duLieuCK.CONG_TY, duLieuCK.LIEN_HE, duLieuCK.GIA_TRE_EM, tkCK).includes('>Điện thoại<'));
+  const xn = dcCK.taoPhieuHtml(khongSdt, tau, duLieuCK.CONG_TY, duLieuCK.LIEN_HE, duLieuCK.GIA_TRE_EM, tkCK, { trangThai: 'Đã thanh toán.', ngayXacNhan: new Date() });
+  assert.ok(!xn.includes('Điện thoại liên hệ'));
+  assert.ok(!ctx.taoDanhSachPhieuCho([khongSdt], duLieuCK.DANH_SACH_TAU, duLieuCK.GIA_TRE_EM).includes(' · undefined'));
+});
+test('đặt chỗ trên web vẫn bắt buộc SĐT', () => {
+  assert.match(doc('js/dat-cho.js'), /if \(chuanHoaSoDienThoai\(don\.soDienThoai\) === null\) loi\.soDienThoai = 'Số điện thoại không hợp lệ\.';/);
+});

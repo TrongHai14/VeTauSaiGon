@@ -734,8 +734,10 @@ function taoLinkSuaDon(don, diaChi) {
 // Đơn đọc từ link có đủ trường đúng kiểu để dựng phiếu không.
 function laDonHopLe(don) {
   if (!don || typeof don !== 'object') return false;
-  var chuoi = ['slugTau', 'ngay', 'loai', 'hoTen', 'soDienThoai', 'maDon'];
+  var chuoi = ['slugTau', 'ngay', 'loai', 'hoTen', 'maDon'];
   for (var i = 0; i < chuoi.length; i++) if (typeof don[chuoi[i]] !== 'string' || !don[chuoi[i]]) return false;
+  // SĐT có thể trống (phiếu nhắn riêng không bắt buộc SĐT); đơn web đã kiểm tra SĐT ở bước 2.
+  if (typeof don.soDienThoai !== 'string') return false;
   if (!don.hoTen.trim() || !laNgayCoThat(don.ngay)) return false;
   if (don.loai !== 'buffet' && don.loai !== 'setMenu') return false;
   if (don.mon !== undefined && (typeof don.mon !== 'object' || don.mon === null)) return false;
@@ -823,7 +825,7 @@ function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
     '<h3>Thông tin khách hàng:</h3>' +
     '<table><tbody>' +
     '<tr><td class="nhan">Họ và tên:</td><td colspan="3">' + e(don.hoTen.trim().toUpperCase()) + '</td></tr>' +
-    '<tr><td class="nhan">Điện thoại liên hệ:</td><td colspan="3">' + e(chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai) + '</td></tr>' +
+    (String(don.soDienThoai || '').trim() ? '<tr><td class="nhan">Điện thoại liên hệ:</td><td colspan="3">' + e(chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai) + '</td></tr>' : '') +
     '<tr><td class="nhan">Thời gian sử dụng dịch vụ:</td><td colspan="3" class="do">' + e(dinhDangNgay(don.ngay).replace(/\//g, '.')) + '</td></tr>' +
     '<tr><td class="nhan" rowspan="2">Số lượng khách:</td>' +
     '<td class="giua xanh-chu">Người lớn</td><td class="giua xanh-chu">' + (don.loai === 'setMenu' ? 'Trẻ em (menu trẻ em)' : 'Trẻ em (50%)') + '</td><td class="giua xanh-chu">Trẻ em miễn phí</td></tr>' +

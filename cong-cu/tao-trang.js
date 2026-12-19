@@ -489,7 +489,7 @@ ${KHOI_MO_DON}    <div class="bo-cuc-dat">
           <h2>Khách hàng</h2>
           <div class="luoi-form">
             <div class="o-nhap"><label for="tp-ten">Họ tên</label><input type="text" id="tp-ten" name="hoTen" autocomplete="off"><p class="loi" data-loi="hoTen"></p></div>
-            <div class="o-nhap"><label for="tp-sdt">Số điện thoại</label><input type="tel" inputmode="tel" id="tp-sdt" name="soDienThoai" autocomplete="off"><p class="loi" data-loi="soDienThoai"></p></div>
+            <div class="o-nhap"><label for="tp-sdt">Số điện thoại <small>(không bắt buộc)</small></label><input type="tel" inputmode="tel" id="tp-sdt" name="soDienThoai" autocomplete="off"><p class="loi" data-loi="soDienThoai"></p></div>
             <div class="o-nhap"><label for="tp-tk">Tài khoản nhận tiền</label><select id="tp-tk" name="taiKhoan"><option value="caNhan">Tài khoản cá nhân</option><option value="congTy">Tài khoản công ty (bắt buộc thông tin VAT)</option></select><p class="loi" data-loi="taiKhoan"></p></div>
             <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-ten">Tên công ty (xuất VAT)</label><input type="text" id="tp-ct-ten" name="congTyTen" autocomplete="off"><p class="loi" data-loi="congTyTen"></p></div>
             <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-mst">Mã số thuế</label><input type="text" inputmode="numeric" id="tp-ct-mst" name="congTyMst" autocomplete="off"><p class="loi" data-loi="congTyMst"></p></div>
@@ -569,7 +569,7 @@ ${KHOI_MO_DON}    <div class="bo-cuc-dat">
           <h2>Khách hàng</h2>
           <div class="luoi-form">
             <div class="o-nhap"><label for="tp-ten">Họ tên</label><input type="text" id="tp-ten" name="hoTen" autocomplete="off"><p class="loi" data-loi="hoTen"></p></div>
-            <div class="o-nhap"><label for="tp-sdt">Số điện thoại</label><input type="tel" inputmode="tel" id="tp-sdt" name="soDienThoai" autocomplete="off"><p class="loi" data-loi="soDienThoai"></p></div>
+            <div class="o-nhap"><label for="tp-sdt">Số điện thoại <small>(không bắt buộc)</small></label><input type="tel" inputmode="tel" id="tp-sdt" name="soDienThoai" autocomplete="off"><p class="loi" data-loi="soDienThoai"></p></div>
             <div class="o-nhap"><label for="tp-tk">Tài khoản nhận tiền</label><select id="tp-tk" name="taiKhoan"><option value="caNhan">Tài khoản cá nhân</option><option value="congTy">Tài khoản công ty (bắt buộc thông tin VAT)</option></select><p class="loi" data-loi="taiKhoan"></p></div>
             <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-ten">Tên công ty (xuất VAT)</label><input type="text" id="tp-ct-ten" name="congTyTen" autocomplete="off"><p class="loi" data-loi="congTyTen"></p></div>
             <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-mst">Mã số thuế</label><input type="text" inputmode="numeric" id="tp-ct-mst" name="congTyMst" autocomplete="off"><p class="loi" data-loi="congTyMst"></p></div>
