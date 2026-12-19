@@ -458,12 +458,12 @@ const KHOI_MO_DON = `    <section class="the-form" id="khoi-mo-don" style="margi
 `;
 
 // ---------- tao-phieu.html (khách nhắn riêng: tự điền thông tin rồi tạo phiếu; không có liên kết từ trang khách) ----------
-ghi('tao-phieu.html', `${dau('', { tieuDe: 'Tạo phiếu cho khách nhắn riêng | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ tạo phiếu xác nhận dịch vụ du thuyền.', anh: '', url: TEN_MIEN + '/tao-phieu.html', anChiMuc: true })}
+const trangTaoPhieu = (o) => ghi(o.file, `${dau('', { tieuDe: o.h1 + ' | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ tạo phiếu xác nhận dịch vụ du thuyền.', anh: '', url: TEN_MIEN + '/' + o.file, anChiMuc: true })}
 <body class="trang-dat-cho">
 ${header('')}
   <main class="khung" id="tao-phieu" data-khong-dich>
     <div class="dau-trang-dat">
-      <h1>Tạo phiếu cho khách nhắn riêng</h1>
+      <h1>${o.h1}</h1>${o.nhan ? '\n      <p class="nhan-kieu-trang">' + o.nhan + '</p>' : ''}
       <p>Trang nội bộ. Điền thông tin khách đặt qua Zalo hoặc điện thoại để ra phiếu xác nhận dịch vụ du thuyền. Chỉ tạo phiếu khi đã thấy tiền vào tài khoản. Tạo trên máy đã cài khoá ký của Ms Nguyên (máy dùng trang xác nhận đơn) thì phiếu có mã QR kiểm tra vé hợp lệ.</p>
     </div>
 ${KHOI_MO_DON}    <div class="bo-cuc-dat">
@@ -496,12 +496,12 @@ ${KHOI_MO_DON}    <div class="bo-cuc-dat">
             <div class="o-nhap ca-dong"><label for="code-ve">Code vé điện tử <small>(để trống: web tự tạo; tàu có cấp code riêng thì gõ vào đây)</small></label><input type="text" id="code-ve" name="codeVe" autocomplete="off"><p class="loi" data-loi="codeVe"></p></div>
           </div>
           <fieldset class="chon-kieu-phieu" style="margin-top:14px"><legend>Kiểu phiếu</legend>
-            <label><input type="radio" name="kieuPhieu" value="du" checked><span><strong>Thanh toán đủ</strong><small>Phiếu “Đã thanh toán”</small></span></label>
-            <label><input type="radio" name="kieuPhieu" value="coc50"><span><strong>Cọc 50%</strong><small>Còn lại thanh toán khi lên tàu</small></span></label>
+            <label><input type="radio" name="kieuPhieu" value="du"${o.coc ? '' : ' checked'}><span><strong>Thanh toán đủ</strong><small>Phiếu “Đã thanh toán”</small></span></label>
+            <label><input type="radio" name="kieuPhieu" value="coc50"${o.coc ? ' checked' : ''}><span><strong>Cọc 50%</strong><small>Còn lại thanh toán khi lên tàu</small></span></label>
           </fieldset>
           <p class="ghi-chu" id="dong-tien-coc" hidden></p>
           <label class="o-chon" style="margin-top:14px"><input type="checkbox" name="daNhanTien"><span><strong data-chu-nhan-tien>Tôi đã kiểm tra: tài khoản đã nhận đủ tiền</strong><small data-chu-nhan-tien-phu>Đúng số tiền ở trên</small></span></label>
-          <div class="nut-buoc"><button type="submit" class="nut" data-nut-tao>Tạo phiếu “Đã thanh toán”</button></div>
+          <div class="nut-buoc"><button type="submit" class="nut" data-nut-tao>${o.coc ? 'Tạo phiếu “Đã cọc 50%”' : 'Tạo phiếu “Đã thanh toán”'}</button></div>
           <p class="thong-bao" id="thong-bao" role="status"></p>
         </form>
       </div>
@@ -523,11 +523,18 @@ ${KHOI_MO_DON}    <div class="bo-cuc-dat">
 ${footer('', true)}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-${script('', SCRIPT_CHUNG.concat(['xac-thuc.js', 'dat-cho.js', 'tao-phieu.js']))}
+${script('', SCRIPT_CHUNG.concat(o.gia2027 ? ['gia-2027.js'] : [], ['xac-thuc.js', 'dat-cho.js', 'tao-phieu.js']))}${o.gia2027 ? "\n  <script>apDungGia2027(DANH_SACH_TAU, GIA_TRE_EM);</script>" : ''}
   <script>khoiChayTrangTaoPhieu();</script>
 </body>
 </html>
 `);
+
+// Trang phiếu thường (giữ nguyên) và 2 trang phiếu riêng cho đỡ rối (nội bộ, không có liên kết từ trang khách):
+//   tao-phieu-coc.html  → chọn sẵn kiểu phiếu "Cọc 50%"
+//   tao-phieu-2027.html → bảng giá Queen/Star năm 2027 (js/gia-2027.js), vẫn chọn được Thanh toán đủ / Cọc 50%
+trangTaoPhieu({ file: 'tao-phieu.html', h1: 'Tạo phiếu cho khách nhắn riêng' });
+trangTaoPhieu({ file: 'tao-phieu-coc.html', h1: 'Tạo phiếu cọc 50%', nhan: 'Phiếu cọc 50% · giá hiện hành', coc: true });
+trangTaoPhieu({ file: 'tao-phieu-2027.html', h1: 'Tạo phiếu giá 2027', nhan: 'Bảng giá 2027 (Indochina Queen, Indochina Star) · áp dụng cho ngày đi từ 01/01/2027', gia2027: true });
 
 // ---------- phieu-chuyen-khoan.html (phiếu nhắn riêng cho khách kiểm tra rồi chuyển khoản; không có liên kết từ trang khách) ----------
 ghi('phieu-chuyen-khoan.html', `${dau('', { tieuDe: 'Phiếu chuyển khoản cho khách nhắn riêng | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ tạo phiếu thông tin đặt vé và chuyển khoản.', anh: '', url: TEN_MIEN + '/phieu-chuyen-khoan.html', anChiMuc: true })}
@@ -756,7 +763,7 @@ ${script('/', SCRIPT_CHUNG)}
 const trangCongKhai = ['', 'dat-cho.html', 'chinh-sach.html', 'faq.html'].concat(DANH_SACH_TAU.map((t) => 'tau/' + t.slug + '.html'));
 ghi('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   trangCongKhai.map((p) => '  <url><loc>' + TEN_MIEN + '/' + p + '</loc></url>').join('\n') + '\n</urlset>\n');
-ghi('robots.txt', ['User-agent: *', 'Disallow: /xac-nhan.html', 'Disallow: /kiem-tra-ve.html', 'Disallow: /tao-phieu.html', 'Disallow: /phieu-chuyen-khoan.html',
+ghi('robots.txt', ['User-agent: *', 'Disallow: /xac-nhan.html', 'Disallow: /kiem-tra-ve.html', 'Disallow: /tao-phieu.html', 'Disallow: /tao-phieu-coc.html', 'Disallow: /tao-phieu-2027.html', 'Disallow: /phieu-chuyen-khoan.html',
   'Disallow: /don-cua-toi.html', 'Disallow: /quan-ly-gia.html', 'Disallow: /chinh-sua.html', '', 'Sitemap: ' + TEN_MIEN + '/sitemap.xml', ''].join('\n'));
 
 console.log('Đã tạo lại', 10 + DANH_SACH_TAU.length, 'trang.');

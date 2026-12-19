@@ -1355,3 +1355,4 @@ html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-nga
 .phieu-coc-dong.con-lai { font-weight: 600; }
 .phieu-coc-dong.con-lai b { font-size: 18px; color: #9B3B32; }
 @media (max-width: 560px) { .chon-kieu-phieu { grid-template-columns: 1fr; } }
+.nhan-kieu-trang { display: inline-block; margin: 6px 0 0; padding: 4px 12px; border: 1px solid var(--dong); border-radius: 4px; background: var(--cam-nhat); color: var(--dong-dam); font-weight: 600; font-size: 14px; }
