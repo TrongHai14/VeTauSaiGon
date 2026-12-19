@@ -5,6 +5,8 @@ Disallow: /tao-phieu.html
 Disallow: /tao-phieu-coc.html
 Disallow: /tao-phieu-2027.html
 Disallow: /phieu-chuyen-khoan.html
+Disallow: /phieu-chuyen-khoan-coc.html
+Disallow: /phieu-chuyen-khoan-2027.html
 Disallow: /don-cua-toi.html
 Disallow: /quan-ly-gia.html
 Disallow: /chinh-sua.html

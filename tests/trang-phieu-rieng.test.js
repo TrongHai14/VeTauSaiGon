@@ -54,3 +54,57 @@ test('dữ liệu hiện hành (js/du-lieu-tau.js) vẫn là giá cũ', () => {
   const { ds } = taoBanSao();
   assert.strictEqual(gia(ds.find((t) => t.slug === 'indochina-queen'), 'Buffet', 'Tầng 2'), 616000);
 });
+
+// ---------- Phiếu chuyển khoản cọc 50% / giá 2027 ----------
+const vm = require('node:vm');
+global.CAU_HINH = global.CAU_HINH || require('../js/cau-hinh.js').CAU_HINH;
+const dcCK = require('../js/dat-cho.js');
+const htCK = require('../js/hien-thi.js');
+const duLieuCK = require('../js/du-lieu-tau.js');
+const taoCtxCK = () => {
+  const ctx = Object.assign({}, dcCK, duLieuCK, {
+    hamHienThi: htCK, escapeHtmlDatCho: htCK.escapeHtml, soVnd: (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'),
+    timTauTheoSlug: (ds, slug) => ds.find((t) => t.slug === slug) || null, taoAnhLogo: () => '', TEN_LOAI_DICH_VU: { buffet: 'Buffet', setMenu: 'Set menu' }, taoAnhQR: () => '', CAU_HINH: global.CAU_HINH
+  });
+  vm.createContext(ctx);
+  vm.runInContext(doc('js/tao-phieu.js'), ctx);
+  return ctx;
+};
+const donCK = { slugTau: 'indochina-queen', ngay: '2027-01-10', loai: 'buffet', buffetMa: '0:1', nguoiLon: 13, treEm50: 0, treEmMienPhi: 0, mon: {},
+  hoTen: 'Nguyen Van A', soDienThoai: '0901234567', email: '', ghiChu: '', vat: false, congTy: {}, taiKhoan: 'caNhan', maDon: 'VT261219ABCD', ngayDat: '2026-12-19', giaRieng: {}, dongThem: [] };
+const tkCK = { nganHang: 'ACB', soTaiKhoan: '123', chuTaiKhoan: 'A', anhQR: 'data:image/png;base64,x' };
+
+test('phiếu chuyển khoản cọc 50%: số tiền cọc 4.004.000, khối tổng/cọc/còn lại; phiếu thường giữ tổng', () => {
+  const ctx = taoCtxCK();
+  const tau = duLieuCK.DANH_SACH_TAU.find((t) => t.slug === 'indochina-queen');
+  const coc = ctx.taoPhieuChuyenKhoanHtml(donCK, tau, duLieuCK.CONG_TY, duLieuCK.LIEN_HE, duLieuCK.GIA_TRE_EM, tkCK, true);
+  assert.match(coc, /CHUYỂN KHOẢN CỌC 50%/);
+  assert.match(coc, /Số tiền cọc<\/td><td class="do">4\.004\.000 VND/);
+  assert.match(coc, /Tiền cọc cần chuyển \(50%\)<\/span><b>4\.004\.000 VND/);
+  assert.match(coc, /Còn lại thanh toán sau khi lên tàu<\/span><b>4\.004\.000 VND/);
+  const du = ctx.taoPhieuChuyenKhoanHtml(donCK, tau, duLieuCK.CONG_TY, duLieuCK.LIEN_HE, duLieuCK.GIA_TRE_EM, tkCK);
+  assert.match(du, /Số tiền<\/td><td class="do">8\.008\.000 VND/);
+  assert.ok(!du.includes('phieu-coc'));
+  const tin = ctx.soanTinChuyenKhoan(donCK, tau, duLieuCK.GIA_TRE_EM, tkCK, true);
+  assert.match(tin, /Số tiền cọc \(50%\): 4004000/);
+  assert.match(tin, /còn lại 4\.004\.000 VND/);
+});
+test('danh sách chờ: đơn cọc / giá 2027 mở tiếp đúng trang', () => {
+  const ctx = taoCtxCK();
+  const h = ctx.taoDanhSachPhieuCho([Object.assign({}, donCK, { coc50: true }), Object.assign({}, donCK, { maDon: 'VT261219BBBB', gia2027: true }), Object.assign({}, donCK, { maDon: 'VT261219CCCC' })], duLieuCK.DANH_SACH_TAU, duLieuCK.GIA_TRE_EM);
+  assert.ok(h.includes('href="tao-phieu-coc.html?ma=VT261219ABCD"'));
+  assert.ok(h.includes('href="tao-phieu-2027.html?ma=VT261219BBBB"'));
+  assert.ok(h.includes('href="tao-phieu.html?ma=VT261219CCCC"'));
+});
+test('trang phiếu chuyển khoản: thường chọn sẵn Chuyển đủ; -coc chọn sẵn cọc; -2027 nạp giá 2027; robots chặn', () => {
+  assert.match(doc('phieu-chuyen-khoan.html'), /name="kieuPhieu" value="du" checked/);
+  assert.ok(!doc('phieu-chuyen-khoan.html').includes('gia-2027.js'));
+  assert.match(doc('phieu-chuyen-khoan-coc.html'), /name="kieuPhieu" value="coc50" checked/);
+  assert.match(doc('phieu-chuyen-khoan-coc.html'), /khoiChayTrangTaoPhieu\('chuyen-khoan'\)/);
+  const h = doc('phieu-chuyen-khoan-2027.html');
+  assert.ok(h.indexOf('js/gia-2027.js') > 0 && h.indexOf('apDungGia2027(') > h.indexOf('js/gia-2027.js') && h.indexOf("khoiChayTrangTaoPhieu('chuyen-khoan')") > h.indexOf('apDungGia2027('));
+  for (const f of ['phieu-chuyen-khoan-coc.html', 'phieu-chuyen-khoan-2027.html']) {
+    assert.match(doc(f), /noindex/);
+    assert.ok(doc('robots.txt').includes('Disallow: /' + f));
+  }
+});

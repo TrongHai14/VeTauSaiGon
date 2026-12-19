@@ -81,7 +81,12 @@
             <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-ten">Tên công ty (xuất VAT)</label><input type="text" id="tp-ct-ten" name="congTyTen" autocomplete="off"><p class="loi" data-loi="congTyTen"></p></div>
             <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-mst">Mã số thuế</label><input type="text" inputmode="numeric" id="tp-ct-mst" name="congTyMst" autocomplete="off"><p class="loi" data-loi="congTyMst"></p></div>
           </div>
-          <div class="nut-buoc"><button type="submit" class="nut">Tạo phiếu có QR</button></div>
+          <fieldset class="chon-kieu-phieu" style="margin-top:14px"><legend>Kiểu phiếu</legend>
+            <label><input type="radio" name="kieuPhieu" value="du" checked><span><strong>Chuyển đủ</strong><small>QR thu toàn bộ tổng tiền</small></span></label>
+            <label><input type="radio" name="kieuPhieu" value="coc50"><span><strong>Cọc 50%</strong><small>QR thu tiền cọc, còn lại thanh toán khi lên tàu</small></span></label>
+          </fieldset>
+          <p class="ghi-chu" id="dong-tien-coc" hidden></p>
+          <div class="nut-buoc"><button type="submit" class="nut" data-nut-tao>Tạo phiếu có QR</button></div>
           <p class="thong-bao" id="thong-bao" role="status"></p>
         </form>
       </div>
@@ -161,8 +166,8 @@
   <script src="js/lich-cho-du-lieu.js?v=6e23d947"></script>
   <script src="js/lich-cho.js?v=1d6f3651"></script>
   <script src="js/hien-thi.js?v=18d8f6c8"></script>
-  <script src="js/dat-cho.js?v=f3dab14e"></script>
-  <script src="js/tao-phieu.js?v=43229361"></script>
+  <script src="js/dat-cho.js?v=8cc41222"></script>
+  <script src="js/tao-phieu.js?v=d335a403"></script>
   <script>khoiChayTrangTaoPhieu('chuyen-khoan');</script>
 </body>
 </html>

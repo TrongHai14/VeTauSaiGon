@@ -776,14 +776,15 @@ function tinhTienCoc(tong) {
 }
 
 // Khối 3 dòng nổi bật của phiếu cọc 50%.
-function taoKhoiCocHtml(tong) {
+// nhanCoc: chữ dòng tiền cọc (phiếu chuyển khoản: "Tiền cọc cần chuyển (50%)").
+function taoKhoiCocHtml(tong, nhanCoc) {
   var c = tinhTienCoc(tong);
   var dong = function (nhan, so, lop) {
     return '<div class="phieu-coc-dong' + (lop ? ' ' + lop : '') + '"><span>' + nhan + '</span><b>' + soVnd(so) + ' VND</b></div>';
   };
   return '<div class="phieu-coc"><p class="phieu-coc-tieu-de">Thanh toán đặt cọc 50%</p>' +
     dong('Tổng tiền', c.tong, '') +
-    dong('Khách đã cọc (50%)', c.coc, 'da-coc') +
+    dong(nhanCoc || 'Khách đã cọc (50%)', c.coc, 'da-coc') +
     dong('Còn lại thanh toán sau khi lên tàu', c.conLai, 'con-lai') +
     '</div>';
 }
