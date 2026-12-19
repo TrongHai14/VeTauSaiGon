@@ -32,6 +32,15 @@ var GIA_2027 = {
         ]
       }
     ],
+    // Giới thiệu, giờ chạy, lộ trình, giải trí theo tài liệu 2027 của tàu.
+    noiBat: ['Buffet không giới hạn ở 3 tầng', 'Sảnh VIP với 5 set menu Queen 1 – Queen 5', 'Nhạc dân tộc, nhạc Philippines, múa dân tộc và Belly Dance'],
+    gioChay: { donKhach: '18h00', khoiHanh: '19h45', capBen: '21h15', ghiChu: 'Khai tiệc lúc 18h45. Đi thẳng vào cổng Cảng, rẽ tay phải 100m là tới tàu Indochina Queen.' },
+    loTrinh: ['Cảng Sài Gòn', 'Bến Nhà Rồng', 'Cầu Đi Bộ Quận 1', 'Cầu Tân Thuận (Quận 7)', 'Quay lại trả khách tại Cảng Sài Gòn'],
+    giaiTri: [
+      'Sảnh tầng 1 và sảnh VIP: nhạc dân tộc, 01 bài múa dân tộc và 01 bài múa Belly Dance (biểu diễn từ 30-45 phút).',
+      'Sảnh tầng 2 và tầng 3: nhạc Philippines, 01 bài múa dân tộc và 01 bài múa Belly Dance (biểu diễn từ 30-45 phút).',
+      'Ban nhạc có thể thay đổi tùy theo tình hình thực tế.'
+    ],
     // Quy định set menu của Queen 2027: phụ thu đặt set cho 01 khách, cả đoàn chọn cùng 1 loại set.
     phuThuSetMotKhach: 100000,
     motLoaiSetMoiDoan: true,
@@ -49,6 +58,13 @@ var GIA_2027 = {
     }
   },
   'indochina-star': {
+    noiBat: ['Buffet ở tầng 1 và tầng 2, tầng thượng ngắm cảnh', 'Nhạc dân tộc và 02 bài múa dân tộc ở tầng 1 và tầng 2', 'Ngắm Cầu Ba Son, Landmark 81 về đêm'],
+    gioChay: { donKhach: '18h00', khoiHanh: '19h45', capBen: '21h15', ghiChu: 'Khai tiệc lúc 18h45. Đi thẳng vào cổng Cảng, rẽ tay phải 100m là tới tàu Indochina Star.' },
+    loTrinh: ['Cảng Sài Gòn', 'Bến Nhà Rồng', 'Bến Bạch Đằng', 'Cầu Ba Son', 'Landmark 81', 'Quay lại Cảng Sài Gòn'],
+    giaiTri: [
+      'Sảnh tầng 1 và tầng 2: nhạc dân tộc và 02 bài múa dân tộc (biểu diễn từ 30-45 phút).',
+      'Ban nhạc có thể thay đổi tùy theo tình hình thực tế.'
+    ],
     bangGia: [
       {
         tieuDe: 'Buffet',
@@ -130,6 +146,8 @@ function datGia2027(tau) {
   tau.phuThuSetMotKhach = moi.phuThuSetMotKhach || 0;
   tau.motLoaiSetMoiDoan = !!moi.motLoaiSetMoiDoan;
   if (moi.chinhSachTreEm) tau.chinhSachTreEm = moi.chinhSachTreEm.slice();
+  ['noiBat', 'loTrinh', 'giaiTri'].forEach(function (k) { if (moi[k]) tau[k] = moi[k].slice(); });
+  if (moi.gioChay) tau.gioChay = JSON.parse(JSON.stringify(moi.gioChay));
   if (moi.giaTreEm) tau.giaTreEm = JSON.parse(JSON.stringify(moi.giaTreEm));
   if (ANH_THUC_DON_2027[tau.slug]) tau.anhThucDon = ANH_THUC_DON_2027[tau.slug];
   if (tau.slug === 'indochina-queen') tau.chinhSachThem = [CHINH_SACH_SET_QUEEN_2027];
