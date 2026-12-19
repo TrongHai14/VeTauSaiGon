@@ -356,7 +356,9 @@ function khoiChayTrangTaoPhieu(cheDo) {
     var donTong = docDon();
     var tong = tau ? tomTatDon(donTong, tau, GIA_TRE_EM).tong : 0;
     var coLe = tau && donTong.ngay && typeof hamLichCho.giaDacBietCuaNgay === 'function' && Object.keys(hamLichCho.giaDacBietCuaNgay(tau, donTong.ngay)).length > 0;
-    oTong.textContent = tong > 0 ? hamHienThi.dinhDangGia(tong) + (coLe ? ' (đã áp giá đặc biệt ngày lễ)' : '') : '—';
+    // Trang giá 2027: nhắc khi ngày đi còn trước 01/01/2027 (giá 2027 chưa áp dụng).
+    var truoc2027 = typeof window !== 'undefined' && window.DANG_DUNG_GIA_2027 && donTong.ngay && donTong.ngay < '2027-01-01';
+    oTong.textContent = tong > 0 ? hamHienThi.dinhDangGia(tong) + (coLe ? ' (đã áp giá đặc biệt ngày lễ)' : '') + (truoc2027 ? ' – lưu ý: ngày đi trước 01/01/2027, giá 2027 chưa áp dụng' : '') : '—';
     capNhatKieuPhieu(tong);
   }
 
