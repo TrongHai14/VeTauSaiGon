@@ -1337,3 +1337,21 @@ html[data-giao-dien="toi"] .khoa-loi, html[data-giao-dien="toi"] .loi { color: v
 html[data-giao-dien="toi"] ol.cac-buoc-dat li.xong b { background: var(--dong); color: #14213D; }
 html[data-giao-dien="toi"] .chon-ngon-ngu button[aria-pressed="true"] { background: var(--xanh-nhat); color: var(--chu); }
 html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-ngay.chon small { color: #14213D; }
+
+/* Phiếu cọc 50% (tao-phieu.html: Kiểu phiếu → Cọc 50%). Màu cố định để ảnh phiếu giống nhau ở giao diện sáng/tối. */
+.chon-kieu-phieu { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chon-kieu-phieu legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.chon-kieu-phieu label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid var(--vien); border-radius: var(--bo-goc); background: var(--trang); cursor: pointer; }
+.chon-kieu-phieu label:has(input:checked) { border-color: var(--dong); background: var(--cam-nhat); }
+.chon-kieu-phieu input { margin-top: 3px; accent-color: var(--xanh); }
+.chon-kieu-phieu span { display: flex; flex-direction: column; }
+.chon-kieu-phieu small { color: var(--chu-phu); }
+#dong-tien-coc { margin: 8px 0 0; font-weight: 600; color: var(--dong-dam); }
+.phieu-coc { margin: 16px 0 4px; padding: 14px 18px 12px; background: #FBF6EC; border: 1.5px solid #B08D57; border-radius: 4px; color: #1B2A41; }
+.phieu-coc-tieu-de { margin: 0 0 8px; text-align: center; font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-size: 17px; font-weight: 700; color: #1B2A41; letter-spacing: .3px; }
+.phieu-coc-dong { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px solid #E5DCCD; font-size: 14px; }
+.phieu-coc-dong b { font-size: 16px; white-space: nowrap; }
+.phieu-coc-dong.da-coc b { color: #7A5C30; }
+.phieu-coc-dong.con-lai { font-weight: 600; }
+.phieu-coc-dong.con-lai b { font-size: 18px; color: #9B3B32; }
+@media (max-width: 560px) { .chon-kieu-phieu { grid-template-columns: 1fr; } }

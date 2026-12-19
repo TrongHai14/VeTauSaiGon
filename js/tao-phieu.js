@@ -357,6 +357,26 @@ function khoiChayTrangTaoPhieu(cheDo) {
     var tong = tau ? tomTatDon(donTong, tau, GIA_TRE_EM).tong : 0;
     var coLe = tau && donTong.ngay && typeof hamLichCho.giaDacBietCuaNgay === 'function' && Object.keys(hamLichCho.giaDacBietCuaNgay(tau, donTong.ngay)).length > 0;
     oTong.textContent = tong > 0 ? hamHienThi.dinhDangGia(tong) + (coLe ? ' (đã áp giá đặc biệt ngày lễ)' : '') : '—';
+    capNhatKieuPhieu(tong);
+  }
+
+  // Kiểu phiếu: thanh toán đủ (mặc định) hoặc cọc 50%. Đổi chữ ô xác nhận và nút cho khớp.
+  function laPhieuCoc() { return !laPhieuCK && !!el.kieuPhieu && el.kieuPhieu.value === 'coc50'; }
+  function capNhatKieuPhieu(tong) {
+    if (laPhieuCK || !el.kieuPhieu) return;
+    var coc = laPhieuCoc();
+    var oCoc = goc.querySelector('#dong-tien-coc');
+    var chuNhan = goc.querySelector('[data-chu-nhan-tien]');
+    var chuNhanPhu = goc.querySelector('[data-chu-nhan-tien-phu]');
+    var nutTao = goc.querySelector('[data-nut-tao]');
+    var c = tinhTienCoc(tong || 0);
+    if (oCoc) {
+      oCoc.hidden = !coc;
+      oCoc.textContent = coc && c.tong > 0 ? 'Khách cọc (50%): ' + soVnd(c.coc) + ' VND · Còn lại thanh toán sau khi lên tàu: ' + soVnd(c.conLai) + ' VND' : (coc ? 'Chọn thực đơn để tính tiền cọc.' : '');
+    }
+    if (chuNhan) chuNhan.textContent = coc ? 'Tôi đã kiểm tra: tài khoản đã nhận tiền cọc 50%' : 'Tôi đã kiểm tra: tài khoản đã nhận đủ tiền';
+    if (chuNhanPhu) chuNhanPhu.textContent = coc ? (c.tong > 0 ? 'Đúng ' + soVnd(c.coc) + ' VND' : 'Đúng số tiền cọc') : 'Đúng số tiền ở trên';
+    if (nutTao) nutTao.textContent = coc ? 'Tạo phiếu “Đã cọc 50%”' : 'Tạo phiếu “Đã thanh toán”';
   }
 
   function baoLoi(loi) {
@@ -577,8 +597,9 @@ function khoiChayTrangTaoPhieu(cheDo) {
       khuVucPhieu.scrollIntoView({ behavior: 'smooth' });
       return;
     }
+    var coc50 = laPhieuCoc();
     if (!el.daNhanTien.checked) {
-      thongBao('Chỉ tạo phiếu khi đã thấy tiền vào tài khoản.', 'loi-gui');
+      thongBao(coc50 ? 'Chỉ tạo phiếu cọc khi đã thấy tiền cọc vào tài khoản.' : 'Chỉ tạo phiếu khi đã thấy tiền vào tài khoản.', 'loi-gui');
       return;
     }
     // Ô code để trống (hoặc còn code web tự tạo lần trước): tạo code theo tàu và ngày hiện tại.
@@ -596,7 +617,8 @@ function khoiChayTrangTaoPhieu(cheDo) {
       // Đã bấm tạo lại trong lúc đang ký: bỏ kết quả cũ.
       if (lan !== lanKy) return;
       khungPhieu.innerHTML = taoPhieuHtml(don, tau, CONG_TY, LIEN_HE, GIA_TRE_EM, tk, {
-        trangThai: 'Đã thanh toán.', codeVe: codeVe, ngayXacNhan: ngayXacNhan, xacThuc: kq.xacThuc
+        trangThai: coc50 ? 'Đã cọc 50%. Phần còn lại thanh toán sau khi lên tàu.' : 'Đã thanh toán.',
+        codeVe: codeVe, ngayXacNhan: ngayXacNhan, xacThuc: kq.xacThuc, coc50: coc50
       });
       donDaTao = don;
       don.codeVe = codeVe;
@@ -631,7 +653,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
     }
     thongBao('Đang tạo ảnh phiếu…', '');
     xuatAnhPhieu(document.getElementById('phieu')).then(function (blob) {
-      taiFileVeMay(blob, (laPhieuCK ? 'phieu-thong-tin-' : 'phieu-xac-nhan-') + donDaTao.maDon + '.png');
+      taiFileVeMay(blob, (laPhieuCK ? 'phieu-thong-tin-' : (laPhieuCoc() ? 'phieu-dat-coc-' : 'phieu-xac-nhan-')) + donDaTao.maDon + '.png');
       thongBao('Đã tải ảnh phiếu. Gửi ảnh này cho khách qua Zalo (SĐT ' + chuanHoaSoDienThoai(donDaTao.soDienThoai) + ').', 'da-gui');
     }, function () {
       thongBao('Chưa tạo được ảnh. Dùng nút “In / Lưu PDF” hoặc chụp màn hình phiếu.', 'loi-gui');

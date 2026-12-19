@@ -495,8 +495,13 @@ ${KHOI_MO_DON}    <div class="bo-cuc-dat">
             <div class="o-nhap khoi-vat-tay" hidden><label for="tp-ct-mst">Mã số thuế</label><input type="text" inputmode="numeric" id="tp-ct-mst" name="congTyMst" autocomplete="off"><p class="loi" data-loi="congTyMst"></p></div>
             <div class="o-nhap ca-dong"><label for="code-ve">Code vé điện tử <small>(để trống: web tự tạo; tàu có cấp code riêng thì gõ vào đây)</small></label><input type="text" id="code-ve" name="codeVe" autocomplete="off"><p class="loi" data-loi="codeVe"></p></div>
           </div>
-          <label class="o-chon" style="margin-top:14px"><input type="checkbox" name="daNhanTien"><span><strong>Tôi đã kiểm tra: tài khoản đã nhận đủ tiền</strong><small>Đúng số tiền ở trên</small></span></label>
-          <div class="nut-buoc"><button type="submit" class="nut">Tạo phiếu “Đã thanh toán”</button></div>
+          <fieldset class="chon-kieu-phieu" style="margin-top:14px"><legend>Kiểu phiếu</legend>
+            <label><input type="radio" name="kieuPhieu" value="du" checked><span><strong>Thanh toán đủ</strong><small>Phiếu “Đã thanh toán”</small></span></label>
+            <label><input type="radio" name="kieuPhieu" value="coc50"><span><strong>Cọc 50%</strong><small>Còn lại thanh toán khi lên tàu</small></span></label>
+          </fieldset>
+          <p class="ghi-chu" id="dong-tien-coc" hidden></p>
+          <label class="o-chon" style="margin-top:14px"><input type="checkbox" name="daNhanTien"><span><strong data-chu-nhan-tien>Tôi đã kiểm tra: tài khoản đã nhận đủ tiền</strong><small data-chu-nhan-tien-phu>Đúng số tiền ở trên</small></span></label>
+          <div class="nut-buoc"><button type="submit" class="nut" data-nut-tao>Tạo phiếu “Đã thanh toán”</button></div>
           <p class="thong-bao" id="thong-bao" role="status"></p>
         </form>
       </div>
