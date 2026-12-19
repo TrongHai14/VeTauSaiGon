@@ -767,6 +767,27 @@ function taoPhoDem() {
 }
 
 // thongTin: { trangThai, codeVe, ngayXacNhan (Date) }.
+// Phiếu cọc 50%: cọc = nửa tổng, làm tròn lên tới nghìn đồng; còn lại = tổng - cọc.
+// Ví dụ 8.008.000 → cọc 4.004.000, còn lại 4.004.000; 1.001.000 → cọc 501.000, còn lại 500.000.
+function tinhTienCoc(tong) {
+  var t = Math.max(0, Math.round(Number(tong) || 0));
+  var coc = Math.min(t, Math.ceil(t / 2 / 1000) * 1000);
+  return { tong: t, coc: coc, conLai: t - coc };
+}
+
+// Khối 3 dòng nổi bật của phiếu cọc 50%.
+function taoKhoiCocHtml(tong) {
+  var c = tinhTienCoc(tong);
+  var dong = function (nhan, so, lop) {
+    return '<div class="phieu-coc-dong' + (lop ? ' ' + lop : '') + '"><span>' + nhan + '</span><b>' + soVnd(so) + ' VND</b></div>';
+  };
+  return '<div class="phieu-coc"><p class="phieu-coc-tieu-de">Thanh toán đặt cọc 50%</p>' +
+    dong('Tổng tiền', c.tong, '') +
+    dong('Khách đã cọc (50%)', c.coc, 'da-coc') +
+    dong('Còn lại thanh toán sau khi lên tàu', c.conLai, 'con-lai') +
+    '</div>';
+}
+
 function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
   var e = escapeHtmlDatCho;
   var tt = tomTatDon(don, tau, bangTreEm);
@@ -786,7 +807,8 @@ function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
     : soVnd(tt.tong) + ' vnd';
 
   // Phiếu luôn giữ tiếng Việt (mẫu phiếu chính thức), kể cả khi trang đang ở tiếng Anh.
-  return '<div class="phieu" id="phieu" data-khong-dich><div class="phieu-goc"></div>' +
+  var coc = !!thongTin.coc50;
+  return '<div class="phieu' + (coc ? ' phieu-dat-coc' : '') + '" id="phieu" data-khong-dich><div class="phieu-goc"></div>' +
     (layLogoDaiLy() ? '<div class="phieu-chim">' + taoAnhLogo('', 'phieu-chim-anh') + '</div>' : '') +
     '<div class="phieu-noi">' +
     '<div class="phieu-dau">' + taoAnhLogo('', 'phieu-logo') +
@@ -794,7 +816,7 @@ function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
     '<p>MST: ' + e(congTy.mst) + ' – ' + e(congTy.vaiTro) + '</p>' +
     '<p>Địa điểm đón khách: ' + e(tau.diaChi) + '</p>' +
     '<p>Hỗ trợ dịch vụ: ' + e(lienHe.tenNguoiLienHe) + ' ' + e(lienHe.soDienThoai) + '</p></div></div>' +
-    '<h2>PHIẾU XÁC NHẬN DỊCH VỤ DU THUYỀN<br>' + e(tau.ten.toUpperCase()) + '</h2>' +
+    '<h2>' + (coc ? 'PHIẾU XÁC NHẬN ĐẶT CỌC DỊCH VỤ DU THUYỀN' : 'PHIẾU XÁC NHẬN DỊCH VỤ DU THUYỀN') + '<br>' + e(tau.ten.toUpperCase()) + '</h2>' +
     '<p class="phieu-ngay">Ngày đặt <b>' + hai(ngayDat.getDate()) + '</b> tháng <b>' + hai(ngayDat.getMonth() + 1) +
     '</b> năm <b>' + ngayDat.getFullYear() + '</b> · Mã đơn <b>' + e(don.maDon) + '</b></p>' +
     '<h3>Thông tin khách hàng:</h3>' +
@@ -807,12 +829,13 @@ function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
     '<tr><td class="giua do">' + hai(tt.khach.nguoiLon) + '</td><td class="giua do">' + tt.khach.treEm50 +
     '</td><td class="giua do">' + tt.khach.treEmMienPhi + '</td></tr>' +
     dongMon +
-    '<tr><td class="nhan">Tổng thanh toán</td><td colspan="3" class="giua">' + e(congThuc) + '</td></tr>' +
+    '<tr><td class="nhan">' + (coc ? 'Tổng tiền' : 'Tổng thanh toán') + '</td><td colspan="3" class="giua">' + e(congThuc) + '</td></tr>' +
     '<tr><td class="nhan">Hình thức thanh toán</td><td colspan="3">' + e(taiKhoan ? 'Chuyển khoản ' + taiKhoan.nganHang + ' – ' + taiKhoan.chuTaiKhoan : '') +
     (don.vat && don.congTy ? '<br>Xuất VAT: ' + e(don.congTy.ten) + ' – MST ' + e(don.congTy.mst) : '') + '</td></tr>' +
     (thongTin.codeVe ? '<tr><td class="nhan">Code vé điện tử</td><td colspan="3" class="do">' + e(thongTin.codeVe) + '</td></tr>' : '') +
     '<tr><td class="nhan">Trạng thái</td><td colspan="3" class="do">' + e(thongTin.trangThai) + '</td></tr>' +
     '</tbody></table>' +
+    (coc ? taoKhoiCocHtml(tt.tong) : '') +
     '<h3>Thời gian phục vụ và hành trình di chuyển:</h3><div class="phieu-gio">' +
     (gio.donKhach ? '<p><b>' + e(gio.donKhach) + ':</b> Tàu bắt đầu đón khách tại Cảng Sài Gòn: ' + e(tau.diaChi) + '.</p>' : '') +
     (gio.khoiHanh ? '<p><b>' + e(gio.khoiHanh) + ':</b> Tàu rời bến tham quan dọc sông Sài Gòn.</p>' : '') +
@@ -1953,7 +1976,7 @@ if (typeof module !== 'undefined') {
     taoLinkSuaDon,
     chuanHoaSoDienThoai, laEmail, laMaSoThue, timMon, layDongDon, tinhTongDon, demKhach, kiemTraBuoc1, kiemTraBuoc2,
     taoMaDon, laMaDon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
-    taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan,
+    taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, tinhTienCoc, taoKhoiCocHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan,
     dinhDangNgay, ngayHomNayDiaPhuong, docThamSoUrl, layGiaTreEm, DIA_CHI_NHAN_EMAIL, URL_FORMSUBMIT
   };
 }
