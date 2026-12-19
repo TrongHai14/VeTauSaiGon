@@ -1,5 +1,5 @@
 // Bảng giá năm 2027 của Indochina Queen và Indochina Star (giá công bố, đã gồm VAT).
-// Chỉ dùng ở trang nội bộ tao-phieu-2027.html; trang khách và các phiếu khác vẫn dùng giá hiện hành trong js/du-lieu-tau.js.
+// Queen/Star: ngày đi từ 01/01/2027 tự dùng bảng dưới (tauTheoNgay), cả trang khách lẫn phiếu nhắn riêng; trang -2027 ép dùng luôn.
 // Nguồn: dữ liệu 2027 đã soạn ngày 07/12/2026 (commit 60f3cf4, trả lại giá cũ ở 23e6c53) – xem tai-lieu/giai-dap.md mục 9.
 var NGAY_AP_DUNG_GIA_2027 = '2027-01-01';
 
