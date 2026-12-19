@@ -101,6 +101,13 @@ function soVnd(so) {
 }
 
 // Chính sách ô đếm trẻ em của tàu cho loại dịch vụ; null nếu không có.
+// Tàu theo ngày đi: từ 01/01/2027 Queen/Star dùng giá, menu, ảnh, chính sách 2027 (js/gia-2027.js).
+function tauChoNgay(tau, ngay) {
+  var ham = typeof tauTheoNgay === 'function' ? tauTheoNgay
+    : (typeof module !== 'undefined' && typeof require === 'function' ? require('./gia-2027.js').tauTheoNgay : null);
+  return ham && tau ? ham(tau, ngay) : tau;
+}
+
 function layGiaTreEm(bangTreEm, slug, loai) {
   var theoTau = bangTreEm && bangTreEm[slug];
   return (theoTau && theoTau[loai]) || null;
@@ -124,6 +131,7 @@ function timMon(tau, loai, ma) {
 function layDongDon(tau, don, bangTreEm) {
   var dong = [];
   if (!tau) return dong;
+  tau = tauChoNgay(tau, don.ngay);
   if (don.loai === 'buffet') {
     var hang = timMon(tau, 'buffet', don.buffetMa);
     if (!hang) return dong;
@@ -167,6 +175,7 @@ function layDongDon(tau, don, bangTreEm) {
 // Các loại set đã chọn, bỏ phần đuôi suất trẻ em ("Queen 2 – Trẻ em …" là loại "Queen 2").
 function cacLoaiSetDaChon(tau, don) {
   var loai = [];
+  tau = tauChoNgay(tau, don.ngay);
   var nhom = hamHienThi.layThucDonTheoLoai(tau).setMenu;
   for (var i = 0; i < nhom.length; i++) {
     for (var j = 0; j < nhom[i].dong.length; j++) {
@@ -246,6 +255,7 @@ function tinhTongDon(dong) {
 
 function demKhach(don, tau, bangTreEm) {
   var tenMonTheoMa = {};
+  tau = tauChoNgay(tau, don.ngay);
   if (tau && don.loai === 'setMenu') {
     var nhomSet = hamHienThi.layThucDonTheoLoai(tau).setMenu;
     for (var i = 0; i < nhomSet.length; i++) {
@@ -273,6 +283,7 @@ function kiemTraBuoc1(don, danhSachTau, homNay) {
   var loi = {};
   var tau = timTauTheoSlug(danhSachTau, don.slugTau);
   if (!tau) loi.slugTau = 'Vui lòng chọn du thuyền.';
+  tau = tauChoNgay(tau, don.ngay);
   if (typeof don.ngay !== 'string' || !laNgayCoThat(don.ngay) || don.ngay < homNay) loi.ngay = 'Vui lòng chọn ngày từ hôm nay trở đi.';
   else if (tau && hamLichCho.trangThaiNgay(tau.slug, don.ngay, homNay) === 'het') loi.ngay = 'Ngày này tàu đã hết chỗ, vui lòng chọn ngày khác.';
   if (tau) {
@@ -536,7 +547,7 @@ function taoLinkVietQR(taiKhoan, soTien, noiDung) {
 
 function tomTatDon(don, tau, bangTreEm) {
   // Giá riêng (phiếu nhập tay, giá ngày lễ) thay giá bảng của đúng món; dòng thêm cộng vào cuối.
-  var tauTinh = apGiaRieng(tau, chuanGiaRieng(don.giaRieng));
+  var tauTinh = apGiaRieng(tauChoNgay(tau, don.ngay), chuanGiaRieng(don.giaRieng));
   var dong = layDongDon(tauTinh, don, bangTreEm);
   var them = chuanDongThem(don.dongThem);
   for (var i = 0; i < them.length; i++) {
@@ -1113,7 +1124,7 @@ function taoKhoiChonMon(tau, don, bangTreEm, lienHe) {
   }
   html += '</div><p class="loi" data-loi="mon"></p>';
 
-  var cs = layGiaTreEm(bangTreEm, tau.slug, don.loai) || {};
+  var cs = (tau.giaTreEm && tau.giaTreEm[don.loai]) || layGiaTreEm(bangTreEm, tau.slug, don.loai) || {};
   html += '<div class="dem-khach">';
   if (don.loai === 'buffet') {
     html += '<div class="dong-dem"><div><strong>Người lớn</strong><span>Tính giá đầy đủ</span></div>' + taoODem('nguoiLon', soNguyen(don.nguoiLon), 1) + '</div>';
@@ -1236,7 +1247,7 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
   };
 
   // Điền sẵn từ link (nút "Đặt" ở trang tàu, ô tìm kiếm trang chủ).
-  var tauDau = timTauTheoSlug(danhSachTau, thamSo.tau);
+  var tauDau = tauChoNgay(timTauTheoSlug(danhSachTau, thamSo.tau), thamSo.ngay);
   if (tauDau) {
     don.slugTau = tauDau.slug;
     var theoLoai = hamHienThi.layThucDonTheoLoai(tauDau);
@@ -1293,7 +1304,7 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
   // Tàu đang chọn, đã áp giá đặc biệt (ngày lễ) của ngày đang chọn nếu có. don.giaRieng đi theo đơn tới email và trang xác nhận.
   // Chế độ Ms Nguyên cũng áp giá đặc biệt (nhập lại đơn Zalo đúng giá ngày đó).
   function tauHienTai() {
-    var goc = timTauTheoSlug(danhSachTau, don.slugTau);
+    var goc = tauChoNgay(timTauTheoSlug(danhSachTau, don.slugTau), don.ngay);
     don.giaRieng = goc && don.ngay ? hamLichCho.giaDacBietCuaNgay(goc, don.ngay) : {};
     return apGiaRieng(goc, chuanGiaRieng(don.giaRieng));
   }
@@ -1306,9 +1317,19 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
   var soKhachLich = 0;
   function veTomTat() {
     // Đổi ngày / đổi tàu làm đổi giá đặc biệt: vẽ lại danh sách món để khách thấy đúng giá.
-    tauHienTai();
-    var dauMoi = don.slugTau + '|' + JSON.stringify(don.giaRieng || {});
-    if (dauMoi !== dauGiaDacBiet) { var lanDau = !dauGiaDacBiet; dauGiaDacBiet = dauMoi; if (!lanDau) veMon(); }
+    var tauDangXem = tauHienTai();
+    var la2027 = !!(tauDangXem && tauDangXem.la2027);
+    var dauMoi = don.slugTau + '|' + JSON.stringify(don.giaRieng || {}) + '|' + la2027;
+    if (dauMoi !== dauGiaDacBiet) {
+      var lanDau = !dauGiaDacBiet;
+      // Đổi ngày qua lại mốc 01/01/2027: danh sách set menu khác hẳn nên bỏ suất đã chọn; hạng buffet giữ nếu vẫn còn.
+      if (!lanDau && dauGiaDacBiet.split('|').pop() !== String(la2027)) {
+        don.mon = {};
+        if (don.buffetMa && !timMon(tauDangXem, 'buffet', don.buffetMa)) don.buffetMa = '';
+      }
+      dauGiaDacBiet = dauMoi;
+      if (!lanDau) { capNhatNhomAnh(); veMon(); }
+    }
     var choMoi = soChoCuaDon(don, tauHienTai(), bangTreEm);
     var soMoi = choMoi.tong + '|' + choMoi.beMienPhi;
     if (typeof lich !== 'undefined' && lich && soMoi !== soKhachLich) { soKhachLich = soMoi; lich.ve(); boChonNgayHetCho(); }

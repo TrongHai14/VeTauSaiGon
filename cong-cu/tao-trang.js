@@ -20,7 +20,7 @@ const ICON_THE = SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="
 const TEN_MIEN = String(CAU_HINH.tenMien || '').replace(/\/+$/, '');
 // Ảnh chia sẻ link: ảnh đại diện của tàu, trang chung dùng ảnh bìa đầu tiên.
 const anhChiaSe = (slug) => (slug ? (CAU_HINH.anhTau[slug] || {}).daiDien : CAU_HINH.anhBia[0]) || '';
-const SCRIPT_CHUNG = ['tu-dien-en.js', 'ngon-ngu.js', 'cau-hinh.js', 'du-lieu-tau.js', 'du-lieu-sua.js', 'lich-cho-du-lieu.js', 'lich-cho.js', 'hien-thi.js'];
+const SCRIPT_CHUNG = ['tu-dien-en.js', 'ngon-ngu.js', 'cau-hinh.js', 'du-lieu-tau.js', 'du-lieu-sua.js', 'gia-2027.js', 'lich-cho-du-lieu.js', 'lich-cho.js', 'hien-thi.js'];
 // ?v=<mã nội dung>: file đổi thì đường dẫn đổi, trình duyệt khách tự tải bản mới (không dùng bản cũ trong bộ nhớ đệm).
 const maPhienBan = (rel) => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(GOC, rel))).digest('hex').slice(0, 8);
 const script = (tt, ds) => ds.map((s) => `  <script src="${tt}js/${s}?v=${maPhienBan('js/' + s)}"></script>`).join('\n');
@@ -523,7 +523,7 @@ ${KHOI_MO_DON}    <div class="bo-cuc-dat">
 ${footer('', true)}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-${script('', SCRIPT_CHUNG.concat(o.gia2027 ? ['gia-2027.js'] : [], ['xac-thuc.js', 'dat-cho.js', 'tao-phieu.js']))}${o.gia2027 ? "\n  <script>apDungGia2027(DANH_SACH_TAU, GIA_TRE_EM);</script>" : ''}
+${script('', SCRIPT_CHUNG.concat(['xac-thuc.js', 'dat-cho.js', 'tao-phieu.js']))}${o.gia2027 ? "\n  <script>apDungGia2027(DANH_SACH_TAU, GIA_TRE_EM);</script>" : ''}
   <script>khoiChayTrangTaoPhieu();</script>
 </body>
 </html>
@@ -602,7 +602,7 @@ ${KHOI_MO_DON}    <div class="bo-cuc-dat">
 ${footer('', true)}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-${script('', SCRIPT_CHUNG.concat(o.gia2027 ? ['gia-2027.js'] : [], ['dat-cho.js', 'tao-phieu.js']))}${o.gia2027 ? "\n  <script>apDungGia2027(DANH_SACH_TAU, GIA_TRE_EM);</script>" : ''}
+${script('', SCRIPT_CHUNG.concat(['dat-cho.js', 'tao-phieu.js']))}${o.gia2027 ? "\n  <script>apDungGia2027(DANH_SACH_TAU, GIA_TRE_EM);</script>" : ''}
   <script>khoiChayTrangTaoPhieu('chuyen-khoan');</script>
 </body>
 </html>

@@ -7,7 +7,7 @@ const { DANH_SACH_TAU, LIEN_HE, CONG_TY, GIA_TRE_EM } = require('../js/du-lieu-t
 const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
 const TT = CAU_HINH.thanhToan;
 const donBuffet = (them) => Object.assign({
-  slugTau: 'indochina-queen', ngay: '2999-12-24', loai: 'buffet', buffetMa: '0:1',
+  slugTau: 'indochina-queen', ngay: '2026-12-24', loai: 'buffet', buffetMa: '0:1',
   nguoiLon: 2, treEm50: 1, treEmMienPhi: 1, mon: {},
   hoTen: ' Vũ Thị Hiền ', soDienThoai: '0392 082 288', email: 'hien@example.com', ghiChu: '', vat: false, dongY: true,
   congTy: { ten: '', mst: '', diaChi: '', email: '' }, taiKhoan: 'caNhan', maDon: 'VT261007ABCD', ngayDat: '2026-10-07'
@@ -120,7 +120,7 @@ test('tin nhan Zalo va email gom ma don, tong tien, tai khoan, VAT', () => {
   assert.ok(tin.includes('- Mã đơn: VT261007ABCD') && tin.includes('- Tổng cộng: 1.540.000 VND') && tin.includes('MST 0312345678'));
   assert.ok(!tin.includes('xac-nhan.html'), 'khach khong nhan link tao phieu');
   const email = dc.taoDuLieuEmail(don, tau('indochina-queen'), GIA_TRE_EM, tk, 'https://x/xac-nhan.html#abc');
-  assert.strictEqual(email._subject, 'Đặt chỗ mới - Indochina Queen - 24/12/2999 - VT261007ABCD');
+  assert.strictEqual(email._subject, 'Đặt chỗ mới - Indochina Queen - 24/12/2026 - VT261007ABCD');
   assert.strictEqual(email['Tổng cộng'], '1.540.000 VND');
   assert.strictEqual(email['Link tạo phiếu sau khi kiểm tra tiền'], 'https://x/xac-nhan.html#abc');
 });
@@ -138,7 +138,7 @@ test('phieu xac nhan: trang thai, ma don, code ve, ngay dat cua khach', () => {
   const don = donBuffet();
   const html = dc.taoPhieuHtml(don, tau('indochina-queen'), CONG_TY, LIEN_HE, GIA_TRE_EM, dc.layTaiKhoan(TT, don),
     { trangThai: 'Đã thanh toán.', codeVe: 'QN-1', ngayXacNhan: new Date(2026, 11, 1) });
-  for (const s of ['Đã thanh toán.', 'VT261007ABCD', 'QN-1', 'VŨ THỊ HIỀN', '24.12.2999', '0319143429', '0948170036', '1.540.000 vnd']) {
+  for (const s of ['Đã thanh toán.', 'VT261007ABCD', 'QN-1', 'VŨ THỊ HIỀN', '24.12.2026', '0319143429', '0948170036', '1.540.000 vnd']) {
     assert.ok(html.includes(s), s);
   }
   assert.ok(html.includes('Ngày đặt <b>07</b> tháng <b>10</b>'), 'lay ngay khach dat, khong lay ngay xac nhan');

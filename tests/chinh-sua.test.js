@@ -56,7 +56,7 @@ test('apDungBanSua: doi gia / menu / anh cua dung tau; tinh tien dat cho theo gi
   global.CAU_HINH = require('../js/cau-hinh.js').CAU_HINH;
   try {
     const dc = require('../js/dat-cho.js');
-    const tt = dc.tomTatDon({ slugTau: 'indochina-queen', ngay: '2099-03-10', loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {} }, q, GIA_TRE_EM);
+    const tt = dc.tomTatDon({ slugTau: 'indochina-queen', ngay: '2026-12-10', loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {} }, q, GIA_TRE_EM);
     assert.strictEqual(tt.tong, 1200000);
   } finally { delete global.CAU_HINH; }
 });

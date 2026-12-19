@@ -13,17 +13,17 @@ const taoBanSao = () => {
 };
 const gia = (tau, loai, ten) => tau.bangGia.find((n) => n.tieuDe === loai).dong.find((d) => d.ten === ten).gia;
 
-test('tao-phieu.html giữ nguyên: thanh toán đủ chọn sẵn, không có giá 2027', () => {
+test('tao-phieu.html giữ nguyên: thanh toán đủ chọn sẵn, không ép giá 2027 (giá theo ngày đi)', () => {
   const h = doc('tao-phieu.html');
   assert.match(h, /name="kieuPhieu" value="du" checked/);
-  assert.ok(!h.includes('gia-2027.js'));
+  assert.ok(!h.includes('apDungGia2027('));
 });
 test('tao-phieu-coc.html: cọc 50% chọn sẵn, nút "Đã cọc 50%", noindex, giá hiện hành', () => {
   const h = doc('tao-phieu-coc.html');
   assert.match(h, /name="kieuPhieu" value="coc50" checked/);
   assert.match(h, /Tạo phiếu “Đã cọc 50%”/);
   assert.match(h, /noindex/);
-  assert.ok(!h.includes('gia-2027.js'));
+  assert.ok(!h.includes('apDungGia2027('));
 });
 test('tao-phieu-2027.html: nạp gia-2027.js sau dữ liệu tàu và áp trước khi chạy trang', () => {
   const h = doc('tao-phieu-2027.html');
@@ -70,7 +70,7 @@ const taoCtxCK = () => {
   vm.runInContext(doc('js/tao-phieu.js'), ctx);
   return ctx;
 };
-const donCK = { slugTau: 'indochina-queen', ngay: '2027-01-10', loai: 'buffet', buffetMa: '0:1', nguoiLon: 13, treEm50: 0, treEmMienPhi: 0, mon: {},
+const donCK = { slugTau: 'indochina-queen', ngay: '2026-12-30', loai: 'buffet', buffetMa: '0:1', nguoiLon: 13, treEm50: 0, treEmMienPhi: 0, mon: {},
   hoTen: 'Nguyen Van A', soDienThoai: '0901234567', email: '', ghiChu: '', vat: false, congTy: {}, taiKhoan: 'caNhan', maDon: 'VT261219ABCD', ngayDat: '2026-12-19', giaRieng: {}, dongThem: [] };
 const tkCK = { nganHang: 'ACB', soTaiKhoan: '123', chuTaiKhoan: 'A', anhQR: 'data:image/png;base64,x' };
 
@@ -98,7 +98,7 @@ test('danh sách chờ: đơn cọc / giá 2027 mở tiếp đúng trang', () =>
 });
 test('trang phiếu chuyển khoản: thường chọn sẵn Chuyển đủ; -coc chọn sẵn cọc; -2027 nạp giá 2027; robots chặn', () => {
   assert.match(doc('phieu-chuyen-khoan.html'), /name="kieuPhieu" value="du" checked/);
-  assert.ok(!doc('phieu-chuyen-khoan.html').includes('gia-2027.js'));
+  assert.ok(!doc('phieu-chuyen-khoan.html').includes('apDungGia2027('));
   assert.match(doc('phieu-chuyen-khoan-coc.html'), /name="kieuPhieu" value="coc50" checked/);
   assert.match(doc('phieu-chuyen-khoan-coc.html'), /khoiChayTrangTaoPhieu\('chuyen-khoan'\)/);
   const h = doc('phieu-chuyen-khoan-2027.html');

@@ -11,7 +11,7 @@ const { DANH_SACH_TAU, GIA_TRE_EM } = require('../js/du-lieu-tau.js');
 
 const doc = (rel) => fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
 const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
-const don = (them) => Object.assign({ slugTau: 'indochina-queen', ngay: '2099-03-10', loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEm50: 1, treEmMienPhi: 0, mon: {},
+const don = (them) => Object.assign({ slugTau: 'indochina-queen', ngay: '2026-12-10', loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEm50: 1, treEmMienPhi: 0, mon: {},
   hoTen: 'Khách A', soDienThoai: '0912345678', maDon: 'VT261207ABCD', taiKhoan: 'caNhan', vat: false, congTy: { ten: '', mst: '', diaChi: '', email: '' } }, them);
 
 test('gia rieng thay gia bang dung mon, tre 50% tinh theo gia rieng; bang gia goc khong bi doi', () => {

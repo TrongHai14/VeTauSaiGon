@@ -1356,3 +1356,8 @@ html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-nga
 .phieu-coc-dong.con-lai b { font-size: 18px; color: #9B3B32; }
 @media (max-width: 560px) { .chon-kieu-phieu { grid-template-columns: 1fr; } }
 .nhan-kieu-trang { display: inline-block; margin: 6px 0 0; padding: 4px 12px; border: 1px solid var(--dong); border-radius: 4px; background: var(--cam-nhat); color: var(--dong-dam); font-weight: 600; font-size: 14px; }
+/* Trang tàu Queen/Star: chọn xem bảng giá hiện tại hoặc từ 01/01/2027 */
+.chon-bang-gia { display: inline-flex; gap: 0; margin: 0 0 12px; border: 1px solid var(--vien); border-radius: var(--bo-goc); overflow: hidden; background: var(--trang); }
+.chon-bang-gia a { padding: 8px 14px; font-weight: 600; font-size: 14px; color: var(--chu-phu); text-decoration: none; }
+.chon-bang-gia a + a { border-left: 1px solid var(--vien); }
+.chon-bang-gia a[aria-current] { background: var(--xanh); color: var(--trang); }

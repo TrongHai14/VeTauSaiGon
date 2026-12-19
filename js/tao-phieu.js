@@ -290,7 +290,9 @@ function khoiChayTrangTaoPhieu(cheDo) {
   var donDaTao = null;
 
   el.tau.innerHTML = taoOptionTau(DANH_SACH_TAU, '');
-  function tauDangChon() { return timTauTheoSlug(DANH_SACH_TAU, el.tau.value); }
+  // Tàu theo ngày đi đang gõ: từ 01/01/2027 Queen/Star tự dùng giá 2027.
+  function tauDangChon() { return tauChoNgay(timTauTheoSlug(DANH_SACH_TAU, el.tau.value), el.ngay.value); }
+  var dau2027 = null;
 
   function veLoai() {
     var tau = tauDangChon();
@@ -362,6 +364,10 @@ function khoiChayTrangTaoPhieu(cheDo) {
 
   function capNhatTong() {
     var tau = tauDangChon();
+    // Ngày đi vừa đổi qua lại mốc 01/01/2027: vẽ lại ô món theo bảng giá mới.
+    var dauMoi2027 = el.tau.value + '|' + !!(tau && tau.la2027);
+    if (dau2027 !== null && dauMoi2027 !== dau2027) { dau2027 = dauMoi2027; veLoai(); return; }
+    dau2027 = dauMoi2027;
     var donTong = docDon();
     var tong = tau ? tomTatDon(donTong, tau, GIA_TRE_EM).tong : 0;
     var coLe = tau && donTong.ngay && typeof hamLichCho.giaDacBietCuaNgay === 'function' && Object.keys(hamLichCho.giaDacBietCuaNgay(tau, donTong.ngay)).length > 0;

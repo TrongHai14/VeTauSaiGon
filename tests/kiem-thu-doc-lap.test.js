@@ -15,7 +15,7 @@ const doc = (rel) => fs.readFileSync(path.join(GOC, rel), 'utf8');
 const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
 const HOM_NAY = '2026-10-10';
 const don = (them) => Object.assign({
-  slugTau: 'indochina-queen', ngay: '2999-01-01', loai: 'buffet', buffetMa: '0:1', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {},
+  slugTau: 'indochina-queen', ngay: '2026-12-31', loai: 'buffet', buffetMa: '0:1', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {},
   hoTen: 'Nguyễn Văn A', soDienThoai: '0948170036', email: 'a@b.vn', ghiChu: '', vat: false, dongY: true,
   congTy: { ten: '', mst: '', diaChi: '', email: '' }, taiKhoan: 'caNhan', maDon: 'VT261010ABCD', ngayDat: '2026-10-10'
 }, them);

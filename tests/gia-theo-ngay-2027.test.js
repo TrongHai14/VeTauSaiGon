@@ -1,0 +1,54 @@
+// Từ 01/01/2027 Queen/Star tự dùng giá, menu, ảnh, chính sách 2027 theo NGÀY ĐI; trước đó giữ giá cũ.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+global.CAU_HINH = require('../js/cau-hinh.js').CAU_HINH;
+const dc = require('../js/dat-cho.js');
+const ht = require('../js/hien-thi.js');
+const g = require('../js/gia-2027.js');
+const { DANH_SACH_TAU, GIA_TRE_EM } = require('../js/du-lieu-tau.js');
+const tau = (s) => DANH_SACH_TAU.find((t) => t.slug === s);
+const don = (them) => Object.assign({ slugTau: 'indochina-queen', ngay: '2026-12-31', loai: 'buffet', buffetMa: '0:1', nguoiLon: 13, treEm50: 0, treEmMienPhi: 0, mon: {} }, them);
+
+test('Queen buffet Tầng 2 × 13: 31/12/2026 giá cũ 8.008.000, 01/01/2027 giá mới 8.580.000', () => {
+  assert.strictEqual(dc.tomTatDon(don(), tau('indochina-queen'), GIA_TRE_EM).tong, 8008000);
+  assert.strictEqual(dc.tomTatDon(don({ ngay: '2027-01-01' }), tau('indochina-queen'), GIA_TRE_EM).tong, 8580000);
+});
+test('Star 2027: Tầng 1 660.000, Tầng 2 770.000; tàu khác không đổi', () => {
+  assert.strictEqual(dc.tomTatDon(don({ slugTau: 'indochina-star', ngay: '2027-03-01', buffetMa: '0:0', nguoiLon: 1 }), tau('indochina-star'), GIA_TRE_EM).tong, 660000);
+  assert.strictEqual(dc.tomTatDon(don({ slugTau: 'indochina-star', ngay: '2027-03-01', buffetMa: '0:1', nguoiLon: 1 }), tau('indochina-star'), GIA_TRE_EM).tong, 770000);
+  const bn = tau('ben-nghe');
+  assert.strictEqual(g.tauTheoNgay(bn, '2027-03-01'), bn);
+});
+test('Queen set menu 2027: Queen 1–5, phụ thu 1 khách 100.000, cả đoàn 1 loại set', () => {
+  const q27 = g.tauTheoNgay(tau('indochina-queen'), '2027-01-05');
+  const ten = ht.layThucDonTheoLoai(q27).setMenu[0].dong.map((d) => d.ten);
+  assert.deepStrictEqual(ten.slice(0, 5), ['Queen 1', 'Queen 2', 'Queen 3', 'Queen 4', 'Queen 5']);
+  const mot = dc.tomTatDon(don({ ngay: '2027-01-05', loai: 'setMenu', mon: { '1:0': 1 } }), tau('indochina-queen'), GIA_TRE_EM);
+  assert.strictEqual(mot.tong, 650000 + 100000);
+  const loi = dc.kiemTraBuoc1(don({ ngay: '2027-01-05', loai: 'setMenu', mon: { '1:0': 2, '1:1': 2 } }), DANH_SACH_TAU, '2026-12-19').loi;
+  assert.ok(loi.mon && /01 loại set menu/.test(loi.mon));
+  // Cùng mã món ngày 2026 vẫn là set INDO cũ.
+  assert.strictEqual(dc.tomTatDon(don({ loai: 'setMenu', mon: { '1:0': 2 } }), tau('indochina-queen'), GIA_TRE_EM).tong, 723600 * 2);
+});
+test('ảnh menu 2027 và quy định set menu Queen 2027 đi theo tàu 2027; dữ liệu gốc không bị sửa', () => {
+  const q = tau('indochina-queen');
+  const q27 = g.tauTheoNgay(q, '2027-01-01');
+  assert.strictEqual(ht.layAnhMon(q27, 'Buffet', 'Tầng 1')[0].src, 'anh/indochina-queen/menu/buffet-2027.jpg');
+  assert.strictEqual(ht.layAnhMon(q27, 'Set menu', 'Queen 3')[0].src, 'anh/indochina-queen/menu/set-queen-3.jpg');
+  assert.ok(ht.layAnhMon(q, 'Buffet', 'Tầng 1')[0].src.indexOf('buffet-2027') === -1);
+  assert.strictEqual(q27.chinhSachThem[0].id, 'set-menu-queen');
+  assert.strictEqual(q.bangGia[0].dong[1].gia, 616000);
+  assert.strictEqual(g.tauTheoNgay(q, '2027-02-02'), q27, 'dùng lại bản đã tạo');
+  for (const f of ['anh/indochina-queen/menu/buffet-2027.jpg', 'anh/indochina-star/menu/buffet-2027.jpg', 'anh/indochina-queen/menu/set-queen-5.jpg']) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
+  }
+});
+test('mọi trang nạp gia-2027.js trước hien-thi.js / dat-cho.js', () => {
+  for (const f of ['index.html', 'dat-cho.html', 'xac-nhan.html', 'don-cua-toi.html', 'tao-phieu.html', 'phieu-chuyen-khoan.html', 'tau/indochina-queen.html']) {
+    const h = fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+    const i = h.indexOf('gia-2027.js');
+    assert.ok(i > 0 && i < h.indexOf('hien-thi.js'), f);
+  }
+});

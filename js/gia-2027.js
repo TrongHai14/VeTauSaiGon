@@ -62,20 +62,113 @@ var GIA_2027 = {
   }
 };
 
-// Đè bảng giá 2027 lên dữ liệu tàu (sửa tại chỗ). Tàu không có trong GIA_2027 giữ nguyên.
+// Ảnh menu 2027 (đè CAU_HINH.anhThucDon của tàu khi dùng giá 2027).
+var ANH_THUC_DON_2027 = {
+  'indochina-queen': {
+    'Buffet': {
+      'Tầng 1': ['anh/indochina-queen/menu/buffet-2027.jpg'],
+      'Tầng 2': ['anh/indochina-queen/menu/buffet-2027.jpg'],
+      'Tầng 3': ['anh/indochina-queen/menu/buffet-2027.jpg']
+    },
+    'Set menu': {
+      'Queen 1': ['anh/indochina-queen/menu/set-queen-1.jpg'],
+      'Queen 2': ['anh/indochina-queen/menu/set-queen-2.jpg'],
+      'Queen 3': ['anh/indochina-queen/menu/set-queen-3.jpg'],
+      'Queen 4': ['anh/indochina-queen/menu/set-queen-4.jpg'],
+      'Queen 5': ['anh/indochina-queen/menu/set-queen-5.jpg'],
+      'Queen 1 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-1.jpg'],
+      'Queen 2 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-2.jpg'],
+      'Queen 3 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-3.jpg'],
+      'Queen 4 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-4.jpg'],
+      'Queen 5 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-queen/menu/set-queen-5.jpg']
+    }
+  },
+  'indochina-star': {
+    'Buffet': {
+      'Tầng 1': ['anh/indochina-star/menu/buffet-2027.jpg'],
+      'Tầng 2': ['anh/indochina-star/menu/buffet-2027.jpg']
+    }
+  }
+};
+
+// Quy định set menu Queen 2027 (ảnh "Quy định áp dụng set menu"), hiện ở mục Điều kiện vé khi xem giá 2027.
+var CHINH_SACH_SET_QUEEN_2027 = {
+  id: 'set-menu-queen', tieuDe: 'Quy định set menu, điều kiện đặt bàn & phụ thu (từ 01/01/2027)', chiApDung: ['indochina-queen'],
+  nhom: [
+    { tieuDe: 'Món lẩu', dong: [
+      'Các set menu có món lẩu chỉ áp dụng cho nhóm từ 04 khách trở lên.',
+      'Nhóm dưới 04 khách: món lẩu được thay bằng một trong các món mì xào hải sản, mì xào bò hoặc cơm chiên hải sản.',
+      'Khách muốn giữ nguyên món lẩu: phụ thu 45.000 VND/khách (ghi ở ô Ghi chú, Ms Nguyên sẽ báo lại).'
+    ] },
+    { tieuDe: 'Giá trẻ em (set menu)', dong: [
+      'Dưới 05 tuổi: miễn phí vé lên tàu.',
+      'Từ 05 đến 09 tuổi: 70% giá người lớn.',
+      'Từ 10 tuổi trở lên: 100% giá người lớn.',
+      'Vé và suất ăn trẻ em (nếu có) phải được đăng ký và thanh toán cùng lúc xác nhận đặt dịch vụ.'
+    ] },
+    { tieuDe: 'Đặt set menu cho 01 khách', dong: [
+      'Đặt set menu cho 01 khách: phụ thu 100.000 VND/suất (web tự cộng vào tổng tiền).',
+      'Các món phục vụ nguyên con sẽ được nhà hàng đổi thành phi lê cá cho phù hợp khẩu phần.'
+    ] },
+    { tieuDe: 'Chọn set menu theo đoàn', dong: [
+      'Mỗi đoàn vui lòng chọn thống nhất 01 loại set menu cho toàn bộ thành viên, để bảo đảm chất lượng món ăn và thời gian phục vụ.',
+      'Quý khách vui lòng xác nhận số khách, số trẻ em và loại set menu trước khi đặt để nhà hàng chuẩn bị chu đáo.'
+    ] }
+  ]
+};
+
+// Ngày đi có dùng giá 2027 không (YYYY-MM-DD so sánh chuỗi).
+function laNgayGia2027(ngay) {
+  return typeof ngay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ngay) && ngay >= NGAY_AP_DUNG_GIA_2027;
+}
+
+// Gắn dữ liệu 2027 vào 1 tàu (sửa tại chỗ). Tàu không có trong GIA_2027 giữ nguyên.
+function datGia2027(tau) {
+  var moi = tau && GIA_2027[tau.slug];
+  if (!moi || tau.la2027) return tau;
+  tau.bangGia = JSON.parse(JSON.stringify(moi.bangGia));
+  tau.phuThuSetMotKhach = moi.phuThuSetMotKhach || 0;
+  tau.motLoaiSetMoiDoan = !!moi.motLoaiSetMoiDoan;
+  if (moi.chinhSachTreEm) tau.chinhSachTreEm = moi.chinhSachTreEm.slice();
+  if (moi.giaTreEm) tau.giaTreEm = JSON.parse(JSON.stringify(moi.giaTreEm));
+  if (ANH_THUC_DON_2027[tau.slug]) tau.anhThucDon = ANH_THUC_DON_2027[tau.slug];
+  if (tau.slug === 'indochina-queen') tau.chinhSachThem = [CHINH_SACH_SET_QUEEN_2027];
+  tau.la2027 = true;
+  return tau;
+}
+
+// Tàu dùng cho một ngày đi: từ 01/01/2027 (Queen, Star) trả bản sao có giá/menu/ảnh/chính sách 2027; trước đó trả đúng tàu cũ.
+var BO_NHO_TAU_2027 = {};
+function tauTheoNgay(tau, ngay) {
+  if (!tau || tau.la2027 || !GIA_2027[tau.slug] || !laNgayGia2027(ngay)) return tau;
+  var nho = BO_NHO_TAU_2027[tau.slug];
+  if (nho && nho.goc === tau) return nho.ban;
+  var ban = {};
+  for (var k in tau) if (Object.prototype.hasOwnProperty.call(tau, k)) ban[k] = tau[k];
+  datGia2027(ban);
+  BO_NHO_TAU_2027[tau.slug] = { goc: tau, ban: ban };
+  return ban;
+}
+
+// Đè giá 2027 lên toàn bộ dữ liệu (sửa tại chỗ): trang nội bộ giá 2027, và cả web từ 01/01/2027.
 function apDungGia2027(dsTau, giaTreEm) {
   for (var i = 0; i < dsTau.length; i++) {
     var moi = GIA_2027[dsTau[i].slug];
     if (!moi) continue;
-    var tau = dsTau[i];
-    tau.bangGia = JSON.parse(JSON.stringify(moi.bangGia));
-    if (moi.phuThuSetMotKhach) tau.phuThuSetMotKhach = moi.phuThuSetMotKhach;
-    if (moi.motLoaiSetMoiDoan) tau.motLoaiSetMoiDoan = true;
-    if (moi.chinhSachTreEm) tau.chinhSachTreEm = moi.chinhSachTreEm.slice();
-    if (moi.giaTreEm && giaTreEm) giaTreEm[tau.slug] = JSON.parse(JSON.stringify(moi.giaTreEm));
+    datGia2027(dsTau[i]);
+    if (moi.giaTreEm && giaTreEm) giaTreEm[dsTau[i].slug] = JSON.parse(JSON.stringify(moi.giaTreEm));
   }
   if (typeof window !== 'undefined') window.DANG_DUNG_GIA_2027 = true;
   return dsTau;
 }
 
-if (typeof module !== 'undefined') module.exports = { GIA_2027, NGAY_AP_DUNG_GIA_2027, apDungGia2027 };
+// Từ 01/01/2027 (giờ Việt Nam) cả web tự dùng giá 2027: không cần sửa lại dữ liệu.
+(function () {
+  if (typeof window === 'undefined' || typeof DANH_SACH_TAU === 'undefined') return;
+  var vn = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  if (laNgayGia2027(vn)) apDungGia2027(DANH_SACH_TAU, typeof GIA_TRE_EM !== 'undefined' ? GIA_TRE_EM : null);
+})();
+
+if (typeof module !== 'undefined') {
+  module.exports = { GIA_2027, NGAY_AP_DUNG_GIA_2027, ANH_THUC_DON_2027, CHINH_SACH_SET_QUEEN_2027, apDungGia2027, tauTheoNgay, laNgayGia2027, datGia2027 };
+}

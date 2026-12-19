@@ -87,7 +87,8 @@ var TEN_LOAI = { buffet: 'Buffet', setMenu: 'Set menu' };
 // Ảnh menu của từng món, lấy từ CAU_HINH.anhThucDon[slug][tiêu đề bảng][tên món] (js/cau-hinh.js).
 function layAnhMon(tau, tieuDeBang, tenMon) {
   var cauHinh = typeof CAU_HINH !== 'undefined' ? CAU_HINH : null;
-  var theoTau = cauHinh && cauHinh.anhThucDon && cauHinh.anhThucDon[tau.slug];
+  // Tàu dùng giá 2027 có bộ ảnh menu riêng (js/gia-2027.js).
+  var theoTau = (tau && tau.anhThucDon) || (cauHinh && cauHinh.anhThucDon && cauHinh.anhThucDon[tau.slug]);
   var theoBang = theoTau && theoTau[tieuDeBang];
   var ds = theoBang && theoBang[tenMon];
   var ketQua = [];
@@ -322,7 +323,7 @@ function taoDongMon(tau, dong, loai, an, tienTo) {
     (dong.tenPhu ? '<span class="ten-phu">' + escapeHtml(dong.tenPhu) + '</span>' : '') +
     '<button type="button" class="nut-xem-menu" data-mo-anh="mon:' + dong.ma + '" data-i="0">' + icon('anh') + 'Xem menu</button></div>' +
     '<div class="gia"><strong>' + escapeHtml(dinhDangGia(dong.gia)) + '</strong><small>/ khách</small></div>' +
-    '<a class="nut nut-nho" href="' + escapeHtml(taoLinkDatCho(tienTo, tau.slug, dong.ma, loai)) + '">Đặt</a></div>';
+    '<a class="nut nut-nho" href="' + escapeHtml(taoLinkDatCho(tienTo, tau.slug, tau.xemTruoc2027 ? null : dong.ma, loai)) + '">Đặt</a></div>';
 }
 
 // Lời nhắn khi tàu không có (hoặc chưa có danh sách) một loại thực đơn.
@@ -536,9 +537,9 @@ function taoTrangTau(tau, lienHe, tienTo) {
     ['giai-tri', 'Giải trí', tau.giaiTri && tau.giaiTri.length > 0
       ? taoMuc('giai-tri', 'nhac', 'Dịch vụ giải trí', taoDanhSachDau(tau.giaiTri)) : ''],
     ['dieu-kien', 'Điều kiện vé', taoMuc('dieu-kien', 'khien', 'Điều kiện vé &amp; chính sách',
-      taoKhoiChinhSach(CHINH_SACH_CHUNG.filter(function (m) {
+      taoKhoiChinhSach((tau.chinhSachThem || []).concat(CHINH_SACH_CHUNG.filter(function (m) {
         return m.id !== 'tre-em-chung' && (!m.chiApDung || m.chiApDung.indexOf(tau.slug) !== -1);
-      }), false) +
+      })), false) +
       '<p class="ghi-chu">Xem đầy đủ tại <a href="' + escapeHtml(tienTo + 'chinh-sach.html') + '">Chính sách &amp; điều kiện vé</a>.</p>')]
   ];
   var tab = '';
@@ -965,7 +966,23 @@ function khoiChayTrangTau() {
     return;
   }
   if (!khung) return;
+  // Queen/Star có bảng giá 2027 mà chưa tới 01/01/2027: cho khách xem trước giá từ 01/01/2027 (?gia=2027).
+  var coGia2027 = typeof tauTheoNgay === 'function' && !tau.la2027 && tauTheoNgay(tau, NGAY_AP_DUNG_GIA_2027) !== tau;
+  var xem2027 = coGia2027 && /[?&]gia=2027\b/.test(location.search);
+  if (xem2027) {
+    var ban2027 = tauTheoNgay(tau, NGAY_AP_DUNG_GIA_2027);
+    tau = {};
+    for (var kb in ban2027) if (Object.prototype.hasOwnProperty.call(ban2027, kb)) tau[kb] = ban2027[kb];
+    tau.xemTruoc2027 = true;
+  }
   khung.innerHTML = taoTrangTau(tau, LIEN_HE, '../');
+  if (coGia2027) {
+    var dauMuc = khung.querySelector('#thuc-don h2');
+    if (dauMuc) dauMuc.insertAdjacentHTML('afterend', '<div class="chon-bang-gia" role="group" aria-label="Bảng giá">' +
+      '<a href="' + escapeHtml(location.pathname) + '#thuc-don"' + (xem2027 ? '' : ' aria-current="true"') + '>Giá đến 31/12/2026</a>' +
+      '<a href="' + escapeHtml(location.pathname) + '?gia=2027#thuc-don"' + (xem2027 ? ' aria-current="true"' : '') + '>Giá từ 01/01/2027</a></div>' +
+      (xem2027 ? '<p class="ghi-chu">Bảng giá, thực đơn và quy định áp dụng cho ngày đi từ 01/01/2027. Khi đặt, chọn ngày từ 01/01/2027 thì web tự tính theo giá này.</p>' : ''));
+  }
   var lichTau = null;
   try {
     if (typeof ganLichCho === 'function') {
