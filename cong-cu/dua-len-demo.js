@@ -79,7 +79,7 @@ if (require.main === module) {
   if (process.argv.includes('--khong-day')) {
     console.log('Đã dựng bản demo ở: ' + thuMuc);
   } else {
-    dayLenDemo(thuMuc);
+    try { dayLenDemo(thuMuc); } finally { fs.rmSync(thuMuc, { recursive: true, force: true }); } // không để lại bản dựng ~150 MB trong thư mục Temp
     console.log('Đã đẩy lên trang demo: https://tronghai14.github.io/VeTauSaiGon-demo/');
   }
 }
