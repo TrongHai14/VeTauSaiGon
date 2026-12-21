@@ -244,7 +244,7 @@ ${footer('')}
 ${script('', SCRIPT_CHUNG)}
   <script>khoiChayTrangChu();</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-${script('', ['hieu-ung.js'])}
+${script('', ['hieu-ung.js', 'chuyen-canh.js'])}
 </body>
 </html>
 `);
@@ -749,7 +749,7 @@ ${footer('../')}
 ${script('../', SCRIPT_CHUNG)}
   <script>khoiChayTrangTau();</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-${script('../', ['hieu-ung.js'])}
+${script('../', ['hieu-ung.js', 'chuyen-canh.js'])}
 </body>
 </html>
 `);

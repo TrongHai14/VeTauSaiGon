@@ -7,7 +7,7 @@
   try {
     if (document.querySelector && document.querySelector('.hero-toan-man')) {
       gsap.from('.hero-toan-man .nhan-hero, .hero-toan-man h1, .hero-toan-man p, .hero-toan-man .nut-hero', {
-        y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.15, ease: 'power2.out', clearProps: 'all'
+        y: 36, autoAlpha: 0, duration: 1.1, stagger: 0.14, delay: 0.15, ease: 'expo.out', clearProps: 'all'
       });
     }
   } catch (loi) { return; }
@@ -22,11 +22,11 @@
       try {
         // Tắt transition CSS của thẻ trong lúc chạy để GSAP không bị giật.
         muc.target.style.transition = 'none';
-        gsap.from(muc.target, { y: 24, autoAlpha: 0, duration: 0.6, delay: thuTu * 0.08, ease: 'power2.out', clearProps: 'all', onComplete: function () { muc.target.style.transition = ''; } });
+        gsap.from(muc.target, { y: 32, autoAlpha: 0, duration: 0.9, delay: thuTu * 0.12, ease: 'power3.out', clearProps: 'all', onComplete: function () { muc.target.style.transition = ''; } });
       } catch (loi) { /* khối vẫn hiện bình thường */ }
       thuTu++;
     });
   }, { rootMargin: '0px 0px -40px 0px' });
-  var khoi = document.querySelectorAll('.the-tau, .muc');
+  var khoi = document.querySelectorAll('.the-tau, .muc, .khoi-dau');
   for (var i = 0; i < khoi.length; i++) theoDoi.observe(khoi[i]);
 })();
