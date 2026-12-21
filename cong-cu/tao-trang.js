@@ -531,10 +531,10 @@ ${script('', SCRIPT_CHUNG.concat(['xac-thuc.js', 'dat-cho.js', 'tao-phieu.js']))
 
 // Trang phiếu thường (giữ nguyên) và 2 trang phiếu riêng cho đỡ rối (nội bộ, không có liên kết từ trang khách):
 //   tao-phieu-coc.html  → chọn sẵn kiểu phiếu "Cọc 50%"
-//   tao-phieu-2027.html → bảng giá Queen/Star năm 2027 (js/gia-2027.js), vẫn chọn được Thanh toán đủ / Cọc 50%
+//   tao-phieu-2027.html → bảng giá Queen/Star/Elite năm 2027 (js/gia-2027.js), vẫn chọn được Thanh toán đủ / Cọc 50%
 trangTaoPhieu({ file: 'tao-phieu.html', h1: 'Tạo phiếu cho khách nhắn riêng' });
 trangTaoPhieu({ file: 'tao-phieu-coc.html', h1: 'Tạo phiếu cọc 50%', nhan: 'Phiếu cọc 50% · giá theo ngày đi', coc: true });
-trangTaoPhieu({ file: 'tao-phieu-2027.html', h1: 'Tạo phiếu giá 2027', nhan: 'Bảng giá 2027 (Indochina Queen, Indochina Star) · áp dụng cho ngày đi từ 01/01/2027', gia2027: true });
+trangTaoPhieu({ file: 'tao-phieu-2027.html', h1: 'Tạo phiếu giá 2027', nhan: 'Bảng giá 2027 (Indochina Queen, Indochina Star, Elite of Saigon) · áp dụng cho ngày đi từ 01/01/2027', gia2027: true });
 
 // ---------- phieu-chuyen-khoan.html (phiếu nhắn riêng cho khách kiểm tra rồi chuyển khoản; không có liên kết từ trang khách) ----------
 const trangPhieuChuyenKhoan = (o) => ghi(o.file, `${dau('', { tieuDe: o.h1 + ' | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ tạo phiếu thông tin đặt vé và chuyển khoản.', anh: '', url: TEN_MIEN + '/' + o.file, anChiMuc: true })}
@@ -610,10 +610,10 @@ ${script('', SCRIPT_CHUNG.concat(['dat-cho.js', 'tao-phieu.js']))}${o.gia2027 ? 
 
 // Phiếu chuyển khoản thường (giữ nguyên) và 2 trang riêng (nội bộ, không có liên kết từ trang khách):
 //   phieu-chuyen-khoan-coc.html  → chọn sẵn "Cọc 50%" (QR thu tiền cọc)
-//   phieu-chuyen-khoan-2027.html → bảng giá Queen/Star năm 2027 (js/gia-2027.js)
+//   phieu-chuyen-khoan-2027.html → bảng giá Queen/Star/Elite năm 2027 (js/gia-2027.js)
 trangPhieuChuyenKhoan({ file: 'phieu-chuyen-khoan.html', h1: 'Phiếu chuyển khoản cho khách nhắn riêng' });
 trangPhieuChuyenKhoan({ file: 'phieu-chuyen-khoan-coc.html', h1: 'Phiếu chuyển khoản cọc 50%', nhan: 'QR thu tiền cọc 50% · giá theo ngày đi', coc: true });
-trangPhieuChuyenKhoan({ file: 'phieu-chuyen-khoan-2027.html', h1: 'Phiếu chuyển khoản giá 2027', nhan: 'Bảng giá 2027 (Indochina Queen, Indochina Star) · áp dụng cho ngày đi từ 01/01/2027', gia2027: true });
+trangPhieuChuyenKhoan({ file: 'phieu-chuyen-khoan-2027.html', h1: 'Phiếu chuyển khoản giá 2027', nhan: 'Bảng giá 2027 (Indochina Queen, Indochina Star, Elite of Saigon) · áp dụng cho ngày đi từ 01/01/2027', gia2027: true });
 
 // ---------- chinh-sua.html (nội bộ, dùng trên BẢN DEMO: tự sửa giá, menu, chính sách, ảnh menu; lưu vào Google Sheet) ----------
 ghi('chinh-sua.html', `${dau('', { tieuDe: 'Chỉnh sửa giá, menu, chính sách | Vé Tàu Sài Gòn', moTa: 'Trang nội bộ chỉnh sửa trên bản demo.', anh: '', url: TEN_MIEN + '/chinh-sua.html', anChiMuc: true })}

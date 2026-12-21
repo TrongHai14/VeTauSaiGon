@@ -101,7 +101,7 @@ function soVnd(so) {
 }
 
 // Chính sách ô đếm trẻ em của tàu cho loại dịch vụ; null nếu không có.
-// Tàu theo ngày đi: từ 01/01/2027 Queen/Star dùng giá, menu, ảnh, chính sách 2027 (js/gia-2027.js).
+// Tàu theo ngày đi: từ 01/01/2027 Queen/Star/Elite dùng giá, menu, ảnh, chính sách 2027 (js/gia-2027.js).
 function tauChoNgay(tau, ngay) {
   var ham = typeof tauTheoNgay === 'function' ? tauTheoNgay
     : (typeof module !== 'undefined' && typeof require === 'function' ? require('./gia-2027.js').tauTheoNgay : null);

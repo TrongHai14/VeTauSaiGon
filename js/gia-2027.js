@@ -1,5 +1,5 @@
-// Bảng giá năm 2027 của Indochina Queen và Indochina Star (giá công bố, đã gồm VAT).
-// Queen/Star: ngày đi từ 01/01/2027 tự dùng bảng dưới (tauTheoNgay), cả trang khách lẫn phiếu nhắn riêng; trang -2027 ép dùng luôn.
+// Bảng giá năm 2027 của Indochina Queen, Indochina Star và Elite of Saigon (giá công bố, đã gồm VAT).
+// Ngày đi từ 01/01/2027 tự dùng bảng dưới (tauTheoNgay), cả trang khách lẫn phiếu nhắn riêng; trang -2027 ép dùng luôn.
 // Nguồn: dữ liệu 2027 đã soạn ngày 07/12/2026 (commit 60f3cf4, trả lại giá cũ ở 23e6c53) – xem tai-lieu/giai-dap.md mục 9.
 var NGAY_AP_DUNG_GIA_2027 = '2027-01-01';
 
@@ -75,6 +75,43 @@ var GIA_2027 = {
         ]
       }
     ]
+  },
+  'elite-of-saigon': {
+    // Bảng giá 2027 Elite of Saigon (Ferb gửi 21/12/2026, giá công bố). Phụ thu set menu tầng 3 giữ như 2026.
+    bangGia: [
+      {
+        tieuDe: 'Buffet – Tầng 1',
+        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
+        dong: [{ ten: 'Buffet', tenPhu: null, gia: 2419000 }]
+      },
+      {
+        tieuDe: 'Set menu – Tầng 2',
+        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
+        dong: [
+          { ten: 'Menu Âu', tenPhu: null, gia: 2779000 },
+          { ten: 'Menu Á', tenPhu: null, gia: 2529000 },
+          { ten: 'Menu Việt', tenPhu: null, gia: 2529000 },
+          { ten: 'Menu Ấn', tenPhu: null, gia: 2529000 },
+          { ten: 'Menu Chay', tenPhu: 'Việt/Ấn chay', gia: 2169000 },
+          { ten: 'Menu Trẻ em', tenPhu: null, gia: 1929000 }
+        ]
+      },
+      {
+        tieuDe: 'Set chill – Tầng 3 (sân thượng)',
+        ghiChu: 'Elite Saigon Chill, giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Gồm: 2 lon bia Heineken 300ml (đổi được sang nước khác giá tương đương); nho, ô liu, táo; bánh mì, thịt nguội, phô mai dây, xúc xích, salami; bánh quy, hạt điều, nho khô, hạnh nhân. Phụ thu lễ, Tết như buffet và set menu.',
+        dong: [{ ten: 'Elite Saigon Chill', tenPhu: null, gia: 1089000 }]
+      },
+      {
+        tieuDe: 'Phụ thu dùng set menu trên tầng 3',
+        ghiChu: 'Dành cho khách muốn dùng set menu trên tầng 3 thay vì tầng 2. Phụ thu tính theo mỗi khách.',
+        dong: [
+          { ten: 'Thứ 2 – Thứ 4', tenPhu: 'Không tặng set chill', gia: 490000 },
+          { ten: 'Thứ 5 – Chủ nhật', tenPhu: 'Tặng set chill', gia: 988000 }
+        ]
+      }
+    ],
+    // Ảnh menu: giữ ảnh hiện có, thêm ảnh set chill 2027.
+    anhThem: { 'Set chill – Tầng 3 (sân thượng)': { 'Elite Saigon Chill': ['anh/elite-of-saigon/menu/set-chill-2027.png'] } }
   }
 };
 
@@ -150,12 +187,18 @@ function datGia2027(tau) {
   if (moi.gioChay) tau.gioChay = JSON.parse(JSON.stringify(moi.gioChay));
   if (moi.giaTreEm) tau.giaTreEm = JSON.parse(JSON.stringify(moi.giaTreEm));
   if (ANH_THUC_DON_2027[tau.slug]) tau.anhThucDon = ANH_THUC_DON_2027[tau.slug];
+  if (moi.anhThem) {
+    var cauHinhAnh = typeof CAU_HINH !== 'undefined' && CAU_HINH.anhThucDon ? CAU_HINH.anhThucDon[tau.slug] : null;
+    var gop = {};
+    [tau.anhThucDon || cauHinhAnh || {}, moi.anhThem].forEach(function (nguon) { for (var k in nguon) if (Object.prototype.hasOwnProperty.call(nguon, k)) gop[k] = nguon[k]; });
+    tau.anhThucDon = gop;
+  }
   if (tau.slug === 'indochina-queen') tau.chinhSachThem = [CHINH_SACH_SET_QUEEN_2027];
   tau.la2027 = true;
   return tau;
 }
 
-// Tàu dùng cho một ngày đi: từ 01/01/2027 (Queen, Star) trả bản sao có giá/menu/ảnh/chính sách 2027; trước đó trả đúng tàu cũ.
+// Tàu dùng cho một ngày đi: từ 01/01/2027 (Queen, Star, Elite) trả bản sao có giá/menu/ảnh/chính sách 2027; trước đó trả đúng tàu cũ.
 var BO_NHO_TAU_2027 = {};
 function tauTheoNgay(tau, ngay) {
   if (!tau || tau.la2027 || !GIA_2027[tau.slug] || !laNgayGia2027(ngay)) return tau;

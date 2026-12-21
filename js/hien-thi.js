@@ -966,7 +966,7 @@ function khoiChayTrangTau() {
     return;
   }
   if (!khung) return;
-  // Queen/Star có bảng giá 2027 mà chưa tới 01/01/2027: cho khách xem trước giá từ 01/01/2027 (?gia=2027).
+  // Tàu có bảng giá 2027 mà chưa tới 01/01/2027: cho khách xem trước giá từ 01/01/2027 (?gia=2027).
   var coGia2027 = typeof tauTheoNgay === 'function' && !tau.la2027 && tauTheoNgay(tau, NGAY_AP_DUNG_GIA_2027) !== tau;
   var xem2027 = coGia2027 && /[?&]gia=2027\b/.test(location.search);
   if (xem2027) {

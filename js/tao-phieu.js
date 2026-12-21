@@ -290,7 +290,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
   var donDaTao = null;
 
   el.tau.innerHTML = taoOptionTau(DANH_SACH_TAU, '');
-  // Tàu theo ngày đi đang gõ: từ 01/01/2027 Queen/Star tự dùng giá 2027.
+  // Tàu theo ngày đi đang gõ: từ 01/01/2027 Queen/Star/Elite tự dùng giá 2027.
   function tauDangChon() { return tauChoNgay(timTauTheoSlug(DANH_SACH_TAU, el.tau.value), el.ngay.value); }
   var dau2027 = null;
 
