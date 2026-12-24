@@ -1387,3 +1387,19 @@ html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-nga
 .mtc-luoi ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .mtc-phu-thu { font-weight: 600; font-size: 12.5px; color: var(--dong-dam, #8a6a3a); }
 @media (max-width: 480px) { .tcm { padding: 10px; } .tcm-mon .dem-so { width: 108px; } }
+
+/* Gói đồ uống free-flow trong form đặt */
+.goi-do-uong { margin-top: 14px; padding: 14px; border: 1px solid var(--vien); border-radius: 4px; }
+.goi-do-uong.dang-chon { border-color: var(--chu); background: var(--trang); box-shadow: inset 2px 0 0 var(--dong); }
+.goi-do-uong .o-nhap { display: block; margin: 8px 0 4px; }
+.goi-do-uong .o-nhap span { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+.goi-do-uong select { width: 100%; }
+
+/* Chi tiết đơn luôn thấy: cột phải dính khi cuộn (máy tính), thanh dưới mở được danh sách (điện thoại) */
+@media (min-width: 981px) { .cot-tom-tat { max-height: calc(100vh - 100px); overflow-y: auto; } }
+.thanh-lien-he.mo-chi-tiet, .thanh-lien-he:has(.thanh-chi-tiet) { flex-direction: column; align-items: stretch; }
+.thanh-hang { display: flex; align-items: center; gap: 8px; width: 100%; }
+.thanh-hang .nut { flex: none; padding-left: 14px; padding-right: 14px; }
+.thanh-hang .nut-phu-thanh { background: transparent; color: var(--chu); border: 1px solid var(--chu); }
+.thanh-chi-tiet { max-height: 46vh; overflow-y: auto; padding: 4px 2px 10px; border-bottom: 1px dotted #CDBFA6; margin-bottom: 8px; }
+.thanh-chi-tiet .tt-dong { margin: 0; }

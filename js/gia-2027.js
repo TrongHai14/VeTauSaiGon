@@ -135,8 +135,8 @@ var GIA_2027 = {
         dong: [{ ten: 'Măng tây luộc, cà rốt baby luộc, nụ bí luộc, bông cải xanh baby luộc hoặc hạt điều nướng', tenPhu: null, gia: 149000 }]
       },
       {
-        tieuDe: 'Gói đồ uống không giới hạn (free-flow)', chiXem: true, donVi: 'khách',
-        ghiChu: 'Essential: bia Tiger, Saigon Special, nước ngọt, nước ép đóng hộp. Premium: thêm vang Accomplice Chardonnay/Shiraz. Signature: thêm gin, vodka, whiskey. Chưa chọn được khi đặt online: ghi ở ô Ghi chú, Ms Nguyên sẽ báo lại.',
+        tieuDe: 'Gói đồ uống không giới hạn (free-flow)', chiXem: true, goiDoUong: true, donVi: 'khách',
+        ghiChu: 'Essential: bia Tiger, Saigon Special, nước ngọt, nước ép đóng hộp. Premium: thêm vang Accomplice Chardonnay/Shiraz. Signature: thêm gin, vodka, whiskey. Chọn gói và số khách dùng gói ngay khi đặt (set menu), web tự cộng vào tổng tiền.',
         dong: [
           { ten: 'Essential – 2 giờ', tenPhu: null, gia: 400000 },
           { ten: 'Essential – 3 giờ', tenPhu: null, gia: 650000 },
@@ -241,8 +241,8 @@ var GIA_2027 = {
         ]
       },
       {
-        tieuDe: 'Gói đồ uống không giới hạn (free-flow)', chiXem: true, donVi: 'khách',
-        ghiChu: 'Cùng nội dung gói như Saigon Princess: Essential (bia, nước ngọt, nước ép), Premium (thêm vang), Signature (thêm rượu mạnh). Chưa chọn được khi đặt online: ghi ở ô Ghi chú, Ms Nguyên sẽ báo lại.',
+        tieuDe: 'Gói đồ uống không giới hạn (free-flow)', chiXem: true, goiDoUong: true, donVi: 'khách',
+        ghiChu: 'Cùng nội dung gói như Saigon Princess: Essential (bia, nước ngọt, nước ép), Premium (thêm vang), Signature (thêm rượu mạnh). Chọn gói và số khách dùng gói ngay khi đặt (set menu), web tự cộng vào tổng tiền.',
         dong: [
           { ten: 'Essential – 2 giờ', tenPhu: null, gia: 400000 },
           { ten: 'Essential – 3 giờ', tenPhu: null, gia: 650000 },
