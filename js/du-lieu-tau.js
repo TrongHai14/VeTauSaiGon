@@ -386,6 +386,120 @@ var DANH_SACH_TAU = [
       'Ban nhạc quốc tế (International live band): hằng ngày, trừ thứ 4 và thứ 7.',
       'Ảo thuật tại bàn (Close-up magic): hằng ngày.'
     ]
+  },
+  {
+    // Stellar of Saigon (theo bảng giá hợp đồng 2026 trong thư mục Drive "STELLAR OF SAIGON - SALES KIT - TA").
+    // Năm 2027 giữ nguyên giá như 2026 (Ferb, 24/12/2026). Tour chiều là mục riêng bên dưới (stellar-of-saigon-chieu).
+    slug: 'stellar-of-saigon',
+    ten: 'Stellar of Saigon',
+    moTaNgan: 'Stellar of Saigon: set menu Âu, Nhật, Á, Việt, chay trên sông Sài Gòn. Đón khách 18h30, tàu chạy 19h45, cập bến 21h45.',
+    gioiThieu: '',
+    // Thông số theo bản vẽ bố trí chung (thư mục LAYOUT). Sức chứa chưa có trong tài liệu.
+    thongSo: [
+      { nhan: 'Sức chứa', giaTri: 'Đang cập nhật' },
+      { nhan: 'Kích thước', giaTri: 'Dài 39,5 m, rộng 7,5 m' },
+      { nhan: 'Số tầng', giaTri: '3 tầng: nhà hàng tầng 1, nhà hàng tầng 2 có quầy bar, sân thượng có sân khấu và bể sục Jacuzzi' },
+      { nhan: 'Hải trình mỗi ngày', giaTri: 'Tour chiều 17h00 – 18h00 và tour tối 19h45 – 21h45' },
+      { nhan: 'Phù hợp', giaTri: 'Ăn tối, sinh nhật, kỷ niệm, hẹn hò, cầu hôn, họp mặt gia đình, tiếp khách' }
+    ],
+    noiBat: ['Set menu Âu, Nhật, Á, Việt và chay', 'Nhạc sống piano, guitar, violin ở tầng thượng', 'Bể sục Jacuzzi, nước ép chào đón khi lên tàu'],
+    gioChay: {
+      donKhach: '18h30', khoiHanh: '19h45', capBen: '21h45',
+      ghiChu: 'Tàu còn có tour chiều The Stellar Sunset (đón khách 16h00, tàu chạy 17h00, cập bến 18h00): xem trang Stellar of Saigon – Tour chiều.'
+    },
+    diaChi: DIA_CHI_MAC_DINH,
+    loTrinh: [
+      'Cảng Khánh Hội', 'Bến Nhà Rồng', 'Bến Bạch Đằng', 'Công viên Thủ Đức',
+      'Cầu Ba Son', 'Cầu Thủ Thiêm', 'Landmark 81', 'Quay lại Cảng Khánh Hội'
+    ],
+    bangGia: [
+      {
+        tieuDe: 'Set menu',
+        ghiChu: 'Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.',
+        dong: [
+          { ten: 'Menu Âu', tenPhu: 'Western', gia: 2190000 },
+          { ten: 'Menu Nhật', tenPhu: 'Japanese', gia: 2190000 },
+          { ten: 'Menu Á', tenPhu: 'Asean', gia: 1990000 },
+          { ten: 'Menu Việt', tenPhu: 'Vietnamese', gia: 1990000 },
+          { ten: 'Menu Chay Việt', tenPhu: 'Vietnamese vegetarian', gia: 1790000 },
+          { ten: 'Menu Chay Âu', tenPhu: 'Western vegetarian', gia: 1790000 },
+          { ten: 'Menu Trẻ em', tenPhu: '4 – dưới 11 tuổi', gia: 1590000 },
+          { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 586500 }
+        ]
+      }
+    ],
+    khuyenMai: [
+      {
+        tieuDe: 'Bánh và hoa dịp đặc biệt',
+        noiDung: 'Tặng bánh và hoa cho dịp sinh nhật, cầu hôn và kỷ niệm ngày cưới.'
+      }
+    ],
+    chinhSachTreEm: [
+      'Trẻ em dưới 4 tuổi: miễn phí vé cho 01 bé đầu tiên đi cùng 02 người lớn, không bao gồm suất ăn. Từ bé thứ hai trở đi tính 50% giá vé người lớn, không bao gồm suất ăn.',
+      'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: chọn Menu Trẻ em, hoặc tính 85% giá người lớn khi đi vé lên tàu.',
+      'Trẻ em từ 4 đến dưới 11 tuổi, không dùng bữa: tính 50% giá vé người lớn.',
+      'Trẻ em từ 11 tuổi trở lên: tính giá người lớn.'
+    ],
+    giaiTri: [
+      'Nhạc sống piano, guitar, violin tại tầng thượng.',
+      'Bể sục Jacuzzi trên tàu.',
+      'Nước ép trái cây chào đón khi lên tàu.'
+    ]
+  },
+  {
+    // Stellar of Saigon – tour chiều The Stellar Sunset: tách thành mục riêng vì giờ chạy khác tour tối.
+    slug: 'stellar-of-saigon-chieu',
+    ten: 'Stellar of Saigon – Tour chiều',
+    moTaNgan: 'Stellar of Saigon tour chiều: set trà chiều, ngắm hoàng hôn trên sông Sài Gòn. Đón khách 16h00, tàu chạy 17h00, cập bến 18h00.',
+    gioiThieu: '',
+    // Thông số theo bản vẽ bố trí chung (thư mục LAYOUT). Sức chứa chưa có trong tài liệu.
+    thongSo: [
+      { nhan: 'Sức chứa', giaTri: 'Đang cập nhật' },
+      { nhan: 'Kích thước', giaTri: 'Dài 39,5 m, rộng 7,5 m' },
+      { nhan: 'Số tầng', giaTri: '3 tầng: nhà hàng tầng 1, nhà hàng tầng 2 có quầy bar, sân thượng có sân khấu và bể sục Jacuzzi' },
+      { nhan: 'Hải trình mỗi ngày', giaTri: 'Tour chiều 17h00 – 18h00 và tour tối 19h45 – 21h45' },
+      { nhan: 'Phù hợp', giaTri: 'Hẹn hò, ngắm hoàng hôn, chụp ảnh, sinh nhật, kỷ niệm, họp mặt bạn bè và gia đình' }
+    ],
+    noiBat: ['Ngắm hoàng hôn trên sông Sài Gòn', 'Set trà chiều The Stellar Sunset', 'Nhạc sống ở tầng thượng, bể sục Jacuzzi'],
+    gioChay: {
+      donKhach: '16h00', khoiHanh: '17h00', capBen: '18h00',
+      ghiChu: 'Tour tối Dạ Tiệc Thượng Lưu (đón khách 18h30, tàu chạy 19h45): xem trang Stellar of Saigon.'
+    },
+    diaChi: DIA_CHI_MAC_DINH,
+    loTrinh: [
+      'Cảng Khánh Hội', 'Bến Nhà Rồng', 'Bến Bạch Đằng', 'Công viên Thủ Đức',
+      'Cầu Ba Son', 'Cầu Thủ Thiêm', 'Landmark 81', 'Quay lại Cảng Khánh Hội'
+    ],
+    bangGia: [
+      {
+        tieuDe: 'Set menu – Trà chiều',
+        ghiChu: 'Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.',
+        dong: [
+          { ten: 'Set trà chiều', tenPhu: 'The Stellar Sunset', gia: 980000 },
+          { ten: 'Set trà chiều – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 833000 },
+          { ten: 'Vé lên tàu', tenPhu: 'Kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 586500 }
+        ]
+      }
+    ],
+    khuyenMai: [
+      {
+        tieuDe: 'Bánh và hoa dịp đặc biệt',
+        noiDung: 'Tặng bánh và hoa cho dịp sinh nhật, cầu hôn và kỷ niệm ngày cưới.'
+      }
+    ],
+    chinhSachTreEm: [
+      'Trẻ em dưới 4 tuổi: miễn phí vé cho 01 bé đầu tiên đi cùng 02 người lớn, không bao gồm suất ăn. Từ bé thứ hai trở đi tính 50% giá vé người lớn, không bao gồm suất ăn.',
+      'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: tính 85% giá người lớn (vé lên tàu hoặc 01 set trà chiều).',
+      'Trẻ em từ 4 đến dưới 11 tuổi, không dùng bữa: tính 50% giá vé người lớn.',
+      'Trẻ em từ 11 tuổi trở lên: tính giá người lớn.'
+    ],
+    giaiTri: [
+      'Nhạc sống piano, guitar, violin tại tầng thượng.',
+      'Bể sục Jacuzzi trên tàu.',
+      'Nước ép trái cây chào đón khi lên tàu.'
+    ]
   }
 ];
 // Ô đếm trẻ em ở trang đặt chỗ, theo từng tàu và từng loại (buffet / setMenu).
@@ -417,6 +531,12 @@ var GIA_TRE_EM = {
   },
   'ben-thanh-princess': {
     setMenu: { mienPhi: 'Dưới 6 tuổi (ăn chung với bố mẹ, tặng 1 phần soup)', nuaGia: null, beMienPhiMoiNguoiLon: 1, phuThuBeVuot: 100000, ghiChu: 'Mỗi người lớn kèm tối đa 1 bé dưới 6 tuổi, bé phát sinh phụ thu 100.000 VND/bé. Trẻ 6–11 tuổi: chọn thực đơn Trẻ em (Donald hoặc Pluto).' }
+  },
+  'stellar-of-saigon': {
+    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, ghiChu: 'Trẻ 4 – dưới 11 tuổi: chọn “Menu Trẻ em” hoặc “Vé lên tàu – Trẻ em”. Bé dưới 4 tuổi thứ hai trở đi, hoặc trẻ không dùng bữa, tính 50% giá người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.' }
+  },
+  'stellar-of-saigon-chieu': {
+    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, ghiChu: 'Trẻ 4 – dưới 11 tuổi: chọn “Set trà chiều – Trẻ em” hoặc “Vé lên tàu – Trẻ em”. Bé dưới 4 tuổi thứ hai trở đi, hoặc trẻ không dùng bữa, tính 50% giá người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.' }
   }
 };
 var LINK_BAN_DO = 'https://www.google.com/maps/search/?api=1&query=' +

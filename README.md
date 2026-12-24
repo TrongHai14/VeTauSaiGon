@@ -1,7 +1,7 @@
 # Vé Tàu Sài Gòn
 
 Web đặt vé du thuyền ăn tối trên sông Sài Gòn của **Công ty TNHH Nguyên Nguyên Global** (Đại lý chính thức).
-Gồm 6 tàu: Indochina Star, Bến Nghé, Indochina Queen, Elite of Saigon, Saigon Princess và Bến Thành Princess.
+Gồm 7 tàu: Indochina Star, Bến Nghé, Indochina Queen, Elite of Saigon, Saigon Princess, Bến Thành Princess và Stellar of Saigon (tour tối và tour chiều).
 
 Web tĩnh, chỉ dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện và không cần build.
 
@@ -65,7 +65,7 @@ kiem-tra-ve.html      Nhân viên quét QR trên phiếu: báo vé hợp lệ / 
 chinh-sach.html       Chính sách trẻ em, điều kiện vé, đổi trả, hướng dẫn sử dụng vé
 faq.html              Câu hỏi thường gặp (menu FAQ); câu trẻ em liệt kê chính sách từng tàu lấy từ GIA_TRE_EM
 js/cau-hinh.js        Ảnh, logo, tài khoản, tên miền
-js/du-lieu-tau.js     Dữ liệu 6 tàu và chính sách
+js/du-lieu-tau.js     Dữ liệu 7 tàu và chính sách
 js/hien-thi.js        Dựng trang chủ, trang tàu, xem ảnh, ảnh thay thế
 js/dat-cho.js         Đặt chỗ, tính tiền, mã QR, email, phiếu xác nhận
 js/xac-thuc.js        Chữ ký số (ECDSA P-256) cho phiếu và trang kiểm tra vé
