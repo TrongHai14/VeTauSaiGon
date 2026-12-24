@@ -19,6 +19,10 @@ var LICH_CHO = {
   'saigon-princess': {
   },
   'ben-thanh-princess': {
+  },
+  'stellar-of-saigon': {
+  },
+  'stellar-of-saigon-chieu': {
   }
 };
 

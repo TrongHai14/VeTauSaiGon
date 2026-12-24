@@ -62,7 +62,8 @@ function dichChuoi(chuoi, ngonNgu) {
     var ra = typeof thay === 'function' ? thay.apply(null, kq) : khoa.replace(mau[i][0], thay);
     // Mẫu khớp nhưng phần bên trong còn tiếng Việt chưa có bản dịch: coi như chưa dịch (giữ nguyên câu Việt).
     if (mau.thieu) return null;
-    return dinhDangSoAnh(ra);
+    // Tên tàu trong câu mẫu: tour chiều của Stellar đổi sang tiếng Anh.
+    return dinhDangSoAnh(String(ra).replace(/Stellar of Saigon – Tour chiều/g, 'Stellar of Saigon – Sunset tour'));
   }
   // Câu không có chữ tiếng Việt (giá, giờ, tên tàu…) chỉ cần đổi định dạng số.
   if (!coChuViet(khoa)) {

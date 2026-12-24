@@ -23,7 +23,7 @@ function muc(slug) {
 const chuTrong = (html) => html.split(/<[^>]+>/).map((s) => unesc(s).trim()).filter(Boolean);
 
 test('faq: moi tau dung chinh sach rieng cua minh (mien phi, 50%, ghi chu)', () => {
-  assert.strictEqual(DANH_SACH_TAU.length, 6);
+  assert.strictEqual(DANH_SACH_TAU.length, 8);
   for (const t of DANH_SACH_TAU) {
     const m = unesc(muc(t.slug));
     const cs = GIA_TRE_EM[t.slug];

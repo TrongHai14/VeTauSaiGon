@@ -154,7 +154,7 @@ ${CHINH_SACH_CHUNG.map((m) => `            <li><a href="${tt}chinh-sach.html#${m
   <div class="thanh-lien-he" id="thanh-lien-he" hidden></div>${noiBo ? '' : '\n' + lienHeNoi()}`;
 }
 
-const MO_TA_CHU = 'Đặt vé du thuyền ăn tối trên sông Sài Gòn: 6 tàu, buffet và set menu, đón khách tại Cảng Sài Gòn. Liên hệ Ms Nguyên 0948170036.';
+const MO_TA_CHU = 'Đặt vé du thuyền ăn tối trên sông Sài Gòn: 7 du thuyền, buffet và set menu, đón khách tại Cảng Sài Gòn. Liên hệ Ms Nguyên 0948170036.';
 // --ra <thư mục>: ghi ra thư mục khác (test dùng để so với file trong repo mà không ghi đè).
 const viTriRa = process.argv.indexOf('--ra');
 const THU_MUC_RA = viTriRa > 0 && process.argv[viTriRa + 1] ? path.resolve(process.argv[viTriRa + 1]) : GOC;
@@ -208,9 +208,9 @@ ghi('index.html', `${dau('', { tieuDe: 'Vé du thuyền sông Sài Gòn – Ăn 
 ${header('')}
   <section class="hero hero-toan-man">
     <div class="khung">
-      <span class="nhan-hero">★ ${e(CONG_TY.vaiTro)} · 6 du thuyền</span>
+      <span class="nhan-hero">★ ${e(CONG_TY.vaiTro)} · 7 du thuyền</span>
       <h1>Du thuyền ăn tối trên sông Sài Gòn</h1>
-      <p>Buffet, set menu và nhạc sống trên 6 du thuyền. Chọn tàu, chọn thực đơn và đặt chỗ trong vài phút.</p>
+      <p>Buffet, set menu và nhạc sống trên 7 du thuyền. Chọn tàu, chọn thực đơn và đặt chỗ trong vài phút.</p>
       <a class="nut nut-hero" href="#dat-ngay">Đặt chỗ ngay</a>
     </div>
     <a class="hero-xuong" href="#dat-ngay" aria-label="Xem tiếp" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -720,7 +720,9 @@ ${script('', SCRIPT_CHUNG.concat(['xac-thuc.js']))}
 // ---------- tau/*.html ----------
 for (const t of DANH_SACH_TAU) {
   const nhanTau = layNhanTau(t).join(', ').toLowerCase().replace('buffet', 'Buffet').replace(/^set menu/, 'Set menu');
-  const tieuDe = 'Vé du thuyền ' + t.ten + ' – ' + nhanTau + ' tối sông Sài Gòn | Vé Tàu Sài Gòn';
+  // Tour chạy trước 18h (Stellar tour chiều) ghi "chiều", còn lại "tối".
+  const buoi = parseInt((t.gioChay && t.gioChay.khoiHanh) || '19', 10) < 18 ? 'chiều' : 'tối';
+  const tieuDe = 'Vé du thuyền ' + t.ten + ' – ' + nhanTau + ' ' + buoi + ' sông Sài Gòn | Vé Tàu Sài Gòn';
   const giaTu = giaThapNhat(t);
   const urlTau = TEN_MIEN + '/tau/' + t.slug + '.html';
   const moTaTau = t.moTaNgan + (giaTu ? ' Giá từ ' + dinhDangGia(giaTu) + '.' : '');

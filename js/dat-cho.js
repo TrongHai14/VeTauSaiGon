@@ -1005,7 +1005,8 @@ function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
 // Dạng <MÃ TÀU>-<ngày đi ddMM>-<4 ký tự>, ví dụ QUEEN-2410-7K3F. Bỏ các ký tự dễ nhầm (0/O, 1/I/L).
 var MA_TAU_CODE = {
   'indochina-star': 'STAR', 'ben-nghe': 'BNGHE', 'indochina-queen': 'QUEEN',
-  'elite-of-saigon': 'ELITE', 'saigon-princess': 'SGPRN', 'ben-thanh-princess': 'BTPRN'
+  'elite-of-saigon': 'ELITE', 'saigon-princess': 'SGPRN', 'ben-thanh-princess': 'BTPRN',
+  'stellar-of-saigon': 'STLAR', 'stellar-of-saigon-chieu': 'SUNST'
 };
 var KY_TU_CODE = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 function taoCodeVe(tau, ngayDi, ngauNhien) {
