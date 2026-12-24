@@ -2,7 +2,17 @@
 // Dữ liệu ngày hết chỗ nằm ở js/lich-cho-du-lieu.js (Ms Nguyên sửa file đó, không sửa file này).
 // File dữ liệu lỗi hoặc thiếu: lịch vẫn chạy, coi mọi ngày là còn chỗ.
 
-var TEN_TRANG_THAI_CHO = { con: 'Còn chỗ', it: 'Còn ít chỗ', het: 'Hết chỗ', qua: 'Đã qua' };
+var TEN_TRANG_THAI_CHO = { con: 'Còn chỗ', it: 'Còn ít chỗ', het: 'Hết chỗ', qua: 'Đã qua', nghi: 'Tàu nghỉ' };
+
+// Ngày tàu nghỉ cố định theo hợp đồng (không cho đặt, lịch hiện lý do). tu/den: 'YYYY-MM-DD', tính cả 2 đầu.
+var NGAY_NGHI_TAU = {
+  'ben-thanh-princess': [{ tu: '2027-02-03', den: '2027-02-10', lyDo: 'Nghỉ Tết', chiTiet: 'Tàu nghỉ Tết Âm lịch từ 03/02 đến 10/02/2027' }]
+};
+function ngayNghiCuaTau(slug, ngay) {
+  var ds = (slug && Object.prototype.hasOwnProperty.call(NGAY_NGHI_TAU, slug) && NGAY_NGHI_TAU[slug]) || [];
+  for (var i = 0; i < ds.length; i++) if (ngay >= ds[i].tu && ngay <= ds[i].den) return ds[i];
+  return null;
+}
 var THU_NGAN = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 var THU_DAY_DU = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 var MAU_NGAY_LICH = /^\d{4}-\d{2}-\d{2}$/;
@@ -272,6 +282,7 @@ function layBangLich(slug, lich) {
 // Trạng thái một ngày của một tàu: 'qua' | 'het' | 'it' | 'con'.
 function trangThaiNgay(slug, ngay, homNay, lich) {
   if (!ngay || ngay < homNay) return 'qua';
+  if (ngayNghiCuaTau(slug, ngay)) return 'nghi';
   return layBangLich(slug, lich)[ngay] || 'con';
 }
 
@@ -295,14 +306,17 @@ function taoLichThang(slug, nam, thang, homNay, ngayChon, lich) {
   for (var k = 0; k < lech; k++) html += '<span class="lich-trong"></span>';
   for (var d = 1; d <= soNgay; d++) {
     var ngay = chuoiNgayLich(nam, thang, d);
-    var tt = ngay < homNay ? 'qua' : (bang[ngay] || 'con');
+    var nghi = slug && ngay >= homNay ? ngayNghiCuaTau(slug, ngay) : null;
+    var tt = ngay < homNay ? 'qua' : (nghi ? 'nghi' : (bang[ngay] || 'con'));
     var thu = THU_DAY_DU[(lech + d - 1 + 1) % 7];
-    var khoa = tt === 'qua' || tt === 'het';
-    html += '<button type="button" class="lich-ngay lich-' + tt + (ngay === ngayChon ? ' chon' : '') + (ngay === homNay ? ' hom-nay' : '') + '"' +
+    var khoa = tt === 'qua' || tt === 'het' || tt === 'nghi';
+    var nhanTT = nghi ? nghi.lyDo : TEN_TRANG_THAI_CHO[tt];
+    html += '<button type="button" class="lich-ngay lich-' + tt + (tt === 'nghi' ? ' lich-het' : '') + (ngay === ngayChon ? ' chon' : '') + (ngay === homNay ? ' hom-nay' : '') + '"' +
       ' data-ngay="' + ngay + '"' + (khoa ? ' disabled' : '') + (ngay === ngayChon ? ' aria-pressed="true"' : ' aria-pressed="false"') +
-      ' aria-label="' + thu + ', ' + haiSoLich(d) + '/' + haiSoLich(thang) + '/' + nam + ' – ' + TEN_TRANG_THAI_CHO[tt] + '">' +
+      (nghi ? ' title="' + nghi.chiTiet + '"' : '') +
+      ' aria-label="' + thu + ', ' + haiSoLich(d) + '/' + haiSoLich(thang) + '/' + nam + ' – ' + (nghi ? nghi.chiTiet : nhanTT) + '">' +
       '<span class="lich-so">' + d + '</span>' +
-      (slug && tt !== 'qua' ? '<small>' + TEN_TRANG_THAI_CHO[tt] + '</small>' : '') + '</button>';
+      (slug && tt !== 'qua' ? '<small>' + nhanTT + '</small>' : '') + '</button>';
   }
   html += '</div>';
   if (slug) {
@@ -400,7 +414,7 @@ if (typeof module !== 'undefined') {
     try { var LICH_CHO = require('./lich-cho-du-lieu.js').LICH_CHO; } catch (loi) { /* thiếu file dữ liệu: coi như còn chỗ */ }
   }
   module.exports = {
-    LICH_CHO: LICH_CHO, trangThaiNgay: trangThaiNgay, taoLichThang: taoLichThang, ganLichCho: ganLichCho,
+    LICH_CHO: LICH_CHO, trangThaiNgay: trangThaiNgay, taoLichThang: taoLichThang, ganLichCho: ganLichCho, NGAY_NGHI_TAU: NGAY_NGHI_TAU, ngayNghiCuaTau: ngayNghiCuaTau,
     TEN_TRANG_THAI_CHO: TEN_TRANG_THAI_CHO, ngayHomNayVN: ngayHomNayVN, layBangLich: layBangLich,
     LICH_ONLINE: LICH_ONLINE, KHACH_DANG_XEM: KHACH_DANG_XEM, taiLichOnline: taiLichOnline, giuChoOnline: giuChoOnline, urlLichOnline: urlLichOnline, coHanCho: coHanCho,
     trangThaiDonOnline: trangThaiDonOnline, theoDoiThanhToan: theoDoiThanhToan, CHU_KY_HOI_TRANG_THAI: CHU_KY_HOI_TRANG_THAI,

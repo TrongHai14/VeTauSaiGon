@@ -211,7 +211,9 @@ test('dat cho: trang khong nap lich-cho.js van chay (phuong an du phong, chay tr
 test('dat cho: trang dat-cho.js co doi tau thi bo chon ngay het cho (hanh vi trong ma) va dung ?ngay= dien san', () => {
   const ma = doc('js/dat-cho.js');
   assert.ok(/thamSo\.ngay && laNgayCoThat\(thamSo\.ngay\)\) don\.ngay = thamSo\.ngay/.test(ma));
-  assert.ok(/=== 'het'\) \{ don\.ngay = ''; el\.ngay\.value = ''/.test(ma));
+  // Ngày hết chỗ hoặc tàu nghỉ (ngayKhongDatDuoc) thì bỏ chọn.
+  assert.ok(/ngayKhongDatDuoc\(tau\.slug, don\.ngay\)\) \{ don\.ngay = ''; el\.ngay\.value = ''/.test(ma));
+  assert.ok(/return tt === 'het' \|\| tt === 'nghi';/.test(ma));
 });
 
 // ---------- Queen = Star ----------

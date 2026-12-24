@@ -157,7 +157,7 @@ function taoPhieuChuyenKhoanHtml(don, tau, congTy, lienHe, bangTreEm, tk, coc50)
   for (var i = 0; i < tt.dong.length; i++) {
     var d = tt.dong[i];
     dongMon += '<tr>' + (i === 0 ? '<td class="nhan" rowspan="' + tt.dong.length + '">Thực đơn</td>' : '') +
-      '<td colspan="2">' + e(d.ten) + '</td><td class="giua">' + e(soVnd(d.gia)) + ' x ' + d.soLuong + '</td></tr>';
+      '<td colspan="2">' + e(d.ten) + (d.chiTiet ? '<br><small class="phieu-mon-chon">' + e(d.chiTiet) + '</small>' : '') + '</td><td class="giua">' + e(soVnd(d.gia)) + ' x ' + d.soLuong + '</td></tr>';
   }
   return '<div class="phieu phieu-gon' + (coc50 ? ' phieu-dat-coc' : '') + '" id="phieu" data-khong-dich><div class="phieu-noi">' +
     '<div class="phieu-dau">' + taoAnhLogo('', 'phieu-logo') +

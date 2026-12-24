@@ -54,8 +54,9 @@ function timTau(danhSach, slug) {
   return null;
 }
 
+// Bảng chỉ để xem, không chọn khi đặt: bảng phụ thu và bảng đánh dấu chiXem (gói đồ uống, món gọi thêm).
 function laBangPhuThu(bang) {
-  return String(bang.tieuDe).indexOf('Phụ thu') === 0;
+  return String(bang.tieuDe).indexOf('Phụ thu') === 0 || !!bang.chiXem;
 }
 
 // Giá thấp nhất cho người lớn: bỏ bảng phụ thu và các suất trẻ em.
@@ -126,11 +127,16 @@ function layNhomThucDon(tau) {
     if (laBangPhuThu(bang) || !bang.dong || bang.dong.length === 0) continue;
     var dong = [];
     for (var j = 0; j < bang.dong.length; j++) {
-      dong.push({
+      // Dòng ngừng bán theo ngày (js/gia-2027.js) ẩn khỏi danh sách, mã các dòng khác giữ nguyên.
+      if (bang.dong[j].ngungBan) continue;
+      var monMoi = {
         ma: i + ':' + j, ten: bang.dong[j].ten, tenPhu: bang.dong[j].tenPhu, gia: bang.dong[j].gia,
         anh: layAnhMon(tau, bang.tieuDe, bang.dong[j].ten)
-      });
+      };
+      if (bang.dong[j].tuChon) monMoi.tuChon = bang.dong[j].tuChon;
+      dong.push(monMoi);
     }
+    if (dong.length === 0) continue;
     ketQua.push({ chiSo: i, tieuDe: bang.tieuDe, loai: layLoaiBang(bang.tieuDe), ghiChu: bang.ghiChu, dong: dong });
   }
   return ketQua;
@@ -363,6 +369,7 @@ function taoMucThucDon(tau, tienTo, lienHe) {
       var conLai = nhom.dong.length - SO_DONG_HIEN_SAN;
       if (conLai > 0) html += '<button type="button" class="nut-xem-them" data-xem-them>Xem thêm ' + conLai + ' thực đơn ▾</button>';
       if (nhom.ghiChu) html += '<p class="ghi-chu">' + escapeHtml(nhom.ghiChu) + '</p>';
+      html += taoDanhSachMonTuChon(tau, nhom);
       html += '</div>';
     }
     html += '</div>';
@@ -375,11 +382,35 @@ function taoMucThucDon(tau, tienTo, lienHe) {
     for (var d = 0; d < bangGia[k].dong.length; d++) {
       var pt = bangGia[k].dong[d];
       html += '<li>' + escapeHtml(pt.ten) + (pt.tenPhu ? ' (' + escapeHtml(pt.tenPhu) + ')' : '') + ': <strong>' +
-        escapeHtml(dinhDangGia(pt.gia)) + '</strong> / khách</li>';
+        escapeHtml(dinhDangGia(pt.gia)) + '</strong> / ' + escapeHtml(bangGia[k].donVi || 'khách') + '</li>';
     }
     html += '</ul>' + (bangGia[k].ghiChu ? '<p class="ghi-chu">' + escapeHtml(bangGia[k].ghiChu) + '</p>' : '') + '</div>';
   }
   return taoMuc('thuc-don', 'menu', 'Chọn thực đơn', html);
+}
+
+// Danh sách món của các set tự chọn (Saigon Princess, Bến Thành Princess 2027): mỗi phần chọn 1 món, món phụ thu ghi giá cộng thêm.
+function taoDanhSachMonTuChon(tau, nhom) {
+  var ds = tau && tau.thucDonTuChon;
+  if (!ds) return '';
+  var html = '';
+  for (var i = 0; i < nhom.dong.length; i++) {
+    var cacPhan = ds[nhom.dong[i].tuChon];
+    if (!cacPhan) continue;
+    html += '<details class="mon-tu-chon"><summary>Danh sách món – ' + escapeHtml(nhom.dong[i].ten) + '</summary>' +
+      '<p class="ghi-chu">Mỗi khách chọn 1 món ở mỗi phần' + (cacPhan.some(function (p) { return p.mon.some(function (m) { return m.phuThu; }); })
+        ? '; món có ghi phụ thu được cộng thêm vào giá set.' : '.') + '</p><div class="mtc-luoi">';
+    for (var p = 0; p < cacPhan.length; p++) {
+      html += '<div><h4>' + escapeHtml(cacPhan[p].phan) + '</h4><ul>';
+      for (var m = 0; m < cacPhan[p].mon.length; m++) {
+        var mon = cacPhan[p].mon[m];
+        html += '<li>' + escapeHtml(mon.ten) + (mon.phuThu ? ' <b class="mtc-phu-thu">+' + escapeHtml(dinhDangGia(mon.phuThu)) + '</b>' : '') + '</li>';
+      }
+      html += '</ul></div>';
+    }
+    html += '</div></details>';
+  }
+  return html;
 }
 
 // Mục "Giới thiệu tàu": đoạn giới thiệu ngắn + các điểm nổi bật.
@@ -966,11 +997,18 @@ function khoiChayTrangTau() {
     return;
   }
   if (!khung) return;
-  // Tàu có bảng giá 2027 mà chưa tới 01/01/2027: cho khách xem trước giá từ 01/01/2027 (?gia=2027).
-  var coGia2027 = typeof tauTheoNgay === 'function' && !tau.la2027 && tauTheoNgay(tau, NGAY_AP_DUNG_GIA_2027) !== tau;
+  // Tàu có bảng giá 2027 mà chưa tới ngày áp dụng (01/01/2027, Bến Thành Princess 01/03/2027): cho khách xem trước (?gia=2027).
+  var ngay2027 = typeof ngayApDung2027 === 'function' ? ngayApDung2027(tau.slug) : NGAY_AP_DUNG_GIA_2027;
+  var nhanNgay2027 = ngay2027.split('-').reverse().join('/');
+  var truocNgay2027 = (function () {
+    var d = new Date(ngay2027 + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() - 1);
+    return d.toISOString().slice(0, 10).split('-').reverse().join('/');
+  })();
+  var coGia2027 = typeof tauTheoNgay === 'function' && !tau.la2027 && tauTheoNgay(tau, ngay2027) !== tau;
   var xem2027 = coGia2027 && /[?&]gia=2027\b/.test(location.search);
   if (xem2027) {
-    var ban2027 = tauTheoNgay(tau, NGAY_AP_DUNG_GIA_2027);
+    var ban2027 = tauTheoNgay(tau, ngay2027);
     tau = {};
     for (var kb in ban2027) if (Object.prototype.hasOwnProperty.call(ban2027, kb)) tau[kb] = ban2027[kb];
     tau.xemTruoc2027 = true;
@@ -979,9 +1017,9 @@ function khoiChayTrangTau() {
   if (coGia2027) {
     var dauMuc = khung.querySelector('#thuc-don h2');
     if (dauMuc) dauMuc.insertAdjacentHTML('afterend', '<div class="chon-bang-gia" role="group" aria-label="Bảng giá">' +
-      '<a href="' + escapeHtml(location.pathname) + '#thuc-don"' + (xem2027 ? '' : ' aria-current="true"') + '>Giá đến 31/12/2026</a>' +
-      '<a href="' + escapeHtml(location.pathname) + '?gia=2027#thuc-don"' + (xem2027 ? ' aria-current="true"' : '') + '>Giá từ 01/01/2027</a></div>' +
-      (xem2027 ? '<p class="ghi-chu">Bảng giá, thực đơn và quy định áp dụng cho ngày đi từ 01/01/2027. Khi đặt, chọn ngày từ 01/01/2027 thì web tự tính theo giá này.</p>' : ''));
+      '<a href="' + escapeHtml(location.pathname) + '#thuc-don"' + (xem2027 ? '' : ' aria-current="true"') + '>Giá đến ' + truocNgay2027 + '</a>' +
+      '<a href="' + escapeHtml(location.pathname) + '?gia=2027#thuc-don"' + (xem2027 ? ' aria-current="true"' : '') + '>Giá từ ' + nhanNgay2027 + '</a></div>' +
+      (xem2027 ? '<p class="ghi-chu">Bảng giá, thực đơn và quy định áp dụng cho ngày đi từ ' + nhanNgay2027 + '. Khi đặt, chọn ngày từ ' + nhanNgay2027 + ' thì web tự tính theo giá này.</p>' : ''));
   }
   var lichTau = null;
   try {

@@ -1361,3 +1361,29 @@ html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-nga
 .chon-bang-gia a { padding: 8px 14px; font-weight: 600; font-size: 14px; color: var(--chu-phu); text-decoration: none; }
 .chon-bang-gia a + a { border-left: 1px solid var(--vien); }
 .chon-bang-gia a[aria-current] { background: var(--xanh); color: var(--trang); }
+
+/* Set tự chọn món (Saigon Princess, Bến Thành Princess 2027) */
+.tcm { margin: -2px 0 6px; padding: 14px; border: 1px solid var(--vien); border-top: 0; border-radius: 4px; background: var(--trang); }
+.tcm-dau { font-size: 14px; margin: 0 0 10px; }
+.tcm-goi-y { font-size: 13px; color: var(--mo); margin: 2px 0 8px 4px; }
+.tcm-phan + .tcm-phan { margin-top: 14px; }
+.tcm-phan h4 { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px dotted #CDBFA6; }
+.tcm-dem { font-size: 12.5px; font-weight: 600; color: #9a5b12; background: #fbf0dc; border-radius: 4px; padding: 2px 8px; white-space: nowrap; }
+.tcm-dem.du { color: #2f6b3a; background: #e6f2e7; }
+.tcm-mon { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 4px; border-radius: 4px; }
+.tcm-mon.dang-chon { background: var(--xanh-nhat); }
+.tcm-mon > span { display: flex; flex-direction: column; min-width: 0; font-size: 14px; }
+.tcm-mon small { color: var(--mo); font-size: 12px; }
+.tcm-phu-thu { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--dong-dam, #8a6a3a); }
+.tcm-mon .dem-so { flex: none; width: 118px; }
+.tcm-mon .dem-so button { width: 36px; min-height: 38px; }
+.tcm-mon .dem-so input { min-height: 38px; }
+.tt-mon-chon { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: var(--mo); }
+.phieu-mon-chon { font-size: 11px; font-weight: 400; text-transform: none; }
+.mon-tu-chon { margin-top: 10px; border: 1px solid var(--vien); border-radius: 4px; padding: 10px 14px; }
+.mon-tu-chon summary { cursor: pointer; font-weight: 600; }
+.mtc-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 22px; margin-top: 8px; }
+.mtc-luoi h4 { font-size: 14.5px; margin: 0 0 4px; }
+.mtc-luoi ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.mtc-phu-thu { font-weight: 600; font-size: 12.5px; color: var(--dong-dam, #8a6a3a); }
+@media (max-width: 480px) { .tcm { padding: 10px; } .tcm-mon .dem-so { width: 108px; } }
