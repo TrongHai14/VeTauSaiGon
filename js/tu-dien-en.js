@@ -208,6 +208,7 @@ var TU_DIEN_EN = {
   'Du thuyền ăn tối trên sông Sài Gòn': 'Dinner cruises on the Saigon River',
   'Buffet, set menu và nhạc sống trên 7 du thuyền. Chọn tàu, chọn thực đơn và đặt chỗ trong vài phút.': 'Buffet, set menus and live music on 7 cruises. Pick a cruise, choose your menu and book in minutes.',
   'Du thuyền ăn tối': 'Dinner cruise',
+  'trên sông Sài Gòn': 'on the Saigon River',
   'Tất cả du thuyền': 'All cruises',
   'Ngày lên tàu': 'Cruise date',
   'Số người lớn': 'Adults',

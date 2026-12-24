@@ -11,7 +11,7 @@ global.CAU_HINH = CAU_HINH;
 const { escapeHtml: e, taoKhoiChinhSach, taoTrangTau, taoTheTau, giaThapNhat, layNhanTau, dinhDangGia } = require(path.join(GOC, 'js/hien-thi.js'));
 
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-  '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">';
+  '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap">';
 const SVG = (noiDung) => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + noiDung + '</svg>';
 const ICON_TAU = SVG('<path d="M3 17l1.5 3h15L21 17"/><path d="M5 17l-1-5h16l-1 5"/><path d="M7 12V7h10v5"/><path d="M12 4v3"/>');
 const ICON_DT = SVG('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>');
@@ -30,7 +30,12 @@ function jsonLd(duLieu) {
   return '\n  <script type="application/ld+json">' + JSON.stringify(duLieu).replace(/</g, '\\u003c') + '</script>';
 }
 
-function dau(tt, { tieuDe, moTa, anh, url, anChiMuc, duLieu }) {
+// Màn mở đầu trang chủ: chỉ lần đầu vào trong phiên, máy không bật "giảm chuyển động" (js/chuyen-canh.js gỡ sau ~1,2 giây).
+const SCRIPT_MO_DAU = "<script>try{if(!sessionStorage.getItem('veTauSaiGon.moDau')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('mo-man')}catch(e){}</script>";
+const MAN_MO_DAU = '  <div class="man-mo-dau" aria-hidden="true"><div class="man-mo-dau-noi"><b>Vé Tàu Sài Gòn</b>' +
+  '<svg viewBox="0 0 160 14"><path d="M0 7 Q 20 0 40 7 T 80 7 T 120 7 T 160 7" fill="none" stroke="#C9A86B" stroke-width="1.2"/></svg></div></div>\n';
+
+function dau(tt, { tieuDe, moTa, anh, url, anChiMuc, duLieu, moDau }) {
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -47,7 +52,7 @@ ${anChiMuc ? '' : '  <link rel="canonical" href="' + url + '">\n'}  <meta name="
   <link rel="icon" type="image/png" href="${tt}anh/logo/logo-nguyen-nguyen-trong-suot.png">
   <link rel="apple-touch-icon" href="${tt}anh/logo/logo-nguyen-nguyen-trong-suot.png">${anChiMuc ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}
   ${FONT}
-  <script>try{if(localStorage.getItem('veTauSaiGon.giaoDien')==='toi')document.documentElement.setAttribute('data-giao-dien','toi')}catch(e){}</script>
+  <script>try{if(localStorage.getItem('veTauSaiGon.giaoDien')==='toi')document.documentElement.setAttribute('data-giao-dien','toi')}catch(e){}</script>${moDau ? '\n  ' + SCRIPT_MO_DAU : ''}
   <link rel="stylesheet" href="${tt}css/style.css?v=${maPhienBan('css/style.css')}">${(duLieu || []).map(jsonLd).join('')}
 </head>`;
 }
@@ -203,13 +208,13 @@ const DL_DOANH_NGHIEP = {
   sameAs: [mxh.facebook, mxh.tiktok].filter(Boolean)
 };
 const DL_WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Vé Tàu Sài Gòn', url: TEN_MIEN + '/', inLanguage: 'vi' };
-ghi('index.html', `${dau('', { tieuDe: 'Vé du thuyền sông Sài Gòn – Ăn tối trên tàu | Vé Tàu Sài Gòn', moTa: MO_TA_CHU, anh: anhChiaSe(null), url: TEN_MIEN + '/', duLieu: [DL_WEBSITE, DL_DOANH_NGHIEP] })}
+ghi('index.html', `${dau('', { tieuDe: 'Vé du thuyền sông Sài Gòn – Ăn tối trên tàu | Vé Tàu Sài Gòn', moTa: MO_TA_CHU, anh: anhChiaSe(null), url: TEN_MIEN + '/', duLieu: [DL_WEBSITE, DL_DOANH_NGHIEP], moDau: true })}
 <body>
-${header('')}
+${MAN_MO_DAU}${header('')}
   <section class="hero hero-toan-man">
     <div class="khung">
       <span class="nhan-hero">★ ${e(CONG_TY.vaiTro)} · 7 du thuyền</span>
-      <h1>Du thuyền ăn tối trên sông Sài Gòn</h1>
+      <h1>Du thuyền ăn tối <em>trên sông Sài Gòn</em></h1>
       <p>Buffet, set menu và nhạc sống trên 7 du thuyền. Chọn tàu, chọn thực đơn và đặt chỗ trong vài phút.</p>
       <a class="nut nut-hero" href="#dat-ngay">Đặt chỗ ngay</a>
     </div>
