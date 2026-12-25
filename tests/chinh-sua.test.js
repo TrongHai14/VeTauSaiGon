@@ -8,7 +8,7 @@ const doc = (rel) => fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
 const sua = require('../js/du-lieu-sua.js');
 const { DANH_SACH_TAU, GIA_TRE_EM } = require('../js/du-lieu-tau.js');
 const banSao = (x) => JSON.parse(JSON.stringify(x));
-const goc = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
+const goc = (slug) => require('../js/du-lieu-tau.js').TAT_CA_TAU.find((t) => t.slug === slug);
 
 function banSuaQueen() {
   const q = banSao(goc('indochina-queen'));
@@ -52,7 +52,7 @@ test('apDungBanSua: doi gia / menu / anh cua dung tau; tinh tien dat cho theo gi
   assert.deepStrictEqual(q.bangGia[1].dong.map((d) => d.ten), ['Queen 1', 'Queen 2']);
   assert.deepStrictEqual(anh['indochina-queen'].Buffet, { 'Tầng 1': ['anh/x.jpg'] }, 'bang khong sua anh thi giu');
   assert.strictEqual(anh['indochina-queen']['Set menu']['Queen 1'].length, 2);
-  assert.deepStrictEqual(ds.find((t) => t.slug === 'ben-nghe'), goc('ben-nghe'));
+  assert.deepStrictEqual(ds.find((t) => t.slug === 'elite-of-saigon'), goc('elite-of-saigon'));
   global.CAU_HINH = require('../js/cau-hinh.js').CAU_HINH;
   try {
     const dc = require('../js/dat-cho.js');
@@ -103,7 +103,7 @@ test('ban demo: doc ban sua truoc khi dung trang; choDuLieuDemo goi xong dung 1 
   assert.ok(/duLieuDemo:\s*\{\s*url:\s*'https:\/\/script\.google\.com\/macros\/s\/AKfycb/.test(ch), 'demo doc ban sua tu Web App');
   assert.ok(/lichChoOnline:\s*\{\s*url:\s*''/.test(ch), 'demo van khong giu cho / ghi don');
   assert.ok(/duLieuDemo:\s*\{\s*url:\s*''/.test(doc('js/cau-hinh.js')), 'web that khong doc ban sua demo');
-  const tau = doiChoDemo('tau/ben-nghe.html', doc('tau/ben-nghe.html'));
+  const tau = doiChoDemo('tau/elite-of-saigon.html', doc('tau/elite-of-saigon.html'));
   assert.ok(tau.includes('<script>choDuLieuDemo(function () { khoiChayTrangTau(); });</script>'));
   assert.ok(doiChoDemo('tao-phieu.html', doc('tao-phieu.html')).includes("choDuLieuDemo(function () { khoiChayTrangTaoPhieu(); })"));
   assert.ok(doiChoDemo('phieu-chuyen-khoan.html', doc('phieu-chuyen-khoan.html')).includes("choDuLieuDemo(function () { khoiChayTrangTaoPhieu('chuyen-khoan'); })"));
@@ -118,9 +118,9 @@ test('ban demo: doc ban sua truoc khi dung trang; choDuLieuDemo goi xong dung 1 
     await new Promise((r) => setTimeout(r, 20));
     return { ctx, soLan };
   };
-  const ok = await chay(() => Promise.resolve({ json: () => ({ ok: true, duLieu: { 'ben-nghe': { noiBat: ['Demo'] } } }) }));
+  const ok = await chay(() => Promise.resolve({ json: () => ({ ok: true, duLieu: { 'elite-of-saigon': { noiBat: ['Demo'] } } }) }));
   assert.strictEqual(ok.soLan, 1);
-  assert.strictEqual(vm.runInContext("JSON.stringify(DANH_SACH_TAU.find(function (t) { return t.slug === 'ben-nghe'; }).noiBat)", ok.ctx), '["Demo"]');
+  assert.strictEqual(vm.runInContext("JSON.stringify(DANH_SACH_TAU.find(function (t) { return t.slug === 'elite-of-saigon'; }).noiBat)", ok.ctx), '["Demo"]');
   const loi = await chay(() => Promise.reject(new Error('mang')));
   assert.strictEqual(loi.soLan, 1);
 });

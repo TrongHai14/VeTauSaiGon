@@ -439,7 +439,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
     var khung = document.getElementById('ds-phieu-cho');
     if (!khung) return;
     var ds = layPhieuCho(kho);
-    khung.innerHTML = ds.length ? taoDanhSachPhieuCho(ds, DANH_SACH_TAU, GIA_TRE_EM) : '<p>Chưa có phiếu nào đang chờ khách chuyển khoản.</p>';
+    khung.innerHTML = ds.length ? taoDanhSachPhieuCho(ds, (typeof TAT_CA_TAU !== 'undefined' ? TAT_CA_TAU : DANH_SACH_TAU), GIA_TRE_EM) : '<p>Chưa có phiếu nào đang chờ khách chuyển khoản.</p>';
   }
   // Mở từ danh sách chờ: điền sẵn đúng thông tin và mã đơn của phiếu đã gửi khách.
   function dienTuPhieuCho(d) {
@@ -526,7 +526,7 @@ function khoiChayTrangTaoPhieu(cheDo) {
     if (!ma) { baoMo('Nhập Mã quản lý (tab “Cài đặt” trong Google Sheet).', 'loi-gui'); if (oMaQl) oMaQl.focus(); return; }
     baoMo('Đang tìm đơn ' + maDonMo + '…', '');
     guiSoPhieu({ action: 'timPhieu', ma: ma, maDon: maDonMo, demo: soPhieu.demo }).then(function (kq) {
-      var kqDon = docKetQuaTimPhieu(kq, maDonMo, DANH_SACH_TAU);
+      var kqDon = docKetQuaTimPhieu(kq, maDonMo, (typeof TAT_CA_TAU !== 'undefined' ? TAT_CA_TAU : DANH_SACH_TAU));
       if (kqDon.loi === 'ma') { nhoMaQuanLy(''); baoMo('Mã quản lý không đúng.', 'loi-gui'); return; }
       if (kqDon.loi) {
         var phieuMay = timPhieuCho(maDonMo, kho);

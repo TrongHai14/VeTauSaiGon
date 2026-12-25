@@ -14,7 +14,7 @@ global.MAU_DICH_EN = MAU_DICH_EN;
 const nn = require('../js/ngon-ngu.js');
 
 const doc = (rel) => fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
-const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
+const tau = (slug) => require('../js/du-lieu-tau.js').TAT_CA_TAU.find((t) => t.slug === slug);
 
 test('FAQ: du cau moi, gia dung va co ban tieng Anh', () => {
   const faq = doc('faq.html');
@@ -49,7 +49,7 @@ test('hoan huy: moi tau deu khong hoan/huy, khong doi ngay theo yeu cau khach; c
 });
 
 test('giao dien toi: moi trang co nut, doc lua chon truoc khi nap CSS; phieu giu nen trang', () => {
-  for (const f of ['index.html', 'dat-cho.html', 'faq.html', 'xac-nhan.html', 'tao-phieu.html', 'tau/ben-nghe.html']) {
+  for (const f of ['index.html', 'dat-cho.html', 'faq.html', 'xac-nhan.html', 'tao-phieu.html', 'tau/elite-of-saigon.html']) {
     const h = doc(f);
     assert.ok(h.includes('id="nut-giao-dien"'), f);
     assert.ok(h.indexOf("localStorage.getItem('veTauSaiGon.giaoDien')") < h.indexOf('css/style.css'), f + ' tranh nhay nen');
@@ -99,7 +99,7 @@ test('tao-phieu: trang noi bo, khong dich, khong co lien ket tu trang khach, kho
   assert.ok(ma.includes('xacThuc: kq.xacThuc') && ma.includes('kyPhieuAnToan'));
   assert.ok(doc('robots.txt').includes('Disallow: /tao-phieu.html'));
   assert.ok(!doc('sitemap.xml').includes('tao-phieu'));
-  for (const f of ['index.html', 'faq.html', 'dat-cho.html', 'chinh-sach.html', 'tau/ben-nghe.html']) assert.ok(!doc(f).includes('tao-phieu.html'), f);
+  for (const f of ['index.html', 'faq.html', 'dat-cho.html', 'chinh-sach.html', 'tau/elite-of-saigon.html']) assert.ok(!doc(f).includes('tao-phieu.html'), f);
   assert.ok(!h.includes('class="lien-he-noi"'));
 });
 

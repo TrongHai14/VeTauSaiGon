@@ -23,7 +23,7 @@ function muc(slug) {
 const chuTrong = (html) => html.split(/<[^>]+>/).map((s) => unesc(s).trim()).filter(Boolean);
 
 test('faq: moi tau dung chinh sach rieng cua minh (mien phi, 50%, ghi chu)', () => {
-  assert.strictEqual(DANH_SACH_TAU.length, 8);
+  assert.strictEqual(DANH_SACH_TAU.length, 6, '7 tàu, Bến Nghé tạm ẩn');
   for (const t of DANH_SACH_TAU) {
     const m = unesc(muc(t.slug));
     const cs = GIA_TRE_EM[t.slug];
@@ -54,7 +54,6 @@ test('faq: ban tieng Anh day du cho muc tre em tung tau, khong con chu Viet, kho
 test('faq: ban dich EN giu dung tuoi / gia phu thu cua tung tau', () => {
   const ra = (slug) => chuTrong(muc(slug)).map((s) => nn.dichChuoi(s, 'en') || s).join(' | ');
   assert.ok(/100,000/.test(ra('saigon-princess')) && /100,000/.test(ra('ben-thanh-princess')));
-  assert.ok(/under 4|below 4|0.4|0–4/i.test(ra('ben-nghe')), ra('ben-nghe'));
   assert.ok(/5.9/.test(ra('indochina-star')), ra('indochina-star'));
   assert.ok(/4.{1,12}11|under 11|below 11/i.test(ra('elite-of-saigon')), ra('elite-of-saigon'));
 });

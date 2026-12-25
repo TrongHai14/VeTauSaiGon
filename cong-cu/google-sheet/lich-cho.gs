@@ -18,11 +18,11 @@
   // Tab "Giá đặc biệt" (giá ngày lễ): mỗi dòng 1 món của 1 đợt. Món ghi "Tên bảng|Tên món" đúng như trên web, vd "Buffet|Tầng 1".
   var TIEU_DE_GIA_DB = ['Đợt', 'Tàu (mã)', 'Từ ngày', 'Đến ngày', 'Món', 'Giá', 'Ghi chú', 'Tạo lúc'];
   var TT = { giu: 'Giữ chỗ', choXN: 'Chờ xác nhận', daTT: 'Đã thanh toán', huy: 'Hủy', hetHan: 'Hết hạn' };
-  var DS_TAU = ['indochina-star', 'ben-nghe', 'indochina-queen', 'elite-of-saigon', 'saigon-princess', 'ben-thanh-princess', 'stellar-of-saigon', 'stellar-of-saigon-chieu'];
+  var DS_TAU = ['indochina-star', 'ben-nghe', 'indochina-queen', 'elite-of-saigon', 'saigon-princess', 'ben-thanh-princess', 'stellar-of-saigon'];
   var TEN_TAU = {
     'indochina-star': 'Indochina Star', 'ben-nghe': 'Bến Nghé', 'indochina-queen': 'Indochina Queen',
     'elite-of-saigon': 'Elite of Saigon', 'saigon-princess': 'Saigon Princess', 'ben-thanh-princess': 'Bến Thành Princess',
-    'stellar-of-saigon': 'Stellar of Saigon', 'stellar-of-saigon-chieu': 'Stellar of Saigon – Tour chiều'
+    'stellar-of-saigon': 'Stellar of Saigon'
   };
   var MUI_GIO = 'Asia/Ho_Chi_Minh';
   // Email dự phòng (khi FormSubmit lỗi) chỉ gửi tới đúng hộp thư nhận đơn này, không gửi được tới địa chỉ khác.
@@ -35,7 +35,7 @@
   var TIEU_DE_DON = ['Mã đơn', 'Tàu (mã)', 'Ngày đi', 'Người lớn', 'Trẻ em (tính vé)', 'Bé miễn phí', 'Số chỗ', 'Trạng thái', 'Giữ đến', 'Tạo lúc', 'Họ tên', 'SĐT', 'Ghi chú', 'Số tiền', 'Dữ liệu đơn (không sửa tay)'];
   // SePay: giá người lớn rẻ nhất của từng tàu (lấy từ js/du-lieu-tau.js, npm test báo khi lệch).
   // Đơn có "Số tiền" thấp hơn số người lớn × giá này là bất thường: không tự xác nhận, để Ms Nguyên kiểm tra.
-  var GIA_SAN = { 'indochina-queen': 562000, 'indochina-star': 616000, 'ben-nghe': 469000, 'elite-of-saigon': 1969000, 'saigon-princess': 950000, 'ben-thanh-princess': 950000, 'stellar-of-saigon': 690000, 'stellar-of-saigon-chieu': 690000 };
+  var GIA_SAN = { 'indochina-queen': 562000, 'indochina-star': 616000, 'ben-nghe': 469000, 'elite-of-saigon': 1969000, 'saigon-princess': 950000, 'ben-thanh-princess': 950000, 'stellar-of-saigon': 690000 };
   var TIEU_DE_GIAO_DICH = ['Mã SePay', 'Thời gian', 'Ngân hàng', 'Tài khoản', 'Số tiền', 'Nội dung', 'Mã đơn', 'Kết quả'];
   var CD = {
     soCho: 'Số chỗ mỗi ngày', gioGiu: 'Số giờ giữ chỗ chờ chuyển khoản', tinhBe: 'Tính bé miễn phí vào số chỗ',

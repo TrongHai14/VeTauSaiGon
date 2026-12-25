@@ -5,6 +5,8 @@
 // Tên riêng (tên tàu, tên người, thương hiệu Vé Tàu Sài Gòn) giữ nguyên.
 
 var TU_DIEN_EN = {
+  'Tàu tạm ngưng nhận khách trong thời gian bảo trì. Mời quý khách chọn du thuyền khác, hoặc liên hệ Ms Nguyên 0948170036 để được tư vấn.': 'This cruise is not taking guests during maintenance. Please choose another cruise, or contact Ms Nguyên at 0948170036 for advice.',
+  'Xem các du thuyền khác': 'See other cruises',
   // ===== Chung: header, footer, nút =====
   'Vé Tàu': 'Vé Tàu',
   'Sài Gòn': 'Sài Gòn',
@@ -171,7 +173,6 @@ var TU_DIEN_EN = {
   'Đại lý chính thức Nguyên Nguyên Travel': 'Official agent Nguyên Nguyên Travel',
   '★ Đại lý chính thức Nguyên Nguyên Travel': '★ Official agent Nguyên Nguyên Travel',
   '– Đại lý chính thức Nguyên Nguyên Travel': '– Official agent Nguyên Nguyên Travel',
-  '★ Đại lý chính thức Nguyên Nguyên Travel · 7 du thuyền': '★ Official agent Nguyên Nguyên Travel · 7 cruises',
   'Công ty TNHH Nguyên Nguyên Global': 'Nguyen Nguyen Global Co., Ltd.',
   'Công Ty TNHH Nguyên Nguyên Global': 'Nguyen Nguyen Global Co., Ltd.',
   'Nguyên Nguyên Global': 'Nguyen Nguyen Global',
@@ -204,9 +205,7 @@ var TU_DIEN_EN = {
 
   // ===== Trang chủ =====
   'Vé du thuyền sông Sài Gòn – Ăn tối trên tàu | Vé Tàu Sài Gòn': 'Saigon River Dinner Cruise Tickets | Vé Tàu Sài Gòn',
-  '★ Đại lý chính thức · 7 du thuyền': '★ Official agent · 7 cruises',
   'Du thuyền ăn tối trên sông Sài Gòn': 'Dinner cruises on the Saigon River',
-  'Buffet, set menu và nhạc sống trên 7 du thuyền. Chọn tàu, chọn thực đơn và đặt chỗ trong vài phút.': 'Buffet, set menus and live music on 7 cruises. Pick a cruise, choose your menu and book in minutes.',
   'Du thuyền ăn tối': 'Dinner cruise',
   'trên sông Sài Gòn': 'on the Saigon River',
   'Tất cả du thuyền': 'All cruises',
@@ -307,6 +306,16 @@ var TU_DIEN_EN = {
   'Menu Chay': 'Vegetarian menu',
   'Menu Trẻ em': 'Kids menu',
   // Stellar of Saigon (tour tối và tour chiều)
+  'Stellar of Saigon: tour chiều trà chiều ngắm hoàng hôn (17h00) và tour tối set menu Âu, Nhật, Á, Việt, chay (19h45) trên sông Sài Gòn.': 'Stellar of Saigon: afternoon tea sunset tour (17:00) and evening tour with Western, Japanese, Asian, Vietnamese and vegetarian set menus (19:45) on the Saigon River.',
+  '2 tour mỗi ngày: trà chiều ngắm hoàng hôn và dạ tiệc tối': '2 tours a day: sunset afternoon tea and evening dinner',
+  'Nhạc sống piano, guitar, violin ở tầng thượng, bể sục Jacuzzi': 'Live piano, guitar and violin on the sundeck, Jacuzzi',
+  'Giờ trên là tour tối. Tour chiều The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00.': 'Times above are for the evening tour. The Stellar Sunset afternoon tour: boarding 16:00, departure 17:00, return 18:00.',
+  'Set menu – Tour chiều': 'Set menu – Afternoon tour',
+  'Set menu – Tour tối': 'Set menu – Evening tour',
+  'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.': 'The Stellar Sunset: boarding 16:00, departure 17:00, return 18:00. Published prices, VAT and service charge included. Drinks and personal expenses not included.',
+  'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.': 'Evening dinner: boarding 18:30, departure 19:45, return 21:45. Published prices, VAT and service charge included. Drinks and personal expenses not included.',
+  'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: tour tối chọn Menu Trẻ em; tour chiều hoặc vé lên tàu tính 85% giá người lớn.': 'Children aged 4 – under 11 with a meal: Kids menu on the evening tour; afternoon tour or boarding ticket at 85% of the adult price.',
+  'Tour chiều và tour tối là 2 chuyến khác nhau: mỗi đơn chỉ chọn món của 1 tour. Muốn đi cả 2 tour, vui lòng đặt 2 đơn.': 'The afternoon and evening tours are separate cruises: each booking can only include one tour. To join both, please make 2 bookings.',
   'Stellar of Saigon – Tour chiều': 'Stellar of Saigon – Sunset tour',
   'Stellar of Saigon: set menu Âu, Nhật, Á, Việt, chay trên sông Sài Gòn. Đón khách 18h30, tàu chạy 19h45, cập bến 21h45.': 'Stellar of Saigon: Western, Japanese, Asian, Vietnamese and vegetarian set menus on the Saigon River. Boarding 18:30, departure 19:45, return 21:45.',
   'Stellar of Saigon tour chiều: set trà chiều, ngắm hoàng hôn trên sông Sài Gòn. Đón khách 16h00, tàu chạy 17h00, cập bến 18h00.': 'Stellar of Saigon sunset tour: afternoon tea set and sunset views on the Saigon River. Boarding 16:00, departure 17:00, return 18:00.',
@@ -338,6 +347,19 @@ var TU_DIEN_EN = {
   'Set trà chiều – Trẻ em': 'Afternoon tea set – Child',
   'Vé lên tàu': 'Boarding ticket',
   'Vé lên tàu – Trẻ em': 'Boarding ticket – Child',
+  'Set menu – Tour chiều – Set trà chiều': 'Set menu – Afternoon tour – Afternoon tea set',
+  'Set menu – Tour chiều – Set trà chiều – Trẻ em': 'Set menu – Afternoon tour – Afternoon tea set – Child',
+  'Set menu – Tour chiều – Vé lên tàu': 'Set menu – Afternoon tour – Boarding ticket',
+  'Set menu – Tour chiều – Vé lên tàu – Trẻ em': 'Set menu – Afternoon tour – Boarding ticket – Child',
+  'Set menu – Tour tối – Menu Âu': 'Set menu – Evening tour – European menu',
+  'Set menu – Tour tối – Menu Nhật': 'Set menu – Evening tour – Japanese menu',
+  'Set menu – Tour tối – Menu Á': 'Set menu – Evening tour – Asian menu',
+  'Set menu – Tour tối – Menu Việt': 'Set menu – Evening tour – Vietnamese menu',
+  'Set menu – Tour tối – Menu Chay Việt': 'Set menu – Evening tour – Vietnamese vegetarian menu',
+  'Set menu – Tour tối – Menu Chay Âu': 'Set menu – Evening tour – Western vegetarian menu',
+  'Set menu – Tour tối – Menu Trẻ em': 'Set menu – Evening tour – Kids menu',
+  'Set menu – Tour tối – Vé lên tàu': 'Set menu – Evening tour – Boarding ticket',
+  'Set menu – Tour tối – Vé lên tàu – Trẻ em': 'Set menu – Evening tour – Boarding ticket – Child',
   'Set menu – Trà chiều – Set trà chiều': 'Set menu – Afternoon tea – Afternoon tea set',
   'Set menu – Trà chiều – Set trà chiều – Trẻ em': 'Set menu – Afternoon tea – Afternoon tea set – Child',
   'Set menu – Trà chiều – Vé lên tàu': 'Set menu – Afternoon tea – Boarding ticket',
@@ -882,7 +904,15 @@ var LOAI_TRE_EN = {
 
 // MAU_DICH_EN: câu có phần thay đổi (số, ngày, tên tàu…). [biểu thức, bản dịch hoặc hàm]
 var MAU_DICH_EN = [
-  [new RegExp('^Vé du thuyền ' + CAC_TAU_EN + ' – (Buffet, set menu|Buffet|Set menu) (tối|chiều) sông Sài Gòn \\| Vé Tàu Sài Gòn$'), function (_, tau, loai, buoi) { return tau + ' Cruise Tickets – ' + loai + (buoi === 'chiều' ? ' afternoon' : '') + ' on the Saigon River | Vé Tàu Sài Gòn'; }],
+  // Trang tàu tạm ẩn (đang bảo trì).
+  [/^Du thuyền (.+) đang bảo trì \| Vé Tàu Sài Gòn$/, '$1 cruise under maintenance | Vé Tàu Sài Gòn'],
+  [/^Du thuyền (.+) đang bảo trì$/, '$1 cruise under maintenance'],
+  [/^Du thuyền (.+) đang bảo trì, tạm ngưng nhận khách\.$/, 'The $1 cruise is under maintenance and not taking bookings for now.'],
+  // Số tàu tự đếm theo DANH_SACH_TAU (tàu tạm ẩn thì số giảm theo).
+  [/^★ Đại lý chính thức Nguyên Nguyên Travel · (\d+) du thuyền$/, '★ Official agent Nguyên Nguyên Travel · $1 cruises'],
+  [/^★ Đại lý chính thức · (\d+) du thuyền$/, '★ Official agent · $1 cruises'],
+  [/^Buffet, set menu và nhạc sống trên (\d+) du thuyền\. Chọn tàu, chọn thực đơn và đặt chỗ trong vài phút\.$/, 'Buffet, set menus and live music on $1 cruises. Pick a cruise, choose your menu and book in minutes.'],
+  [new RegExp('^Vé du thuyền ' + CAC_TAU_EN + ' – (Buffet, set menu|Buffet|Set menu) (tối|chiều và tối) sông Sài Gòn \\| Vé Tàu Sài Gòn$'), function (_, tau, loai, buoi) { return tau + ' Cruise Tickets – ' + loai + (buoi === 'tối' ? '' : ' afternoon & evening') + ' on the Saigon River | Vé Tàu Sài Gòn'; }],
   [new RegExp('^Du thuyền ' + CAC_TAU_EN + ' – ảnh (\\d+)$'), '$1 cruise – photo $2'],
   [new RegExp('^Du thuyền ' + CAC_TAU_EN + '$'), '$1 cruise'],
   [new RegExp('^Giới thiệu tàu ' + CAC_TAU_EN + '$'), 'About $1'],
@@ -941,6 +971,7 @@ var MAU_DICH_EN = [
 
 // Nhãn ô trẻ em (GIA_TRE_EM) và các câu ngắn khác.
 var NHAN_TRE_EM_EN = {
+  'Trẻ 4 – dưới 11 tuổi: chọn “Menu Trẻ em”, “Set trà chiều – Trẻ em” hoặc “Vé lên tàu – Trẻ em”. Bé dưới 4 tuổi thứ hai trở đi, hoặc trẻ không dùng bữa, tính 50% giá người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.': 'Children aged 4 – under 11: choose the “Kids menu”, “Afternoon tea set – Child” or “Boarding ticket – Child”. A second child under 4, or a child without a meal, is 50% of the adult price: please enter the number of children in the Notes box and Ms Nguyên will quote the price.',
   'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)': 'Under 4 (1 child with 2 adults, meal not included)',
   'Trẻ 4 – dưới 11 tuổi: chọn “Menu Trẻ em” hoặc “Vé lên tàu – Trẻ em”. Bé dưới 4 tuổi thứ hai trở đi, hoặc trẻ không dùng bữa, tính 50% giá người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.': 'Children aged 4 – under 11: choose the “Kids menu” or “Boarding ticket – Child”. A second child under 4, or a child without a meal, is 50% of the adult price: please enter the number of children in the Notes box and Ms Nguyên will quote the price.',
   'Trẻ 4 – dưới 11 tuổi: chọn “Set trà chiều – Trẻ em” hoặc “Vé lên tàu – Trẻ em”. Bé dưới 4 tuổi thứ hai trở đi, hoặc trẻ không dùng bữa, tính 50% giá người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.': 'Children aged 4 – under 11: choose “Afternoon tea set – Child” or “Boarding ticket – Child”. A second child under 4, or a child without a meal, is 50% of the adult price: please enter the number of children in the Notes box and Ms Nguyên will quote the price.',

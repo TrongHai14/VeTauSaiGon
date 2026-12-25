@@ -208,7 +208,7 @@ var CAU_HINH = {
         'Gói trang trí cơ bản': 'anh/ben-thanh-princess/khuyen-mai-goi-trang-tri-co-ban.jpg'
       }
     },
-    'stellar-of-saigon': {   // Stellar of Saigon (tour tối)
+    'stellar-of-saigon': {   // Stellar of Saigon
       daiDien: 'anh/stellar-of-saigon/dai-dien.jpg',
       thuVien: [
         'anh/stellar-of-saigon/tau-01.jpg',
@@ -221,19 +221,6 @@ var CAU_HINH = {
         'anh/stellar-of-saigon/tau-08.jpg',
         'anh/stellar-of-saigon/tau-09.jpg',
         'anh/stellar-of-saigon/hai-trinh.jpg'
-      ],
-      khuyenMai: {}
-    },
-    'stellar-of-saigon-chieu': {   // Stellar of Saigon – Tour chiều
-      daiDien: 'anh/stellar-of-saigon-chieu/dai-dien.jpg',
-      thuVien: [
-        'anh/stellar-of-saigon-chieu/tau-01.jpg',
-        'anh/stellar-of-saigon-chieu/tau-02.jpg',
-        'anh/stellar-of-saigon-chieu/tau-03.jpg',
-        'anh/stellar-of-saigon-chieu/tau-04.jpg',
-        'anh/stellar-of-saigon-chieu/tau-05.jpg',
-        'anh/stellar-of-saigon-chieu/tau-06.jpg',
-        'anh/stellar-of-saigon-chieu/hai-trinh.jpg'
       ],
       khuyenMai: {}
     },
@@ -346,8 +333,14 @@ var CAU_HINH = {
         'Trẻ em – Donald': ['anh/ben-thanh-princess/menu/set-tre-em-donald.jpg'],
       },
     },
-    'stellar-of-saigon': {   // Stellar of Saigon (tour tối)
-      'Set menu': {
+    'stellar-of-saigon': {   // Stellar of Saigon (2 tour: chiều và tối)
+      'Set menu – Tour chiều': {
+        'Set trà chiều': ['anh/stellar-of-saigon/menu/set-tra-chieu.jpg'],
+        'Set trà chiều – Trẻ em': ['anh/stellar-of-saigon/menu/set-tra-chieu-tre-em.jpg'],
+        'Vé lên tàu': ['anh/stellar-of-saigon/menu/ve-len-tau-chieu.jpg'],
+        'Vé lên tàu – Trẻ em': ['anh/stellar-of-saigon/menu/ve-len-tau-chieu-tre-em.jpg'],
+      },
+      'Set menu – Tour tối': {
         'Menu Âu': ['anh/stellar-of-saigon/menu/set-au-1.jpg', 'anh/stellar-of-saigon/menu/set-au-2.jpg'],
         'Menu Nhật': ['anh/stellar-of-saigon/menu/set-nhat.jpg'],
         'Menu Á': ['anh/stellar-of-saigon/menu/set-a-1.jpg', 'anh/stellar-of-saigon/menu/set-a-2.jpg'],
@@ -357,14 +350,6 @@ var CAU_HINH = {
         'Menu Trẻ em': ['anh/stellar-of-saigon/menu/set-tre-em-1.jpg', 'anh/stellar-of-saigon/menu/set-tre-em-2.jpg'],
         'Vé lên tàu': ['anh/stellar-of-saigon/menu/ve-len-tau.jpg'],
         'Vé lên tàu – Trẻ em': ['anh/stellar-of-saigon/menu/ve-len-tau-tre-em.jpg'],
-      },
-    },
-    'stellar-of-saigon-chieu': {   // Stellar of Saigon – Tour chiều
-      'Set menu – Trà chiều': {
-        'Set trà chiều': ['anh/stellar-of-saigon-chieu/menu/set-tra-chieu.jpg'],
-        'Set trà chiều – Trẻ em': ['anh/stellar-of-saigon-chieu/menu/set-tra-chieu-tre-em.jpg'],
-        'Vé lên tàu': ['anh/stellar-of-saigon-chieu/menu/ve-len-tau.jpg'],
-        'Vé lên tàu – Trẻ em': ['anh/stellar-of-saigon-chieu/menu/ve-len-tau-tre-em.jpg'],
       },
     },
   }

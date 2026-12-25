@@ -4,7 +4,7 @@ global.CAU_HINH = require('../js/cau-hinh.js').CAU_HINH;
 const dc = require('../js/dat-cho.js');
 const { DANH_SACH_TAU, LIEN_HE, CONG_TY, GIA_TRE_EM } = require('../js/du-lieu-tau.js');
 
-const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
+const tau = (slug) => require('../js/du-lieu-tau.js').TAT_CA_TAU.find((t) => t.slug === slug);
 const TT = CAU_HINH.thanhToan;
 const donBuffet = (them) => Object.assign({
   slugTau: 'indochina-queen', ngay: '2026-12-24', loai: 'buffet', buffetMa: '0:1',
@@ -56,7 +56,8 @@ test('kiemTraBuoc1: thieu tau / ngay qua khu / loai khong co / chua chon mon', (
   assert.deepStrictEqual(loi(donBuffet({ buffetMa: '' })), ['mon']);
   assert.deepStrictEqual(loi(donBuffet({ nguoiLon: 0 })), ['mon']);
   assert.deepStrictEqual(loi(donBuffet({ slugTau: 'saigon-princess' })), ['loai'], 'Princess khong co buffet');
-  assert.deepStrictEqual(loi(donBuffet({ slugTau: 'ben-nghe', loai: 'setMenu' })), ['mon'], 'Ben Nghe co set menu: chua chon suat nao');
+  assert.deepStrictEqual(loi(donBuffet({ slugTau: 'stellar-of-saigon', loai: 'setMenu' })), ['mon'], 'Stellar co set menu: chua chon suat nao');
+  assert.deepStrictEqual(loi(donBuffet({ slugTau: 'ben-nghe', loai: 'setMenu' })), ['slugTau'], 'Ben Nghe dang tam an: khong dat duoc');
   assert.deepStrictEqual(loi(donBuffet({ slugTau: 'indochina-star', loai: 'setMenu' })), ['loai'], 'Star chua co set menu');
   assert.deepStrictEqual(loi(donBuffet({ loai: 'setMenu', mon: {} })), ['mon']);
   assert.ok(dc.kiemTraBuoc1(donBuffet({ loai: 'setMenu', mon: { '1:0': 1 } }), DANH_SACH_TAU, homNay).hopLe);
@@ -289,4 +290,22 @@ test('uy tin: phieu co logo dau phieu va logo chim; buoc thanh toan va tom tat d
   for (const chu of ['Thanh toán cho đại lý chính thức', 'MST 0319143429', 'Chỉ chuyển vào 2 tài khoản ACB']) assert.ok(tt.includes(chu), chu);
   const tom = dc.taoTomTatDon(don, tau('indochina-queen'), GIA_TRE_EM, '');
   assert.ok(tom.includes('class="tt-dai-ly"') && tom.includes('Đại lý chính thức'));
+});
+
+test('Stellar: 1 tau 2 tour, gio don theo tour khach chon; 1 don chi 1 tour', () => {
+  const st = tau('stellar-of-saigon');
+  const chieu = st.bangGia.findIndex((b) => b.tieuDe === 'Set menu – Tour chiều');
+  const toi = st.bangGia.findIndex((b) => b.tieuDe === 'Set menu – Tour tối');
+  assert.ok(chieu >= 0 && toi >= 0);
+  const homNay = '2026-10-07';
+  const don = (mon) => ({ slugTau: 'stellar-of-saigon', ngay: '2026-10-20', loai: 'setMenu', mon });
+  assert.strictEqual(dc.gioChayDon(don({ [chieu + ':0']: 2 }), st).donKhach, '16h00');
+  assert.strictEqual(dc.gioChayDon(don({ [toi + ':0']: 2 }), st).donKhach, '18h30');
+  assert.ok(dc.kiemTraBuoc1(don({ [chieu + ':0']: 2, [chieu + ':1']: 1 }), DANH_SACH_TAU, homNay).hopLe);
+  const hai = dc.kiemTraBuoc1(don({ [chieu + ':0']: 1, [toi + ':0']: 1 }), DANH_SACH_TAU, homNay);
+  assert.ok(!hai.hopLe && /mỗi đơn chỉ chọn món của 1 tour/.test(hai.loi.mon), JSON.stringify(hai.loi));
+  // Phiếu và khung tóm tắt ghi giờ đón của tour chiều.
+  const d = Object.assign(don({ [chieu + ':0']: 2 }), { hoTen: 'A', soDienThoai: '0901234567', email: 'a@b.vn' });
+  assert.ok(dc.taoTomTatDon(d, st, GIA_TRE_EM, '').includes('Đón 16h00'));
+  assert.ok(!require('../js/du-lieu-tau.js').DANH_SACH_TAU.some((t) => t.slug === 'stellar-of-saigon-chieu'), 'khong con muc tour chieu rieng');
 });

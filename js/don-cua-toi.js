@@ -24,7 +24,8 @@ function khoiChayTrangDonCuaToi() {
   var coOnline = !!hamLichCho.urlLichOnline();
   oTuCapNhat.hidden = !coOnline;
 
-  function tauCua(banGhi) { return timTauTheoSlug(DANH_SACH_TAU, banGhi.don.slugTau); }
+  // Tìm cả tàu đang tạm ẩn (bảo trì) để đơn đã đặt trước vẫn hiện.
+  function tauCua(banGhi) { return timTauTheoSlug((typeof TAT_CA_TAU !== 'undefined' ? TAT_CA_TAU : DANH_SACH_TAU), banGhi.don.slugTau); }
 
   function ve() {
     var ds = layDonCuaToi(kho).filter(tauCua);

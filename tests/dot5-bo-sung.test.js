@@ -106,9 +106,9 @@ test('tao-phieu chay that: tre em tinh ve va be mien phi nhap am khong lam tong 
 
 test('tao-phieu chay that: set menu nhieu mon cong dung tien, bo mon so 0 / am / chu', async () => {
   const t = dungTrang();
-  t.chonTau('ben-nghe', 'setMenu');
+  t.chonTau('indochina-queen', 'setMenu');
   const ten = t.khungMon.fields.filter((f) => f.name.startsWith('mon:')).map((f) => f.name);
-  assert.strictEqual(ten.length, 8);
+  assert.strictEqual(ten.length, 11);
   t.truong(ten[0]).value = '2'; t.truong(ten[1]).value = '3'; t.truong(ten[2]).value = '-4'; t.truong(ten[3]).value = 'x';
   await t.nop();
   const nd = t.daKy()[0];
@@ -116,22 +116,22 @@ test('tao-phieu chay that: set menu nhieu mon cong dung tien, bo mon so 0 / am /
   const ht = require('../js/hien-thi.js');
   const { DANH_SACH_TAU } = require('../js/du-lieu-tau.js');
   const gia = {};
-  for (const nhom of ht.layThucDonTheoLoai(DANH_SACH_TAU.find((x) => x.slug === 'ben-nghe')).setMenu) for (const d of nhom.dong) gia['mon:' + d.ma] = d.gia;
+  for (const nhom of ht.layThucDonTheoLoai(DANH_SACH_TAU.find((x) => x.slug === 'indochina-queen')).setMenu) for (const d of nhom.dong) gia['mon:' + d.ma] = d.gia;
   assert.strictEqual(nd.g, 2 * gia[ten[0]] + 3 * gia[ten[1]]);
-  assert.ok(/Menu Bến Nghé/i.test(t.phanTu['#khung-phieu'].innerHTML));
+  assert.ok(/Set menu/i.test(t.phanTu['#khung-phieu'].innerHTML));
 });
 
 test('tao-phieu chay that: doi tau/loai roi tao lai, o mon duoc ve lai, khong giu so luong cua tau cu', async () => {
   const t = dungTrang();
   t.chonTau('indochina-queen', 'buffet');
   t.truong('nguoiLon').value = '7';
-  t.chonTau('ben-nghe', 'setMenu');
+  t.chonTau('saigon-princess', 'setMenu');
   assert.strictEqual(t.truong('nguoiLon'), undefined, 'o nguoi lon cua buffet khong con khi o set menu');
   t.truong(t.khungMon.fields.find((f) => f.name.startsWith('mon:')).name).value = '1';
   await t.nop();
   const nd = t.daKy()[0];
   assert.ok(nd, t.thongBao());
-  assert.strictEqual(nd.t, "ben-nghe"); assert.strictEqual(nd.nl, 1, "set menu 1 mon = 1 khach");
+  assert.strictEqual(nd.t, "saigon-princess"); assert.strictEqual(nd.nl, 1, "set menu 1 mon = 1 khach");
   t.chonTau('indochina-queen', 'buffet');
   assert.strictEqual(t.truong('nguoiLon').value, '2', 've lai o mac dinh, khong giu 7');
 });

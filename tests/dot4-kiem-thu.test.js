@@ -14,7 +14,7 @@ const { DANH_SACH_TAU, LIEN_HE, GIA_TRE_EM } = require('../js/du-lieu-tau.js');
 
 const GOC = path.join(__dirname, '..');
 const doc = (rel) => fs.readFileSync(path.join(GOC, rel), 'utf8');
-const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
+const tau = (slug) => require('../js/du-lieu-tau.js').TAT_CA_TAU.find((t) => t.slug === slug);
 const ngayLich = (html) => (html.match(/data-ngay="[^"]+"/g) || []);
 const demTrong = (html) => (html.match(/lich-trong/g) || []).length;
 // Bo the HTML de lay chu khach nhin thay.
@@ -92,7 +92,7 @@ test('lich: gia tri la, null, undefined, chuoi rong trong LICH_CHO coi la con ch
   assert.strictEqual(lc.trangThaiNgay('a', '2099-01-02', '2099-01-01', {}), 'con');
 });
 
-test('lich: du lieu LICH_CHO that chi co gia tri hop le va ngay dung dinh dang, du 6 tau', () => {
+test('lich: du lieu LICH_CHO that chi co gia tri hop le va ngay dung dinh dang, du cac tau', () => {
   for (const t of DANH_SACH_TAU) assert.ok(lc.LICH_CHO[t.slug], t.slug + ' co trong LICH_CHO');
   for (const slug of Object.keys(lc.LICH_CHO)) {
     assert.ok(tau(slug), slug + ' la tau co that');
@@ -328,7 +328,7 @@ test('nut lien he noi: mo/dong, aria-expanded, Esc, bam ra ngoai, bam ben trong 
 });
 
 test('nut lien he noi: co o moi trang khach, khong co o trang noi bo; ban dau aria-expanded=false', () => {
-  for (const f of ['index.html', 'faq.html', 'chinh-sach.html', 'dat-cho.html', 'tau/indochina-queen.html', 'tau/ben-nghe.html']) {
+  for (const f of ['index.html', 'faq.html', 'chinh-sach.html', 'dat-cho.html', 'tau/indochina-queen.html', 'tau/elite-of-saigon.html']) {
     const h = doc(f);
     assert.ok(h.includes('id="lien-he-noi"'), f);
     assert.ok(/class="lh-mo"[^>]*aria-expanded="false"|aria-expanded="false"[^>]*class="lh-mo"/.test(h), f + ' aria-expanded ban dau');

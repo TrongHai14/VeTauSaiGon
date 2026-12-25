@@ -1,7 +1,9 @@
 # Vé Tàu Sài Gòn
 
 Web đặt vé du thuyền ăn tối trên sông Sài Gòn của **Công ty TNHH Nguyên Nguyên Global** (Đại lý chính thức).
-Gồm 7 tàu: Indochina Star, Bến Nghé, Indochina Queen, Elite of Saigon, Saigon Princess, Bến Thành Princess và Stellar of Saigon (tour tối và tour chiều).
+Gồm 7 tàu: Indochina Star, Bến Nghé, Indochina Queen, Elite of Saigon, Saigon Princess, Bến Thành Princess và Stellar of Saigon (1 trang, 2 tour: chiều và tối).
+
+**Tạm ẩn tàu (bảo trì):** thêm dòng `tamAn: true,` vào tàu trong `js/du-lieu-tau.js` rồi chạy `node cong-cu/tao-trang.js`. Tàu biến mất khỏi trang chủ, đặt chỗ, sitemap; trang tàu chỉ báo "đang bảo trì"; đơn cũ vẫn xem được. Hiện lại: xóa dòng đó rồi chạy lại. Hiện **Bến Nghé đang tạm ẩn** (từ 25/12/2026).
 
 Web tĩnh, chỉ dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện và không cần build.
 

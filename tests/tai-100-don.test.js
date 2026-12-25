@@ -56,7 +56,7 @@ function taoSheet(toiDaLan) {
 }
 const vn = new Date(Date.now() + 7 * 3600e3);
 const MA = 'VT' + String(vn.getUTCFullYear() % 100).padStart(2, '0') + String(vn.getUTCMonth() + 1).padStart(2, '0') + String(vn.getUTCDate()).padStart(2, '0');
-const TAU = ['indochina-star', 'ben-nghe', 'indochina-queen', 'elite-of-saigon', 'saigon-princess', 'ben-thanh-princess', 'stellar-of-saigon', 'stellar-of-saigon-chieu'];
+const TAU = ['indochina-star', 'ben-nghe', 'indochina-queen', 'elite-of-saigon', 'saigon-princess', 'ben-thanh-princess', 'stellar-of-saigon'];
 const ma = (i) => MA + 'L' + String(i).padStart(3, '0');
 const sdt = (i) => '09' + String(10000000 + i);
 

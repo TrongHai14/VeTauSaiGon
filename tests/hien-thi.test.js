@@ -4,7 +4,7 @@ global.CAU_HINH = require('../js/cau-hinh.js').CAU_HINH;
 const ht = require('../js/hien-thi.js');
 const { DANH_SACH_TAU, LIEN_HE } = require('../js/du-lieu-tau.js');
 
-const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
+const tau = (slug) => require('../js/du-lieu-tau.js').TAT_CA_TAU.find((t) => t.slug === slug);
 
 test('dinhDangGia: duong chay thuan loi va gia tri khong hop le', () => {
   assert.strictEqual(ht.dinhDangGia(616000), '616.000 VND');

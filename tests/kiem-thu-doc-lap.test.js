@@ -12,7 +12,7 @@ const { DANH_SACH_TAU, GIA_TRE_EM, LIEN_HE, CONG_TY } = require('../js/du-lieu-t
 
 const GOC = path.join(__dirname, '..');
 const doc = (rel) => fs.readFileSync(path.join(GOC, rel), 'utf8');
-const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
+const tau = (slug) => require('../js/du-lieu-tau.js').TAT_CA_TAU.find((t) => t.slug === slug);
 const HOM_NAY = '2026-10-10';
 const don = (them) => Object.assign({
   slugTau: 'indochina-queen', ngay: '2026-12-31', loai: 'buffet', buffetMa: '0:1', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {},
@@ -65,7 +65,7 @@ test('moi hang buffet cua moi tau: nguoi lon x gia, tre 50% lam tron neu tau co 
       dem++;
     }
   }
-  assert.ok(dem >= 7);
+  assert.ok(dem >= 3);
 });
 
 test('tau khong co buffet (Princess x2) hoac khong co set menu (Star): khong tinh tien, khong cho dat', () => {

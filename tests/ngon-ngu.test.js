@@ -34,7 +34,7 @@ function thieuBanDich(dsChu) {
   return [...new Set(dsChu)].filter((s) => nn.dichChuoi(s, 'en') === null);
 }
 
-const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
+const tau = (slug) => require('../js/du-lieu-tau.js').TAT_CA_TAU.find((t) => t.slug === slug);
 const donMau = (them) => Object.assign({
   slugTau: 'indochina-queen', ngay: '2999-12-24', loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEm50: 1, treEmMienPhi: 1, mon: {},
   hoTen: 'A', soDienThoai: '0392082288', email: 'a@b.vn', ghiChu: '', vat: false, dongY: true,
@@ -89,7 +89,7 @@ test('trang dat cho: chon mon, tom tat, thanh toan, canh bao, bao loi deu co ban
   chu.push(...layChu(dc.taoKhoiMsNguyen(true, donMau())));
   // Mọi thông báo lỗi của bước 1 và bước 2.
   const loi1 = [donMau({ slugTau: 'x' }), donMau({ ngay: '2000-01-01' }), donMau({ loai: 'x' }), donMau({ buffetMa: '' }), donMau({ nguoiLon: 0 }),
-    donMau({ loai: 'setMenu', mon: {} }), donMau({ slugTau: 'saigon-princess' }), donMau({ slugTau: 'ben-nghe', loai: 'setMenu' })];
+    donMau({ loai: 'setMenu', mon: {} }), donMau({ slugTau: 'saigon-princess' }), donMau({ slugTau: 'indochina-queen', loai: 'setMenu', mon: {} }), donMau({ slugTau: 'stellar-of-saigon', loai: 'setMenu', mon: { '0:0': 1, '1:0': 1 } })];
   for (const d of loi1) chu.push(...Object.values(dc.kiemTraBuoc1(d, DANH_SACH_TAU, '2026-10-14').loi));
   const loi2 = dc.kiemTraBuoc2(donMau({ hoTen: '', soDienThoai: '1', email: '', dongY: false, vat: true }));
   chu.push(...Object.values(loi2.loi));

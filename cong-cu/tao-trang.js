@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const GOC = path.join(__dirname, '..');
-const { DANH_SACH_TAU, CONG_TY, CHINH_SACH_CHUNG, LINK_BAN_DO, GIA_TRE_EM, LIEN_HE } = require(path.join(GOC, 'js/du-lieu-tau.js'));
+const { DANH_SACH_TAU, TAT_CA_TAU, CONG_TY, CHINH_SACH_CHUNG, LINK_BAN_DO, GIA_TRE_EM, LIEN_HE } = require(path.join(GOC, 'js/du-lieu-tau.js'));
 const { CAU_HINH } = require(path.join(GOC, 'js/cau-hinh.js'));
 global.CAU_HINH = CAU_HINH;
 // Bản sửa đã duyệt (js/du-lieu-sua.js) đè lên dữ liệu gốc, để trang sinh ra (giá trong thẻ chia sẻ, JSON-LD) khớp web.
@@ -159,7 +159,7 @@ ${CHINH_SACH_CHUNG.map((m) => `            <li><a href="${tt}chinh-sach.html#${m
   <div class="thanh-lien-he" id="thanh-lien-he" hidden></div>${noiBo ? '' : '\n' + lienHeNoi()}`;
 }
 
-const MO_TA_CHU = 'Đặt vé du thuyền ăn tối trên sông Sài Gòn: 7 du thuyền, buffet và set menu, đón khách tại Cảng Sài Gòn. Liên hệ Ms Nguyên 0948170036.';
+const MO_TA_CHU = 'Đặt vé du thuyền ăn tối trên sông Sài Gòn: ' + DANH_SACH_TAU.length + ' du thuyền, buffet và set menu, đón khách tại Cảng Sài Gòn. Liên hệ Ms Nguyên 0948170036.';
 // --ra <thư mục>: ghi ra thư mục khác (test dùng để so với file trong repo mà không ghi đè).
 const viTriRa = process.argv.indexOf('--ra');
 const THU_MUC_RA = viTriRa > 0 && process.argv[viTriRa + 1] ? path.resolve(process.argv[viTriRa + 1]) : GOC;
@@ -213,9 +213,9 @@ ghi('index.html', `${dau('', { tieuDe: 'Vé du thuyền sông Sài Gòn – Ăn 
 ${MAN_MO_DAU}${header('')}
   <section class="hero hero-toan-man">
     <div class="khung">
-      <span class="nhan-hero">★ ${e(CONG_TY.vaiTro)} · 7 du thuyền</span>
+      <span class="nhan-hero">★ ${e(CONG_TY.vaiTro)} · ${DANH_SACH_TAU.length} du thuyền</span>
       <h1>Du thuyền ăn tối <em>trên sông Sài Gòn</em></h1>
-      <p>Buffet, set menu và nhạc sống trên 7 du thuyền. Chọn tàu, chọn thực đơn và đặt chỗ trong vài phút.</p>
+      <p>Buffet, set menu và nhạc sống trên ${DANH_SACH_TAU.length} du thuyền. Chọn tàu, chọn thực đơn và đặt chỗ trong vài phút.</p>
       <a class="nut nut-hero" href="#dat-ngay">Đặt chỗ ngay</a>
     </div>
     <a class="hero-xuong" href="#dat-ngay" aria-label="Xem tiếp" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -725,8 +725,9 @@ ${script('', SCRIPT_CHUNG.concat(['xac-thuc.js']))}
 // ---------- tau/*.html ----------
 for (const t of DANH_SACH_TAU) {
   const nhanTau = layNhanTau(t).join(', ').toLowerCase().replace('buffet', 'Buffet').replace(/^set menu/, 'Set menu');
-  // Tour chạy trước 18h (Stellar tour chiều) ghi "chiều", còn lại "tối".
-  const buoi = parseInt((t.gioChay && t.gioChay.khoiHanh) || '19', 10) < 18 ? 'chiều' : 'tối';
+  // Tàu có tour chạy trước 18h (Stellar: tour chiều) ghi "chiều và tối", còn lại "tối".
+  const cacGio = (t.bangGia || []).map((b) => b.gioChay).filter(Boolean).concat(t.gioChay ? [t.gioChay] : []);
+  const buoi = cacGio.some((g) => parseInt(g.khoiHanh || '19', 10) < 18) ? 'chiều và tối' : 'tối';
   const tieuDe = 'Vé du thuyền ' + t.ten + ' – ' + nhanTau + ' ' + buoi + ' sông Sài Gòn | Vé Tàu Sài Gòn';
   const giaTu = giaThapNhat(t);
   const urlTau = TEN_MIEN + '/tau/' + t.slug + '.html';
@@ -755,6 +756,25 @@ ${script('../', SCRIPT_CHUNG)}
   <script>khoiChayTrangTau();</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 ${script('../', ['hieu-ung.js', 'chuyen-canh.js'])}
+</body>
+</html>
+`);
+}
+// ---------- Tàu tạm ẩn (tamAn: true, đang bảo trì): trang tàu chỉ báo tạm ngưng, không bán, không vào sitemap ----------
+for (const t of TAT_CA_TAU.filter((x) => x.tamAn)) {
+  ghi(path.join('tau', t.slug + '.html'), `${dau('../', { tieuDe: 'Du thuyền ' + t.ten + ' đang bảo trì | Vé Tàu Sài Gòn', moTa: 'Du thuyền ' + t.ten + ' đang bảo trì, tạm ngưng nhận khách.', anh: '', url: TEN_MIEN + '/tau/' + t.slug + '.html', anChiMuc: true })}
+<body>
+${header('../')}
+  <main class="khung">
+    <div class="dau-trang-dat" style="padding:48px 0">
+      <h1>Du thuyền ${e(t.ten)} đang bảo trì</h1>
+      <p>Tàu tạm ngưng nhận khách trong thời gian bảo trì. Mời quý khách chọn du thuyền khác, hoặc liên hệ Ms Nguyên 0948170036 để được tư vấn.</p>
+      <p style="margin-top:16px"><a class="nut" href="../index.html#danh-sach">Xem các du thuyền khác</a> <a class="nut nut-vien" href="../dat-cho.html">Đặt chỗ</a></p>
+    </div>
+  </main>
+${footer('../')}
+${script('../', SCRIPT_CHUNG)}
+  <script>apDungCauHinhChung('../');</script>
 </body>
 </html>
 `);

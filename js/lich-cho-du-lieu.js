@@ -21,8 +21,6 @@ var LICH_CHO = {
   'ben-thanh-princess': {
   },
   'stellar-of-saigon': {
-  },
-  'stellar-of-saigon-chieu': {
   }
 };
 

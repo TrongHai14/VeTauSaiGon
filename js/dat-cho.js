@@ -400,6 +400,26 @@ function demKhach(don, tau, bangTreEm) {
   return { nguoiLon: nguoiLon, treEm50: treEm, treEmMienPhi: soNguyen(don.treEmMienPhi) };
 }
 
+// Tàu có nhiều tour trong ngày (Stellar of Saigon: tour chiều, tour tối): mỗi bảng set menu có gioChay riêng.
+// Các bảng có gioChay mà đơn đã chọn món (chỉ số bảng, không trùng).
+function cacBangGioDaChon(tau, don) {
+  tau = tauChoNgay(tau, don && don.ngay);
+  var bang = (tau && tau.bangGia) || [];
+  var mon = (don && don.loai === 'setMenu' && don.mon) || {};
+  var ds = [];
+  for (var k in mon) {
+    if (!Object.prototype.hasOwnProperty.call(mon, k) || !(soNguyen(mon[k]) > 0)) continue;
+    var i = parseInt(k, 10);
+    if (bang[i] && bang[i].gioChay && ds.indexOf(i) === -1) ds.push(i);
+  }
+  return ds;
+}
+// Giờ đón / khởi hành / cập bến của đơn: theo tour (bảng) khách chọn; tàu chỉ có 1 giờ chạy thì dùng tau.gioChay.
+function gioChayDon(don, tau) {
+  var ds = cacBangGioDaChon(tau, don);
+  return ds.length ? tauChoNgay(tau, don.ngay).bangGia[ds[0]].gioChay : ((tau && tau.gioChay) || {});
+}
+
 function kiemTraBuoc1(don, danhSachTau, homNay) {
   var loi = {};
   var tau = timTauTheoSlug(danhSachTau, don.slugTau);
@@ -417,6 +437,8 @@ function kiemTraBuoc1(don, danhSachTau, homNay) {
       else if (soNguyen(don.nguoiLon) < 1) loi.mon = 'Ít nhất 1 người lớn.';
     } else if (layDongDon(tau, don, null).length === 0) {
       loi.mon = 'Vui lòng chọn ít nhất 1 suất set menu.';
+    } else if (cacBangGioDaChon(tau, don).length > 1) {
+      loi.mon = 'Tour chiều và tour tối là 2 chuyến khác nhau: mỗi đơn chỉ chọn món của 1 tour. Muốn đi cả 2 tour, vui lòng đặt 2 đơn.';
     } else if (tau.motLoaiSetMoiDoan && cacLoaiSetDaChon(tau, don).length > 1) {
       loi.mon = 'Theo quy định của tàu, mỗi đoàn chọn thống nhất 01 loại set menu (suất trẻ em cũng cùng loại đó).';
     } else if (kiemTraMonTuChon(tau, don)) {
@@ -533,7 +555,7 @@ function giaDonDaDoi(don, tau, bangTreEm) {
 }
 // Lý do không cho chuyển khoản từ "Đơn của tôi"; '' là được.
 function lyDoKhoaThanhToan(don, tau, bangTreEm, bayGio) {
-  var gio = /^(\d{1,2})h(\d{2})$/.exec((tau.gioChay && tau.gioChay.khoiHanh) || '');
+  var gio = /^(\d{1,2})h(\d{2})$/.exec(gioChayDon(don, tau).khoiHanh || '');
   var mocChay = new Date(don.ngay + 'T' + (gio ? (gio[1].length < 2 ? '0' : '') + gio[1] + ':' + gio[2] : '23:59') + ':00+07:00').getTime();
   if (bayGio >= mocChay) return 'Đã qua giờ tàu chạy nên đơn này không còn chuyển khoản được. Vui lòng nhắn Zalo Ms Nguyên nếu cần hỗ trợ.';
   if (giaDonDaDoi(don, tau, bangTreEm)) return 'Giá hoặc thực đơn đã thay đổi từ lúc đặt. Vui lòng đặt lại hoặc nhắn Zalo Ms Nguyên trước khi chuyển khoản.';
@@ -935,7 +957,7 @@ function taoKhoiCocHtml(tong, nhanCoc) {
 function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
   var e = escapeHtmlDatCho;
   var tt = tomTatDon(don, tau, bangTreEm);
-  var gio = tau.gioChay || {};
+  var gio = gioChayDon(don, tau);
   // Ngày đặt = ngày khách tạo đơn; đơn cũ không có thì lấy ngày xác nhận.
   var ngayDat = laNgayCoThat(don.ngayDat) ? new Date(don.ngayDat + 'T00:00:00') : thongTin.ngayXacNhan;
   var hai = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -1006,7 +1028,7 @@ function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
 var MA_TAU_CODE = {
   'indochina-star': 'STAR', 'ben-nghe': 'BNGHE', 'indochina-queen': 'QUEEN',
   'elite-of-saigon': 'ELITE', 'saigon-princess': 'SGPRN', 'ben-thanh-princess': 'BTPRN',
-  'stellar-of-saigon': 'STLAR', 'stellar-of-saigon-chieu': 'SUNST'
+  'stellar-of-saigon': 'STLAR'
 };
 var KY_TU_CODE = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 function taoCodeVe(tau, ngayDi, ngauNhien) {
@@ -1337,7 +1359,7 @@ function taoTomTatDon(don, tau, bangTreEm, tienTo) {
   var anhDaiDien = hamHienThi.layAnhDaiDien(tau);
   var html = '<div class="tt-tau">' + (anhDaiDien ? hamHienThi.taoAnh(anhDaiDien.src, '', tienTo, false, tau.ten) : '') +
     '<div><strong>' + e(tau.ten) + '</strong><span>' + (laNgayCoThat(don.ngay) ? 'Ngày ' + e(dinhDangNgay(don.ngay)) : 'Chưa chọn ngày') +
-    (tau.gioChay && tau.gioChay.donKhach ? ' · Đón ' + e(tau.gioChay.donKhach) : '') + '</span></div></div>';
+    (gioChayDon(don, tau).donKhach ? ' · Đón ' + e(gioChayDon(don, tau).donKhach) : '') + '</span></div></div>';
   // Thông tin khách (tự cập nhật khi khách gõ) để khách kiểm tra lại trước khi đặt.
   var oKhach = function (nhan, giaTri) {
     var gt = String(giaTri || '').trim();
@@ -2136,7 +2158,8 @@ function khoiChayTrangXacNhan() {
   if (typeof apDungCauHinhChung === 'function') apDungCauHinhChung('');
   var goc = document.getElementById('xac-nhan');
   var don = giaiMaDon(location.hash);
-  var tau = laDonHopLe(don) ? timTauTheoSlug(DANH_SACH_TAU, don.slugTau) : null;
+  // Tìm cả tàu đang tạm ẩn (bảo trì) để đơn đã đặt trước vẫn xem được.
+  var tau = laDonHopLe(don) ? timTauTheoSlug((typeof TAT_CA_TAU !== 'undefined' ? TAT_CA_TAU : DANH_SACH_TAU), don.slugTau) : null;
   if (!tau) {
     // Không có đơn: vẫn giữ mục "Khoá ký phiếu" (để tạo/nạp khoá lần đầu), ẩn phần tạo phiếu.
     var oDon = goc.querySelector('#tom-tat-xac-nhan');
@@ -2276,7 +2299,7 @@ if (typeof module !== 'undefined') {
   module.exports = {
     taoLinkSuaDon,
     chuanHoaSoDienThoai, laEmail, laMaSoThue, timMon, layDongDon, tinhTongDon, demKhach, kiemTraBuoc1, kiemTraBuoc2,
-    taoMaDon, laMaDon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
+    taoMaDon, laMaDon, gioChayDon, cacBangGioDaChon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
     taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, tinhTienCoc, taoKhoiCocHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan, kiemTraMonTuChon, layMonTuChonDaChon, gonChonMon, khoaChonMon, layCacGoiDoUong, layGoiDoUongDaChon, soBePhuThuVuot, taoKhoiGoiDoUong,
     dinhDangNgay, ngayHomNayDiaPhuong, docThamSoUrl, layGiaTreEm, DIA_CHI_NHAN_EMAIL, URL_FORMSUBMIT
   };

@@ -10,7 +10,7 @@ const { DANH_SACH_TAU, LIEN_HE } = require('../js/du-lieu-tau.js');
 
 const GOC = path.join(__dirname, '..');
 const doc = (rel) => fs.readFileSync(path.join(GOC, rel), 'utf8');
-const tau = (slug) => DANH_SACH_TAU.find((t) => t.slug === slug);
+const tau = (slug) => require('../js/du-lieu-tau.js').TAT_CA_TAU.find((t) => t.slug === slug);
 
 // Mọi đường dẫn ảnh khai trong cau-hinh.js.
 function tatCaAnh() {
