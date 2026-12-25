@@ -997,30 +997,9 @@ function khoiChayTrangTau() {
     return;
   }
   if (!khung) return;
-  // Tàu có bảng giá 2027 mà chưa tới ngày áp dụng (01/01/2027, Bến Thành Princess 01/03/2027): cho khách xem trước (?gia=2027).
-  var ngay2027 = typeof ngayApDung2027 === 'function' ? ngayApDung2027(tau.slug) : NGAY_AP_DUNG_GIA_2027;
-  var nhanNgay2027 = ngay2027.split('-').reverse().join('/');
-  var truocNgay2027 = (function () {
-    var d = new Date(ngay2027 + 'T00:00:00Z');
-    d.setUTCDate(d.getUTCDate() - 1);
-    return d.toISOString().slice(0, 10).split('-').reverse().join('/');
-  })();
-  var coGia2027 = typeof tauTheoNgay === 'function' && !tau.la2027 && tauTheoNgay(tau, ngay2027) !== tau;
-  var xem2027 = coGia2027 && /[?&]gia=2027\b/.test(location.search);
-  if (xem2027) {
-    var ban2027 = tauTheoNgay(tau, ngay2027);
-    tau = {};
-    for (var kb in ban2027) if (Object.prototype.hasOwnProperty.call(ban2027, kb)) tau[kb] = ban2027[kb];
-    tau.xemTruoc2027 = true;
-  }
+  // Giá theo ngày: trang tàu hiện giá đang áp dụng hôm nay (từ 01/01/2027 tự đổi sang giá 2027, js/gia-2027.js).
+  // Khách bấm một ngày ở lịch thì sang trang đặt chỗ, giá và thực đơn tự tính theo ngày đã chọn. Không có nút chọn bảng giá riêng.
   khung.innerHTML = taoTrangTau(tau, LIEN_HE, '../');
-  if (coGia2027) {
-    var dauMuc = khung.querySelector('#thuc-don h2');
-    if (dauMuc) dauMuc.insertAdjacentHTML('afterend', '<div class="chon-bang-gia" role="group" aria-label="Bảng giá">' +
-      '<a href="' + escapeHtml(location.pathname) + '#thuc-don"' + (xem2027 ? '' : ' aria-current="true"') + '>Giá đến ' + truocNgay2027 + '</a>' +
-      '<a href="' + escapeHtml(location.pathname) + '?gia=2027#thuc-don"' + (xem2027 ? ' aria-current="true"' : '') + '>Giá từ ' + nhanNgay2027 + '</a></div>' +
-      (xem2027 ? '<p class="ghi-chu">Bảng giá, thực đơn và quy định áp dụng cho ngày đi từ ' + nhanNgay2027 + '. Khi đặt, chọn ngày từ ' + nhanNgay2027 + ' thì web tự tính theo giá này.</p>' : ''));
-  }
   var lichTau = null;
   try {
     if (typeof ganLichCho === 'function') {

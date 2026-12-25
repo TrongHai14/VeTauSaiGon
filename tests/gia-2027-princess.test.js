@@ -108,12 +108,11 @@ test('canh bao tre em Saigon Princess 2027: van bao phu thu 100.000 VND/be vuot 
   assert.deepStrictEqual(tt.dong[tt.dong.length - 1], { ten: "Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm 1 bé)", gia: 100000, soLuong: 1, thanhTien: 100000 });
 });
 
-test('trang tau: bang goi do uong chi de xem (khong chon duoc), danh sach mon tu chon co gia phu thu', () => {
+test('trang tau: khong con bang goi do uong, danh sach mon tu chon co gia phu thu', () => {
   const t27 = g.tauTheoNgay(SP, '2027-01-08');
   assert.ok(ht.layNhomThucDon(t27).every((n) => !/free-flow|ăn kèm/.test(n.tieuDe)));
   const html = ht.taoTrangTau(t27, require('../js/du-lieu-tau.js').LIEN_HE, '../');
-  assert.match(html, /Gói đồ uống không giới hạn \(free-flow\)/);
-  assert.match(html, /Essential – 2 giờ: <strong>400\.000 VND<\/strong> \/ khách/);
+  assert.ok(!/Gói đồ uống không giới hạn/.test(html), 'goi do uong da bo');
   assert.match(html, /Danh sách món – Set 4 món tự chọn/);
   assert.match(html, /Gan ngỗng áp chảo <b class="mtc-phu-thu">\+299\.000 VND<\/b>/);
 });
@@ -127,24 +126,14 @@ test('apDungGia2027 theo ngay: 01/01/2027 chua doi Ben Thanh, 01/03/2027 moi doi
   assert.ok(b.find((t) => t.slug === 'ben-thanh-princess').la2027);
 });
 
-test('goi do uong free-flow: chon goi + so khach, tu cong thanh dong rieng; tau khac khong co goi', () => {
+test('goi do uong free-flow da bo (Ferb 25/12: chi danh cho doan 30 khach): khong tau nao co goi, khong hien o chon goi', () => {
+  for (const t of [SP, BT]) {
+    for (const ngay of ['2026-12-30', '2027-01-08', '2027-03-05']) {
+      const tn = g.tauTheoNgay(t, ngay);
+      assert.strictEqual(dc.layCacGoiDoUong(tn).length, 0, t.slug + ' ' + ngay);
+      assert.ok(!tn.bangGia.some((b) => /đồ uống/i.test(b.tieuDe)), t.slug + ' ' + ngay);
+    }
+  }
   const t27 = g.tauTheoNgay(SP, '2027-01-08');
-  const cac = dc.layCacGoiDoUong(t27);
-  assert.deepStrictEqual(cac.map((x) => [x.ten, x.gia]), [['Essential – 2 giờ', 400000], ['Essential – 3 giờ', 650000], ['Premium – 2 giờ', 600000],
-    ['Premium – 3 giờ', 750000], ['Signature – 2 giờ', 750000], ['Signature – 3 giờ', 950000]]);
-  assert.strictEqual(dc.layCacGoiDoUong(SP).length, 0, 'gia 2026 chua co goi');
-  assert.strictEqual(dc.layCacGoiDoUong(g.tauTheoNgay(BT, '2027-03-05')).length, 6);
-  const premium3 = cac.find((x) => x.ten === 'Premium – 3 giờ').ma;
-  const k = dc.khoaChonMon;
-  const don = donMau({ mon: { '0:0': 1 }, doUong: { ma: premium3, soKhach: 2 },
-    chonMon: { [k('0:0', 0, 0)]: 1, [k('0:0', 1, 0)]: 1, [k('0:0', 2, 0)]: 1, [k('0:0', 3, 0)]: 1 } });
-  const tt = dc.tomTatDon(don, SP, GIA_TRE_EM);
-  assert.deepStrictEqual(tt.dong[tt.dong.length - 1], { ten: 'Gói đồ uống Premium – 3 giờ (free-flow)', gia: 750000, soLuong: 2, thanhTien: 1500000 });
-  assert.strictEqual(tt.tong, 1600000 + 1500000);
-  assert.ok(dc.kiemTraBuoc1(don, DANH_SACH_TAU, '2026-12-24').hopLe);
-  don.doUong.soKhach = 0;
-  assert.match(dc.kiemTraBuoc1(don, DANH_SACH_TAU, '2026-12-24').loi.mon, /Gói đồ uống/);
-  const html = dc.taoKhoiGoiDoUong(t27, donMau({ doUong: { ma: premium3, soKhach: 2 } }));
-  assert.match(html, /<option value="[^"]+" selected>Premium – 3 giờ – 750\.000 VND\/khách<\/option>/);
-  assert.ok(html.includes('name="doUong:soKhach"'));
+  assert.ok(!/doUong:ma/.test(dc.taoKhoiGoiDoUong(t27, donMau({}))));
 });

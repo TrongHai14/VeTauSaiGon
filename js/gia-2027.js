@@ -133,18 +133,6 @@ var GIA_2027 = {
         tieuDe: 'Món ăn kèm (gọi thêm)', chiXem: true, donVi: 'món',
         ghiChu: 'Gọi thêm khi lên tàu hoặc ghi ở ô Ghi chú khi đặt, Ms Nguyên sẽ báo lại.',
         dong: [{ ten: 'Măng tây luộc, cà rốt baby luộc, nụ bí luộc, bông cải xanh baby luộc hoặc hạt điều nướng', tenPhu: null, gia: 149000 }]
-      },
-      {
-        tieuDe: 'Gói đồ uống không giới hạn (free-flow)', chiXem: true, goiDoUong: true, donVi: 'khách',
-        ghiChu: 'Essential: bia Tiger, Saigon Special, nước ngọt, nước ép đóng hộp. Premium: thêm vang Accomplice Chardonnay/Shiraz. Signature: thêm gin, vodka, whiskey. Chọn gói và số khách dùng gói ngay khi đặt (set menu), web tự cộng vào tổng tiền.',
-        dong: [
-          { ten: 'Essential – 2 giờ', tenPhu: null, gia: 400000 },
-          { ten: 'Essential – 3 giờ', tenPhu: null, gia: 650000 },
-          { ten: 'Premium – 2 giờ', tenPhu: null, gia: 600000 },
-          { ten: 'Premium – 3 giờ', tenPhu: null, gia: 750000 },
-          { ten: 'Signature – 2 giờ', tenPhu: null, gia: 750000 },
-          { ten: 'Signature – 3 giờ', tenPhu: null, gia: 950000 }
-        ]
       }
     ],
     thucDonTuChon: {
@@ -238,18 +226,6 @@ var GIA_2027 = {
           { ten: 'Set 4 món tự chọn', tenPhu: 'Khai vị – Súp & Salad – Món chính – Tráng miệng', gia: 1500000, tuChon: 'set4' },
           { ten: 'Set 3 món tự chọn', tenPhu: 'Súp & Salad – Món chính – Tráng miệng', gia: 1100000, tuChon: 'set3' },
           { ten: 'Trẻ em – 3 món tự chọn', tenPhu: 'Kid\'s menu 3-course, 6–11 tuổi', gia: 850000, tuChon: 'treEm' }
-        ]
-      },
-      {
-        tieuDe: 'Gói đồ uống không giới hạn (free-flow)', chiXem: true, goiDoUong: true, donVi: 'khách',
-        ghiChu: 'Cùng nội dung gói như Saigon Princess: Essential (bia, nước ngọt, nước ép), Premium (thêm vang), Signature (thêm rượu mạnh). Chọn gói và số khách dùng gói ngay khi đặt (set menu), web tự cộng vào tổng tiền.',
-        dong: [
-          { ten: 'Essential – 2 giờ', tenPhu: null, gia: 400000 },
-          { ten: 'Essential – 3 giờ', tenPhu: null, gia: 650000 },
-          { ten: 'Premium – 2 giờ', tenPhu: null, gia: 600000 },
-          { ten: 'Premium – 3 giờ', tenPhu: null, gia: 750000 },
-          { ten: 'Signature – 2 giờ', tenPhu: null, gia: 750000 },
-          { ten: 'Signature – 3 giờ', tenPhu: null, gia: 950000 }
         ]
       }
     ],
