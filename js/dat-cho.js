@@ -175,19 +175,23 @@ function layDongDon(tau, don, bangTreEm) {
     if (tau.phuThuSetMotKhach && dong.length === 1 && dong[0].soLuong === 1) {
       dong.push({ ten: 'Phụ thu set menu cho 01 khách', gia: tau.phuThuSetMotKhach, soLuong: 1, thanhTien: tau.phuThuSetMotKhach });
     }
-    // Giá 2027 có mức phụ thu bé vượt cố định (2 tàu Princess: 100.000 VND/bé): tự cộng thành một dòng riêng.
-    var soBeVuot = soBePhuThuVuot(tau, don);
+    // Tàu có mức phụ thu bé vượt cố định (2 tàu Princess: 100.000 VND/bé, cả 2026 và 2027): tự cộng thành một dòng riêng vào tổng.
+    var soBeVuot = soBePhuThuVuot(tau, don, bangTreEm);
     if (soBeVuot > 0) {
-      var csBe = tau.giaTreEm.setMenu;
+      var csBe = chinhSachSetCoPhuThu(tau, bangTreEm);
       dong.push({ ten: 'Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm ' + csBe.beMienPhiMoiNguoiLon + ' bé)', gia: csBe.phuThuBeVuot, soLuong: soBeVuot, thanhTien: csBe.phuThuBeVuot * soBeVuot });
     }
   }
   return dong;
 }
 
-// Số bé miễn phí vượt giới hạn có phụ thu cố định (chỉ khi dữ liệu giá theo ngày có phuThuBeVuot riêng, ví dụ Princess 2027).
-function soBePhuThuVuot(tau, don) {
-  var cs = tau && tau.giaTreEm && tau.giaTreEm.setMenu;
+// Chính sách trẻ em set menu của tàu: dữ liệu theo ngày (giá 2027) nếu có, không thì bảng GIA_TRE_EM chung.
+function chinhSachSetCoPhuThu(tau, bangTreEm) {
+  return (tau && tau.giaTreEm && tau.giaTreEm.setMenu) || (tau ? layChinhSachTre(bangTreEm, tau.slug, 'setMenu') : null);
+}
+// Số bé miễn phí vượt giới hạn có phụ thu cố định (phuThuBeVuot, ví dụ 2 tàu Princess) – tính cho mọi ngày.
+function soBePhuThuVuot(tau, don, bangTreEm) {
+  var cs = chinhSachSetCoPhuThu(tau, bangTreEm);
   if (!cs || !cs.phuThuBeVuot || !cs.beMienPhiMoiNguoiLon || don.loai !== 'setMenu') return 0;
   var nhom = hamHienThi.layThucDonTheoLoai(tau).setMenu;
   var nguoiLon = 0;
@@ -340,7 +344,7 @@ function canhBaoTreEm(don, tau, bangTreEm) {
     // Tàu có mức phụ thu cố định cho bé vượt (ví dụ 2 tàu Princess: 100.000 VND/bé). Giá 2027 đã tự cộng vào đơn.
     return 'Theo quy định của tàu, ' + khach.nguoiLon + ' người lớn chỉ được kèm tối đa ' + gioiHan + ' bé miễn phí. Đơn có ' +
       khach.treEmMienPhi + ' bé, ' + (khach.treEmMienPhi - gioiHan) + ' bé vượt phụ thu ' + hamHienThi.dinhDangGia(cs.phuThuBeVuot) + '/bé.' +
-      (soBePhuThuVuot(tauNgay, don) > 0 ? ' Phụ thu đã cộng vào đơn.' : '');
+      (soBePhuThuVuot(tauNgay, don, bangTreEm) > 0 ? ' Phụ thu đã cộng vào đơn.' : '');
   }
   return 'Theo quy định của tàu, ' + khach.nguoiLon + ' người lớn chỉ được kèm tối đa ' + gioiHan +
     ' bé miễn phí. Đơn có ' + khach.treEmMienPhi + ' bé, Ms Nguyên sẽ thông báo lại phụ phí bổ sung (nếu có).';

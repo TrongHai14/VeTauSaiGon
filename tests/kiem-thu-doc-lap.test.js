@@ -79,10 +79,10 @@ test('tau khong co buffet (Princess x2) hoac khong co set menu (Star): khong tin
   }
 });
 
-test('set menu Princess (khong co chinh sach 50%): tre em khong bi tinh them, chi canh bao', () => {
+test('set menu Princess (khong co chinh sach 50%): be vuot (1 be/nguoi lon) phu thu 100.000 cong vao tong (Ferb 26/12/2026), co canh bao', () => {
   for (const s of ['saigon-princess', 'ben-thanh-princess']) {
     const d = don({ slugTau: s, loai: 'setMenu', mon: { '0:0': 2 }, treEm50: 4, treEmMienPhi: 3 });
-    assert.strictEqual(tong(d).tong, 2 * 980000, s);
+    assert.strictEqual(tong(d).tong, 2 * 980000 + 100000, s);
     assert.strictEqual(dc.soBeMienPhiVuot(d), 0, 'chi buffet moi co be vuot');
     assert.ok(dc.canhBaoTreEm(d, tau(s)), s);
   }
