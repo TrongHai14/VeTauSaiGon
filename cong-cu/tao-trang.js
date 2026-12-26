@@ -11,7 +11,7 @@ global.CAU_HINH = CAU_HINH;
 const { escapeHtml: e, taoKhoiChinhSach, taoTrangTau, taoTheTau, giaThapNhat, layNhanTau, dinhDangGia } = require(path.join(GOC, 'js/hien-thi.js'));
 
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-  '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap">';
+  '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap">';
 const SVG = (noiDung) => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + noiDung + '</svg>';
 const ICON_TAU = SVG('<path d="M3 17l1.5 3h15L21 17"/><path d="M5 17l-1-5h16l-1 5"/><path d="M7 12V7h10v5"/><path d="M12 4v3"/>');
 const ICON_DT = SVG('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>');
@@ -277,14 +277,14 @@ ${header('')}
       <form id="form-dat-cho" class="cot-form" novalidate>
         <section data-buoc="1">
           <div class="the-form">
-            <h2>${ICON_TAU}Du thuyền &amp; ngày</h2>
+            <h2>${ICON_TAU}Du thuyền và ngày</h2>
             <div class="luoi-form">
 ${o('dat-cho-tau', 'slugTau', 'Chọn du thuyền', '<select id="dat-cho-tau" name="slugTau"></select>')}
 ${o('dat-cho-ngay', 'ngay', '<span id="nhan-ngay-len-tau">Ngày lên tàu</span> <small id="ngay-da-chon"></small>', '<input type="hidden" id="dat-cho-ngay" name="ngay"><div class="lich-cho" id="lich-dat-cho" role="group" aria-labelledby="nhan-ngay-len-tau" aria-describedby="loi-ngay"></div>', ' ca-dong')}
             </div>
           </div>
           <div class="the-form">
-            <h2>${SVG('<path d="M7 3v8a2 2 0 002 2v8"/><path d="M11 3v8a2 2 0 01-2 2"/><path d="M17 21V3c-2 0-3 3-3 7s1 4 3 4"/>')}Chọn thực đơn &amp; số khách</h2>
+            <h2>${SVG('<path d="M7 3v8a2 2 0 002 2v8"/><path d="M11 3v8a2 2 0 01-2 2"/><path d="M17 21V3c-2 0-3 3-3 7s1 4 3 4"/>')}Chọn thực đơn và số khách</h2>
             <div id="khung-chon-mon"><noscript>Vui lòng bật JavaScript để đặt chỗ hoặc gọi 0948170036.</noscript></div>
           </div>
           <div class="nut-buoc"><button type="button" class="nut" data-hanh-dong="buoc-2">Tiếp tục</button></div>
@@ -366,7 +366,7 @@ ghi('xac-nhan.html', `${dau('', { tieuDe: 'Xác nhận thanh toán | Vé Tàu S�
 ${header('')}
   <main class="khung" id="xac-nhan" data-khong-dich>
     <div class="dau-trang-dat">
-      <h1>Xác nhận thanh toán &amp; tạo phiếu</h1>
+      <h1>Xác nhận thanh toán và tạo phiếu</h1>
       <p>Trang dành cho Ms Nguyên. Chỉ tạo phiếu khi đã thấy tiền vào tài khoản. Phiếu chỉ để khách lưu; khi lên tàu, nhân viên kiểm <b>code vé điện tử</b>.</p>
     </div>
     <div class="bo-cuc-dat">
@@ -408,7 +408,7 @@ ghi('chinh-sach.html', `${dau('', { tieuDe: 'Chính sách & điều kiện vé |
 ${header('')}
   <main class="khung">
     <div class="dau-trang-dat">
-      <h1>Chính sách &amp; điều kiện vé</h1>
+      <h1>Chính sách và điều kiện vé</h1>
       <p>Áp dụng cho vé du thuyền đặt qua ${e(CONG_TY.ten)}. Mỗi tàu có chính sách trẻ em riêng, xem mục Chính sách trẻ em bên dưới.</p>
     </div>
     <section class="muc" style="margin-top:16px">

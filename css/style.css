@@ -23,7 +23,7 @@
   --chu-y: #8A5A1F; --chu-y-nen: #F5EBDA;
   --loi-mau: #9B3B32; --loi-nen: #F6E6E1;
   --mo: #A8A39A;   /* chữ mờ: ngày đã qua, hết chỗ */
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --serif: 'Lora', 'Noto Serif', Georgia, 'Times New Roman', serif;
   /* Bo góc nhỏ cho toàn web (nút, ô nhập, thẻ, khung). Hình tròn (50%) giữ nguyên. */
   --bo-goc: 8px;
   --bong: 0 1px 2px rgba(27, 42, 65, .04);
@@ -1348,7 +1348,7 @@ html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-nga
 .chon-kieu-phieu small { color: var(--chu-phu); }
 #dong-tien-coc { margin: 8px 0 0; font-weight: 600; color: var(--dong-dam); }
 .phieu-coc { margin: 16px 0 4px; padding: 14px 18px 12px; background: #FBF6EC; border: 1.5px solid #B08D57; border-radius: 4px; color: #1B2A41; }
-.phieu-coc-tieu-de { margin: 0 0 8px; text-align: center; font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-size: 17px; font-weight: 700; color: #1B2A41; letter-spacing: .3px; }
+.phieu-coc-tieu-de { margin: 0 0 8px; text-align: center; font-family: var(--serif); font-size: 18px; font-weight: 600; color: #1B2A41; letter-spacing: .3px; }
 .phieu-coc-dong { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px solid #E5DCCD; font-size: 14px; }
 .phieu-coc-dong b { font-size: 16px; white-space: nowrap; }
 .phieu-coc-dong.da-coc b { color: #7A5C30; }
@@ -1388,12 +1388,6 @@ html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-nga
 .mtc-phu-thu { font-weight: 600; font-size: 12.5px; color: var(--dong-dam, #8a6a3a); }
 @media (max-width: 480px) { .tcm { padding: 10px; } .tcm-mon .dem-so { width: 108px; } }
 
-/* Gói đồ uống free-flow trong form đặt */
-.goi-do-uong { margin-top: 14px; padding: 14px; border: 1px solid var(--vien); border-radius: 4px; }
-.goi-do-uong.dang-chon { border-color: var(--chu); background: var(--trang); box-shadow: inset 2px 0 0 var(--dong); }
-.goi-do-uong .o-nhap { display: block; margin: 8px 0 4px; }
-.goi-do-uong .o-nhap span { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
-.goi-do-uong select { width: 100%; }
 
 /* Chi tiết đơn luôn thấy: cột phải dính khi cuộn (máy tính), thanh dưới mở được danh sách (điện thoại) */
 @media (min-width: 981px) { .cot-tom-tat { max-height: calc(100vh - 100px); overflow-y: auto; } }
@@ -1645,3 +1639,22 @@ html[data-giao-dien="toi"] .chan-trang { box-shadow: none; }
 @media print { .man-mo-dau, #danh-sach::before, .chan-trang::before { display: none !important; } }
 /* Các mảng tràn mép (nền đêm, đường sóng) không được tạo thanh cuộn ngang */
 html, body { overflow-x: clip; }
+
+/* =====================================================================
+   PHÔNG CHỮ (26/12/2026): tiêu đề Lora (dấu tiếng Việt
+   chuẩn, không chồng lệch), thân bài Be Vietnam Pro. Bỏ icon cạnh tiêu đề,
+   thay bằng gạch vàng mảnh; chừa chỗ cho dấu chồng (ố, ự, ẫ) ở cỡ lớn.
+   ===================================================================== */
+.the-form h2 > svg.icon, .muc > h2 > svg.icon, .the-tom-tat h2 > svg.icon { display: none; }
+.the-form h2 { display: flex; align-items: flex-start; gap: 12px; }
+.the-form h2::before { content: ''; flex: none; width: 22px; height: 1px; margin-top: .68em; background: var(--vang); }
+.hero-toan-man h1 { line-height: 1.16; }
+.tieu-de-tau h1, #danh-sach .khoi-dau h2, #danh-sach .the-tau h3 { line-height: 1.2; }
+.lo-chu { padding-top: .14em; margin-top: -.14em; }
+/* Thanh dưới trên điện thoại: tổng tiền luôn 1 dòng, nút gọn lại khi màn hẹp */
+.thanh-hang .gia-nho { flex: 1 1 auto; min-width: 0; }
+.thanh-hang .gia-nho small, .thanh-hang .gia-nho strong { white-space: nowrap; }
+@media (max-width: 400px) {
+  .thanh-hang .gia-nho strong { font-size: 16px; }
+  .thanh-hang .nut { padding-left: 12px; padding-right: 12px; }
+}

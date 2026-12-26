@@ -181,32 +181,10 @@ function layDongDon(tau, don, bangTreEm) {
       var csBe = tau.giaTreEm.setMenu;
       dong.push({ ten: 'Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm ' + csBe.beMienPhiMoiNguoiLon + ' bé)', gia: csBe.phuThuBeVuot, soLuong: soBeVuot, thanhTien: csBe.phuThuBeVuot * soBeVuot });
     }
-    // Gói đồ uống không giới hạn (free-flow) khách chọn kèm.
-    var goi = layGoiDoUongDaChon(tau, don);
-    if (goi) dong.push({ ten: 'Gói đồ uống ' + goi.ten + ' (free-flow)', gia: goi.gia, soLuong: goi.soKhach, thanhTien: goi.gia * goi.soKhach });
   }
   return dong;
 }
 
-// Các gói đồ uống của tàu: [{ ma: 'chiSoBang:chiSoDong', ten, gia }] từ bảng có goiDoUong (giá 2027 của 2 tàu Princess).
-function layCacGoiDoUong(tau) {
-  var ds = [];
-  var bangGia = (tau && tau.bangGia) || [];
-  for (var i = 0; i < bangGia.length; i++) {
-    if (!bangGia[i].goiDoUong) continue;
-    for (var j = 0; j < (bangGia[i].dong || []).length; j++) ds.push({ ma: i + ':' + j, ten: bangGia[i].dong[j].ten, gia: bangGia[i].dong[j].gia });
-  }
-  return ds;
-}
-function layGoiDoUongDaChon(tau, don) {
-  if (!don.doUong || typeof don.doUong !== 'object' || don.loai !== 'setMenu') return null;
-  var soKhach = soNguyen(don.doUong.soKhach);
-  var cac = layCacGoiDoUong(tau);
-  for (var i = 0; i < cac.length; i++) {
-    if (cac[i].ma === don.doUong.ma) return soKhach > 0 ? { ma: cac[i].ma, ten: cac[i].ten, gia: cac[i].gia, soKhach: soKhach } : null;
-  }
-  return null;
-}
 // Số bé miễn phí vượt giới hạn có phụ thu cố định (chỉ khi dữ liệu giá theo ngày có phuThuBeVuot riêng, ví dụ Princess 2027).
 function soBePhuThuVuot(tau, don) {
   var cs = tau && tau.giaTreEm && tau.giaTreEm.setMenu;
@@ -443,8 +421,6 @@ function kiemTraBuoc1(don, danhSachTau, homNay) {
       loi.mon = 'Theo quy định của tàu, mỗi đoàn chọn thống nhất 01 loại set menu (suất trẻ em cũng cùng loại đó).';
     } else if (kiemTraMonTuChon(tau, don)) {
       loi.mon = kiemTraMonTuChon(tau, don);
-    } else if (don.doUong && don.doUong.ma && soNguyen(don.doUong.soKhach) < 1) {
-      loi.mon = 'Gói đồ uống: vui lòng chọn số khách dùng gói (hoặc chọn "Không dùng gói").';
     }
   }
   return { hopLe: Object.keys(loi).length === 0, loi: loi };
@@ -903,7 +879,6 @@ function laDonHopLe(don) {
   if (don.loai !== 'buffet' && don.loai !== 'setMenu') return false;
   if (don.mon !== undefined && (typeof don.mon !== 'object' || don.mon === null)) return false;
   if (don.chonMon !== undefined && (typeof don.chonMon !== 'object' || don.chonMon === null)) return false;
-  if (don.doUong !== undefined && don.doUong !== null && typeof don.doUong !== 'object') return false;
   if (don.congTy !== undefined && (typeof don.congTy !== 'object' || don.congTy === null)) return false;
   return true;
 }
@@ -1283,7 +1258,6 @@ function taoKhoiChonMon(tau, don, bangTreEm, lienHe) {
     }
   }
   html += '</div>';
-  if (don.loai === 'setMenu') html += taoKhoiGoiDoUong(tau, don);
   html += '<p class="loi" data-loi="mon"></p>';
 
   var cs = (tau.giaTreEm && tau.giaTreEm[don.loai]) || layGiaTreEm(bangTreEm, tau.slug, don.loai) || {};
@@ -1302,26 +1276,6 @@ function taoKhoiChonMon(tau, don, bangTreEm, lienHe) {
   }
   if (cs.ghiChu) html += '<p class="ghi-chu">' + e(cs.ghiChu) + '</p>';
   html += '<p class="canh-bao-tre" data-canh-bao-tre' + (canhBaoTreEm(don, tau, bangTreEm) ? '' : ' hidden') + '>' + e(canhBaoTreEm(don, tau, bangTreEm) || '') + '</p>';
-  return html + '</div>';
-}
-
-// Chọn gói đồ uống không giới hạn (free-flow) kèm set menu: gói + thời lượng, số khách dùng gói (mặc định = số khách người lớn).
-function taoKhoiGoiDoUong(tau, don) {
-  var e = escapeHtmlDatCho;
-  var cac = layCacGoiDoUong(tau);
-  if (cac.length === 0) return '';
-  var chon = don.doUong && don.doUong.ma ? don.doUong.ma : '';
-  var html = '<div class="goi-do-uong' + (chon ? ' dang-chon' : '') + '"><h3 class="tieu-de-nhom">Gói đồ uống không giới hạn (free-flow)</h3>' +
-    '<p class="ghi-chu">Không bắt buộc. Essential: bia, nước ngọt, nước ép · Premium: thêm rượu vang · Signature: thêm gin, vodka, whiskey. Giá tính theo mỗi khách dùng gói.</p>' +
-    '<label class="o-nhap"><span>Chọn gói</span><select name="doUong:ma"><option value="">Không dùng gói</option>';
-  for (var i = 0; i < cac.length; i++) {
-    html += '<option value="' + e(cac[i].ma) + '"' + (cac[i].ma === chon ? ' selected' : '') + '>' + e(cac[i].ten) + ' – ' + e(hamHienThi.dinhDangGia(cac[i].gia)) + '/khách</option>';
-  }
-  html += '</select></label>';
-  if (chon) {
-    html += '<div class="dong-dem"><div><strong>Số khách dùng gói</strong><span>Mỗi khách dùng gói tính 1 suất</span></div>' +
-      taoODem('doUong:soKhach', soNguyen(don.doUong.soKhach), 0) + '</div>';
-  }
   return html + '</div>';
 }
 
@@ -1536,7 +1490,6 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
       if (!lanDau && dauGiaDacBiet.split('|').pop() !== String(la2027)) {
         don.mon = {};
         don.chonMon = {};
-        don.doUong = null;
         if (don.buffetMa && !timMon(tauDangXem, 'buffet', don.buffetMa)) don.buffetMa = '';
       }
       dauGiaDacBiet = dauMoi;
@@ -1729,7 +1682,6 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
     don.buffetMa = '';
     don.mon = {};
     don.chonMon = {};
-    don.doUong = null;
     don.treEm50 = 0;
     // Đổi tàu: ngày đang chọn mà tàu mới đã hết chỗ thì bỏ chọn.
     if (tau && don.ngay && ngayKhongDatDuoc(tau.slug, don.ngay)) { don.ngay = ''; el.ngay.value = ''; hienNgayDaChon(); }
@@ -1778,22 +1730,6 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
         veTomTat();
         return;
       }
-    } else if (o.name === 'doUong:ma') {
-      if (!o.value) {
-        don.doUong = null;
-      } else {
-        var cu = don.doUong && don.doUong.soKhach;
-        var tauDU = tauHienTai();
-        don.doUong = { ma: o.value, soKhach: cu || Math.max(1, demKhach(don, tauDU, bangTreEm).nguoiLon) };
-      }
-      veMon();
-      veTomTat();
-      return;
-    } else if (o.name === 'doUong:soKhach') {
-      if (don.doUong) don.doUong.soKhach = soNguyen(o.value);
-      xoaLoiTruong('mon');
-      veTomTat();
-      return;
     } else if (o.name.indexOf('chon:') === 0) {
       // Món của set tự chọn: mỗi phần không chọn quá số suất set.
       var phan = o.name.slice(5).split('|');
@@ -2300,7 +2236,7 @@ if (typeof module !== 'undefined') {
     taoLinkSuaDon,
     chuanHoaSoDienThoai, laEmail, laMaSoThue, timMon, layDongDon, tinhTongDon, demKhach, kiemTraBuoc1, kiemTraBuoc2,
     taoMaDon, laMaDon, gioChayDon, cacBangGioDaChon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
-    taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, tinhTienCoc, taoKhoiCocHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan, kiemTraMonTuChon, layMonTuChonDaChon, gonChonMon, khoaChonMon, layCacGoiDoUong, layGoiDoUongDaChon, soBePhuThuVuot, taoKhoiGoiDoUong,
+    taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, tinhTienCoc, taoKhoiCocHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan, kiemTraMonTuChon, layMonTuChonDaChon, gonChonMon, khoaChonMon, soBePhuThuVuot,
     dinhDangNgay, ngayHomNayDiaPhuong, docThamSoUrl, layGiaTreEm, DIA_CHI_NHAN_EMAIL, URL_FORMSUBMIT
   };
 }

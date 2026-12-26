@@ -130,10 +130,12 @@ test('goi do uong free-flow da bo (Ferb 25/12: chi danh cho doan 30 khach): khon
   for (const t of [SP, BT]) {
     for (const ngay of ['2026-12-30', '2027-01-08', '2027-03-05']) {
       const tn = g.tauTheoNgay(t, ngay);
-      assert.strictEqual(dc.layCacGoiDoUong(tn).length, 0, t.slug + ' ' + ngay);
       assert.ok(!tn.bangGia.some((b) => /đồ uống/i.test(b.tieuDe)), t.slug + ' ' + ngay);
     }
   }
+  // Mã chọn gói đã dọn hẳn (26/12): không còn hàm, form chọn món không có ô gói đồ uống.
+  assert.strictEqual(dc.layCacGoiDoUong, undefined);
+  assert.strictEqual(dc.taoKhoiGoiDoUong, undefined);
   const t27 = g.tauTheoNgay(SP, '2027-01-08');
-  assert.ok(!/doUong:ma/.test(dc.taoKhoiGoiDoUong(t27, donMau({}))));
+  assert.ok(!/doUong|đồ uống/.test(dc.taoKhoiChonMon(t27, donMau({ loai: 'setMenu' }), null)));
 });

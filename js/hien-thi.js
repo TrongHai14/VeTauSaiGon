@@ -329,7 +329,7 @@ function taoDongMon(tau, dong, loai, an, tienTo) {
     (dong.tenPhu ? '<span class="ten-phu">' + escapeHtml(dong.tenPhu) + '</span>' : '') +
     '<button type="button" class="nut-xem-menu" data-mo-anh="mon:' + dong.ma + '" data-i="0">' + icon('anh') + 'Xem menu</button></div>' +
     '<div class="gia"><strong>' + escapeHtml(dinhDangGia(dong.gia)) + '</strong><small>/ khách</small></div>' +
-    '<a class="nut nut-nho" href="' + escapeHtml(taoLinkDatCho(tienTo, tau.slug, tau.xemTruoc2027 ? null : dong.ma, loai)) + '">Đặt</a></div>';
+    '<a class="nut nut-nho" href="' + escapeHtml(taoLinkDatCho(tienTo, tau.slug, dong.ma, loai)) + '">Đặt</a></div>';
 }
 
 // Lời nhắn khi tàu không có (hoặc chưa có danh sách) một loại thực đơn.
@@ -465,7 +465,7 @@ function taoMucLichTrinh(tau) {
     for (var j = 0; j < tau.loTrinh.length; j++) html += '<li>' + escapeHtml(tau.loTrinh[j]) + '</li>';
     html += '</ol>';
   }
-  return html ? taoMuc('lich-trinh', 'gio', 'Giờ chạy &amp; lộ trình', html) : '';
+  return html ? taoMuc('lich-trinh', 'gio', 'Giờ chạy và lộ trình', html) : '';
 }
 
 // Ảnh để xem: ảnh đại diện + thư viện ảnh.
@@ -567,7 +567,7 @@ function taoTrangTau(tau, lienHe, tienTo) {
       ? taoMuc('tre-em', 'treEm', 'Chính sách trẻ em', taoDanhSachDau(tau.chinhSachTreEm)) : ''],
     ['giai-tri', 'Giải trí', tau.giaiTri && tau.giaiTri.length > 0
       ? taoMuc('giai-tri', 'nhac', 'Dịch vụ giải trí', taoDanhSachDau(tau.giaiTri)) : ''],
-    ['dieu-kien', 'Điều kiện vé', taoMuc('dieu-kien', 'khien', 'Điều kiện vé &amp; chính sách',
+    ['dieu-kien', 'Điều kiện vé', taoMuc('dieu-kien', 'khien', 'Điều kiện vé và chính sách',
       taoKhoiChinhSach((tau.chinhSachThem || []).concat(CHINH_SACH_CHUNG.filter(function (m) {
         return m.id !== 'tre-em-chung' && (!m.chiApDung || m.chiApDung.indexOf(tau.slug) !== -1);
       })), false) +
