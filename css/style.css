@@ -1687,3 +1687,26 @@ html:not([data-giao-dien="toi"])::view-transition { background: var(--nen); }
 html:not([data-giao-dien="toi"]) .chan-trang .nut-mxh { color: var(--chu) !important; }
 html:not([data-giao-dien="toi"]) .chan-trang .nut-mxh:hover { color: var(--dong-dam) !important; border-color: var(--dong-dam); }
 html:not([data-giao-dien="toi"]) .chan-trang strong { color: var(--chu); }
+
+/* =====================================================================
+   GIỚI THIỆU TÀU (26/12/2026): gọn, thoáng, không ô viền.
+   Điểm nổi bật: gạch vàng mảnh + chữ thường. Thông số: bảng 2 cột (nhãn | giá trị)
+   kẻ dòng mảnh. "Phù hợp": thẻ nhỏ viền mảnh.
+   ===================================================================== */
+.noi-bat { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 4px 0 28px; }
+.noi-bat li { display: block; position: relative; background: none; border: 0; border-radius: 0; padding: 0 0 0 26px; font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--chu); }
+.noi-bat li::before { content: ''; position: absolute; left: 0; top: .8em; width: 14px; height: 1px; background: var(--dong); }
+.noi-bat .icon { display: none; }
+
+.thong-so-tau { display: grid; grid-template-columns: 1fr; margin: 0; border-top: 1px solid var(--vien); }
+.thong-so-tau div { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: baseline; background: none !important; border: 0 !important; border-bottom: 1px solid var(--vien) !important; border-radius: 0; padding: 13px 0 !important; box-shadow: none !important; }
+.thong-so-tau dt { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--chu-phu); }
+.thong-so-tau dd { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--chu); }
+@media (max-width: 760px) {
+  .thong-so-tau div { grid-template-columns: 1fr; gap: 3px; padding: 12px 0 !important; }
+}
+.phu-hop { display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; align-items: baseline; margin-top: 20px; }
+.phu-hop-nhan { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--chu-phu); }
+.chip-phu-hop { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-phu-hop li { font-size: 13px; line-height: 1.4; padding: 5px 12px; border: 1px solid var(--vien); border-radius: 4px; color: var(--chu); }
+@media (max-width: 760px) { .phu-hop { grid-template-columns: 1fr; } }

@@ -14,7 +14,10 @@ test('noi dung co san trong HTML (khong can chay JavaScript)', () => {
     const h = doc('tau/' + t.slug + '.html');
     const than = h.slice(h.indexOf('id="noi-dung-tau"'));
     assert.ok(than.includes('<h1') && than.includes('id="gioi-thieu"') && than.includes('id="thuc-don"') && than.includes('thong-so-tau'), t.slug);
-    for (const x of t.thongSo) assert.ok(than.includes(x.giaTri.replace(/&/g, '&amp;')), x.giaTri);
+    for (const x of t.thongSo) {
+      const cacY = x.nhan === 'Phù hợp' ? x.giaTri.split(/,\s*/).map((s) => s.charAt(0).toUpperCase() + s.slice(1)) : [x.giaTri];
+      for (const y of cacY) assert.ok(than.includes(y.replace(/&/g, '&amp;')), y);
+    }
   }
 });
 

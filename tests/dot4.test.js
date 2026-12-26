@@ -19,7 +19,11 @@ test('thong so: 6 tau deu co Suc chua va So tang, hien o muc Gioi thieu va the t
     const trang = ht.taoTrangTau(t, LIEN_HE, '../');
     const gt = trang.slice(trang.indexOf('id="gioi-thieu"'), trang.indexOf('id="thuc-don"'));
     assert.ok(gt.includes('<dl class="thong-so-tau">'), t.slug + ' bang thong so');
-    for (const x of t.thongSo) assert.ok(gt.includes(ht.escapeHtml(x.giaTri)), t.slug + ' ' + x.nhan);
+    // "Phù hợp" hiện thành các thẻ nhỏ (26/12/2026): từng ý đều có mặt.
+    for (const x of t.thongSo) {
+      const cacY = x.nhan === 'Phù hợp' ? x.giaTri.split(/,\s*/).map((s) => s.charAt(0).toUpperCase() + s.slice(1)) : [x.giaTri];
+      for (const y of cacY) assert.ok(gt.includes(ht.escapeHtml(y)), t.slug + ' ' + x.nhan + ': ' + y);
+    }
     assert.ok(ht.taoTheTau(t, '').includes(ht.escapeHtml(t.thongSo.find((x) => x.nhan === 'Sức chứa').giaTri)), t.slug + ' the tau');
   }
   // Số liệu từ trang chính thức của tàu.

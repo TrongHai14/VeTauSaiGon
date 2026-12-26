@@ -413,21 +413,32 @@ function taoDanhSachMonTuChon(tau, nhom) {
   return html;
 }
 
-// Mục "Giới thiệu tàu": đoạn giới thiệu ngắn + các điểm nổi bật.
+// Mục "Giới thiệu tàu" (gọn, không ô viền – 26/12/2026): điểm nổi bật là danh sách có gạch vàng,
+// thông số là bảng 2 cột (nhãn | giá trị) kẻ dòng mảnh, "Phù hợp" tách thành các thẻ nhỏ.
+function tachPhuHop(giaTri) {
+  return String(giaTri || '').split(/,\s*/).map(function (s) { return s.trim(); }).filter(Boolean)
+    .map(function (s) { return s.charAt(0).toUpperCase() + s.slice(1); });
+}
 function taoMucGioiThieu(tau) {
   if (!tau.gioiThieu && !(tau.noiBat && tau.noiBat.length) && !(tau.thongSo && tau.thongSo.length)) return '';
   var html = tau.gioiThieu ? '<p class="gioi-thieu-tau">' + escapeHtml(tau.gioiThieu) + '</p>' : '';
   if (tau.noiBat && tau.noiBat.length) {
     html += '<ul class="noi-bat">';
-    for (var i = 0; i < tau.noiBat.length; i++) html += '<li>' + icon('dung') + '<span>' + escapeHtml(tau.noiBat[i]) + '</span></li>';
+    for (var i = 0; i < tau.noiBat.length; i++) html += '<li><span>' + escapeHtml(tau.noiBat[i]) + '</span></li>';
     html += '</ul>';
   }
   if (tau.thongSo && tau.thongSo.length) {
-    html += '<dl class="thong-so-tau">';
+    var phuHop = null;
+    var dongTS = '';
     for (var k = 0; k < tau.thongSo.length; k++) {
-      html += '<div><dt>' + escapeHtml(tau.thongSo[k].nhan) + '</dt><dd>' + escapeHtml(tau.thongSo[k].giaTri) + '</dd></div>';
+      if (tau.thongSo[k].nhan === 'Phù hợp' && tachPhuHop(tau.thongSo[k].giaTri).length > 1) { phuHop = tau.thongSo[k]; continue; }
+      dongTS += '<div><dt>' + escapeHtml(tau.thongSo[k].nhan) + '</dt><dd>' + escapeHtml(tau.thongSo[k].giaTri) + '</dd></div>';
     }
-    html += '</dl>';
+    if (dongTS) html += '<dl class="thong-so-tau">' + dongTS + '</dl>';
+    if (phuHop) {
+      html += '<div class="phu-hop"><span class="phu-hop-nhan">' + escapeHtml(phuHop.nhan) + '</span><ul class="chip-phu-hop">' +
+        tachPhuHop(phuHop.giaTri).map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') + '</ul></div>';
+    }
   }
   return taoMuc('gioi-thieu', 'tau', 'Giới thiệu tàu ' + escapeHtml(tau.ten), html);
 }
