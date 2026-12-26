@@ -34,7 +34,7 @@ for (const t of DANH_SACH_TAU) {
   test('tau/' + t.slug + '.html: data-tau, meta, og:image, khung, script', () => {
     const html = doc('tau/' + t.slug + '.html');
     assert.ok(html.includes('<body data-tau="' + t.slug + '">'));
-    const tieuDe = 'Vé du thuyền ' + t.ten + ' – ' + ({ 'indochina-star': 'Buffet', 'saigon-princess': 'Set menu', 'ben-thanh-princess': 'Set menu', 'stellar-of-saigon': 'Set menu' }[t.slug] || 'Buffet, set menu') + (t.slug === 'stellar-of-saigon' ? ' chiều và tối' : ' tối') + ' sông Sài Gòn | Vé Tàu Sài Gòn';
+    const tieuDe = 'Vé du thuyền ' + t.ten + ' – ' + ({ 'indochina-star': 'Buffet', 'saigon-princess': 'Set menu', 'ben-thanh-princess': 'Set menu', 'stellar-of-saigon': 'Set menu', 'elite-of-saigon': 'Buffet, set menu, set chill' }[t.slug] || 'Buffet, set menu') + (t.slug === 'stellar-of-saigon' ? ' chiều và tối' : ' tối') + ' sông Sài Gòn | Vé Tàu Sài Gòn';
     assert.strictEqual(title(html), tieuDe);
     assert.ok(meta(html, 'name', 'description').startsWith(t.moTaNgan) && meta(html, 'name', 'description').length <= 160, t.slug);
     assert.strictEqual(unesc(meta(html, 'property', 'og:title')), tieuDe);

@@ -234,8 +234,12 @@ var DANH_SACH_TAU = [
       },
       {
         tieuDe: 'Set chill – Tầng 3 (sân thượng)',
-        ghiChu: null,
-        dong: []
+        ghiChu: 'Elite Saigon Chill trên sân thượng tầng 3, giá công bố đã bao gồm VAT và phí dịch vụ. Gồm: 2 lon bia Heineken 300ml (đổi được sang 2 nước khác giá tương đương); nho, ô liu, táo; bánh mì, thịt nguội, phô mai dây, xúc xích, salami; bánh quy, hạt điều, nho khô, hạnh nhân. Trẻ em dưới 4 tuổi: miễn phí 01 bé khi đi kèm đủ 02 người lớn. Phụ thu lễ, Tết như buffet và set menu.',
+        dong: [
+          { ten: 'Elite Saigon Chill', tenPhu: null, gia: 988000 },
+          { ten: 'Elite Saigon Chill – Trẻ em dùng bữa', tenPhu: '4 đến dưới 11 tuổi, 85%', gia: 839800 },
+          { ten: 'Elite Saigon Chill – Trẻ em không dùng bữa', tenPhu: '50%', gia: 494000 }
+        ]
       },
       {
         tieuDe: 'Phụ thu dùng set menu trên tầng 3',

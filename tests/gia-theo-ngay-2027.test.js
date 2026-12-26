@@ -61,12 +61,14 @@ test('Elite 2027 (từ 01/01/2027, theo file Drive): buffet 2.189.000, set Âu 2
   const e27 = g.tauTheoNgay(e, '2027-01-01');
   const gia = (bang) => e27.bangGia[bang].dong.map((x) => x.gia);
   assert.deepStrictEqual(gia(1), [2519000, 2299000, 2299000, 2299000, 1969000, 1749000]);
-  assert.deepStrictEqual(gia(2), [988000]);
+  assert.deepStrictEqual(gia(2), [988000, 839800, 494000]);
   assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01', loai: 'setMenu', mon: { '1:0': 2, '1:5': 1 } }), e, GIA_TRE_EM).tong, Math.round((2519000 * 2 + 1749000) * 1.2), '01/01 phu thu 20%');
-  // Ảnh menu cũ vẫn giữ, thêm ảnh set chill.
+  // Ảnh menu cũ vẫn giữ; set chill dùng ảnh thực đơn mới (không ghi giá, Drive 26/12/2026) + 2 ảnh khay.
   assert.ok(ht.layAnhMon(e27, 'Set menu – Tầng 2', 'Menu Âu').length > 0);
-  assert.strictEqual(ht.layAnhMon(e27, 'Set chill – Tầng 3 (sân thượng)', 'Elite Saigon Chill')[0].src, 'anh/elite-of-saigon/menu/set-chill-2027.png');
-  assert.ok(fs.existsSync(path.join(__dirname, '..', 'anh/elite-of-saigon/menu/set-chill-2027.png')));
+  const anhChill = ht.layAnhMon(e27, 'Set chill – Tầng 3 (sân thượng)', 'Elite Saigon Chill').map((x) => x.src);
+  assert.deepStrictEqual(anhChill, ['anh/elite-of-saigon/menu/set-chill-1.jpg', 'anh/elite-of-saigon/menu/set-chill-menu.jpg', 'anh/elite-of-saigon/menu/set-chill-2.jpg']);
+  for (const a of anhChill) assert.ok(fs.existsSync(path.join(__dirname, '..', a)), a);
+  assert.ok(!fs.existsSync(path.join(__dirname, '..', 'anh/elite-of-saigon/menu/set-chill-2027.png')), 'anh cu ghi 1.089.000 da bo');
   assert.ok(/03\/09, 24\/11, 31\/12/.test(e27.bangGia[0].ghiChu), 'phu thu le 2027 them ngay');
 });
 

@@ -75,11 +75,12 @@ function giaThapNhat(tau) {
   return thapNhat;
 }
 
-// Loại dịch vụ của một bảng giá: 'buffet', 'setMenu' hoặc 'khac' (set chill…).
+// Loại dịch vụ của một bảng giá: 'buffet', 'setMenu' hoặc 'khac'.
+// Set chill (Elite, 26/12/2026) đặt theo suất như set menu nên nằm chung mục Set menu.
 function layLoaiBang(tieuDe) {
   var t = String(tieuDe);
   if (t.indexOf('Buffet') === 0) return 'buffet';
-  if (t.indexOf('Set menu') === 0) return 'setMenu';
+  if (t.indexOf('Set menu') === 0 || t.indexOf('Set chill') === 0) return 'setMenu';
   return 'khac';
 }
 

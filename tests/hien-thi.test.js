@@ -20,13 +20,13 @@ test('escapeHtml', () => {
 test('giaThapNhat: bo bang phu thu va suat tre em', () => {
   assert.strictEqual(ht.giaThapNhat(tau('indochina-queen')), 562000);
   assert.strictEqual(ht.giaThapNhat(tau('saigon-princess')), 950000, 'khong lay 850.000 cua menu tre em');
-  assert.strictEqual(ht.giaThapNhat(tau('elite-of-saigon')), 1969000, 'khong lay Menu Tre em 1.749.000 hay phu thu 490.000');
+  assert.strictEqual(ht.giaThapNhat(tau('elite-of-saigon')), 988000, 'set chill 988.000 (Ferb 26/12/2026); khong lay suat tre em hay phu thu 490.000');
 });
 
 test('layLoaiBang va layThucDonTheoLoai tach Buffet / Set menu', () => {
   assert.strictEqual(ht.layLoaiBang('Buffet – Tầng 1'), 'buffet');
   assert.strictEqual(ht.layLoaiBang('Set menu – Tầng 2'), 'setMenu');
-  assert.strictEqual(ht.layLoaiBang('Set chill – Tầng 3 (sân thượng)'), 'khac');
+  assert.strictEqual(ht.layLoaiBang('Set chill – Tầng 3 (sân thượng)'), 'setMenu', 'set chill dat theo suat nhu set menu');
   const q = ht.layThucDonTheoLoai(tau('indochina-queen'));
   assert.strictEqual(q.buffet[0].dong.length, 3);
   assert.strictEqual(q.setMenu[0].dong.length, 11);
@@ -34,7 +34,7 @@ test('layLoaiBang va layThucDonTheoLoai tach Buffet / Set menu', () => {
   assert.strictEqual(p.buffet.length, 0);
   assert.strictEqual(p.setMenu[0].dong.length, 20);
   const e = ht.layThucDonTheoLoai(tau('elite-of-saigon'));
-  assert.deepStrictEqual([e.buffet.length, e.setMenu.length], [1, 1], 'set chill rong va phu thu khong vao danh sach chon');
+  assert.deepStrictEqual([e.buffet.length, e.setMenu.length], [1, 2], 'set menu + set chill; bang phu thu khong vao danh sach chon');
 });
 
 test('layAnhMon: doc anh tung mon tu CAU_HINH.anhThucDon', () => {

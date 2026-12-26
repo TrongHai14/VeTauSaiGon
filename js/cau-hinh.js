@@ -284,6 +284,12 @@ var CAU_HINH = {
         'Menu Chay': ['anh/elite-of-saigon/menu/set-chay-viet.jpg', 'anh/elite-of-saigon/menu/set-chay-an.jpg'],
         'Menu Trẻ em': ['anh/elite-of-saigon/menu/set-tre-em.jpg'],
       },
+      // Set chill (Drive 26/12/2026): thực đơn không ghi giá + 2 ảnh khay.
+      'Set chill – Tầng 3 (sân thượng)': {
+        'Elite Saigon Chill': ['anh/elite-of-saigon/menu/set-chill-1.jpg', 'anh/elite-of-saigon/menu/set-chill-menu.jpg', 'anh/elite-of-saigon/menu/set-chill-2.jpg'],
+        'Elite Saigon Chill – Trẻ em dùng bữa': ['anh/elite-of-saigon/menu/set-chill-1.jpg', 'anh/elite-of-saigon/menu/set-chill-menu.jpg', 'anh/elite-of-saigon/menu/set-chill-2.jpg'],
+        'Elite Saigon Chill – Trẻ em không dùng bữa': ['anh/elite-of-saigon/menu/set-chill-1.jpg', 'anh/elite-of-saigon/menu/set-chill-menu.jpg', 'anh/elite-of-saigon/menu/set-chill-2.jpg'],
+      },
     },
     'saigon-princess': {   // Saigon Princess
       'Set menu': {
