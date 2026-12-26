@@ -1,4 +1,4 @@
-// Bảng giá năm 2027 của Indochina Queen, Indochina Star, Elite of Saigon, Saigon Princess và Bến Thành Princess (giá công bố, đã gồm VAT).
+// Bảng giá năm 2027 của Indochina Queen, Indochina Star, Elite of Saigon, Saigon Princess và Bến Thành Princess (giá đã gồm VAT).
 // Ngày đi từ 01/01/2027 tự dùng bảng dưới (tauTheoNgay), cả trang khách lẫn phiếu nhắn riêng; trang -2027 ép dùng luôn.
 // Nguồn: dữ liệu 2027 đã soạn ngày 07/12/2026 (commit 60f3cf4, trả lại giá cũ ở 23e6c53) – xem tai-lieu/giai-dap.md mục 9.
 var NGAY_AP_DUNG_GIA_2027 = '2027-01-01';
@@ -8,7 +8,7 @@ var GIA_2027 = {
     bangGia: [
       {
         tieuDe: 'Buffet',
-        ghiChu: 'Tiệc buffet không giới hạn. Giá công bố năm 2027, đã bao gồm VAT, chưa bao gồm nước uống và các chi phí phát sinh ngoài chương trình. Sảnh VIP phục vụ set menu.',
+        ghiChu: 'Tiệc buffet không giới hạn. Giá năm 2027 đã bao gồm VAT, chưa bao gồm nước uống và các chi phí phát sinh ngoài chương trình. Sảnh VIP phục vụ set menu.',
         dong: [
           { ten: 'Tầng 1', tenPhu: null, gia: 605000 },
           { ten: 'Tầng 2', tenPhu: null, gia: 660000 },
@@ -17,7 +17,7 @@ var GIA_2027 = {
       },
       {
         tieuDe: 'Set menu',
-        ghiChu: 'Set menu phục vụ ở sảnh VIP. Giá công bố, đã bao gồm VAT. Trẻ 5–9 tuổi chọn suất “Trẻ em” (70% giá người lớn). Mỗi đoàn chọn thống nhất 01 loại set menu.',
+        ghiChu: 'Set menu phục vụ ở sảnh VIP. Giá đã bao gồm VAT. Trẻ 5–9 tuổi chọn suất “Trẻ em” (70% giá người lớn). Mỗi đoàn chọn thống nhất 01 loại set menu.',
         dong: [
           { ten: 'Queen 1', tenPhu: null, gia: 650000 },
           { ten: 'Queen 2', tenPhu: null, gia: 850000 },
@@ -68,7 +68,7 @@ var GIA_2027 = {
     bangGia: [
       {
         tieuDe: 'Buffet',
-        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT, chưa bao gồm nước uống và các chi phí phát sinh ngoài chương trình. Tầng 3 là tầng thượng để khách ngắm cảnh khi lên tàu.',
+        ghiChu: 'Giá năm 2027 đã bao gồm VAT, chưa bao gồm nước uống và các chi phí phát sinh ngoài chương trình. Tầng 3 là tầng thượng để khách ngắm cảnh khi lên tàu.',
         dong: [
           { ten: 'Tầng 1', tenPhu: null, gia: 660000 },
           { ten: 'Tầng 2', tenPhu: null, gia: 770000 }
@@ -77,17 +77,17 @@ var GIA_2027 = {
     ]
   },
   'elite-of-saigon': {
-    // Bảng giá 2027 Elite of Saigon theo file "BẢNG GIÁ 2027" trên Drive của tàu (Ferb chốt 26/12/2026): giá công bố giữ như 2026,
+    // Bảng giá 2027 Elite of Saigon theo file "BẢNG GIÁ 2027" trên Drive của tàu (Ferb chốt 26/12/2026): giá giữ như 2026,
     // set chill 988.000; phụ thu lễ 20% có thêm 03/09, 31/12 và 24/11. Phụ thu set menu tầng 3 giữ như 2026.
     bangGia: [
       {
         tieuDe: 'Buffet – Tầng 1',
-        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
+        ghiChu: 'Giá năm 2027 đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
         dong: [{ ten: 'Buffet', tenPhu: null, gia: 2189000 }]
       },
       {
         tieuDe: 'Set menu – Tầng 2',
-        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
+        ghiChu: 'Giá năm 2027 đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
         dong: [
           { ten: 'Menu Âu', tenPhu: null, gia: 2519000 },
           { ten: 'Menu Á', tenPhu: null, gia: 2299000 },
@@ -99,7 +99,7 @@ var GIA_2027 = {
       },
       {
         tieuDe: 'Set chill – Tầng 3 (sân thượng)',
-        ghiChu: 'Elite Saigon Chill trên sân thượng tầng 3, giá công bố đã bao gồm VAT và phí dịch vụ. Gồm: 2 lon bia Heineken 300ml (đổi được sang 2 nước khác giá tương đương); nho, ô liu, táo; bánh mì, thịt nguội, phô mai dây, xúc xích, salami; bánh quy, hạt điều, nho khô, hạnh nhân. Trẻ em dưới 4 tuổi: miễn phí 01 bé khi đi kèm đủ 02 người lớn. Phụ thu lễ, Tết như buffet và set menu.',
+        ghiChu: 'Elite Saigon Chill trên sân thượng tầng 3, giá đã bao gồm VAT và phí dịch vụ. Gồm: 2 lon bia Heineken 300ml (đổi được sang 2 nước khác giá tương đương); nho, ô liu, táo; bánh mì, thịt nguội, phô mai dây, xúc xích, salami; bánh quy, hạt điều, nho khô, hạnh nhân. Trẻ em dưới 4 tuổi: miễn phí 01 bé khi đi kèm đủ 02 người lớn. Phụ thu lễ, Tết như buffet và set menu.',
         dong: [
           { ten: 'Elite Saigon Chill', tenPhu: null, gia: 988000 },
           { ten: 'Elite Saigon Chill – Trẻ em dùng bữa', tenPhu: '4 đến dưới 11 tuổi, 85%', gia: 839800 },
@@ -126,7 +126,7 @@ var GIA_2027 = {
     bangGia: [
       {
         tieuDe: 'Set menu',
-        ghiChu: 'Giá công bố năm 2027, đã bao gồm thuế, phí phục vụ và vé du thuyền. Mỗi khách tự chọn 1 món ở mỗi phần; món có ghi phụ thu được cộng thêm vào giá set. Không gồm đồ uống ngoài thực đơn. Lễ, Tết và sự kiện đặc biệt (Giáng sinh, Giao thừa…) tàu có thể áp dụng thực đơn và giá riêng.',
+        ghiChu: 'Giá năm 2027 đã bao gồm thuế, phí phục vụ và vé du thuyền. Mỗi khách tự chọn 1 món ở mỗi phần; món có ghi phụ thu được cộng thêm vào giá set. Không gồm đồ uống ngoài thực đơn. Lễ, Tết và sự kiện đặc biệt (Giáng sinh, Giao thừa…) tàu có thể áp dụng thực đơn và giá riêng.',
         dong: [
           { ten: 'Set 4 món tự chọn', tenPhu: 'Set menu 4-course', gia: 1600000, tuChon: 'set4' },
           { ten: 'Trẻ em – 3 món tự chọn', tenPhu: 'Kid\'s menu 3-course, 6–11 tuổi', gia: 850000, tuChon: 'treEm' }
@@ -224,7 +224,7 @@ var GIA_2027 = {
     bangGia: [
       {
         tieuDe: 'Set menu',
-        ghiChu: 'Giá công bố từ 01/03/2027, đã bao gồm thuế, phí phục vụ và vé du thuyền. Mỗi khách tự chọn 1 món ở mỗi phần. Không gồm đồ uống ngoài thực đơn.',
+        ghiChu: 'Giá từ 01/03/2027 đã bao gồm thuế, phí phục vụ và vé du thuyền. Mỗi khách tự chọn 1 món ở mỗi phần. Không gồm đồ uống ngoài thực đơn.',
         dong: [
           { ten: 'Set 4 món tự chọn', tenPhu: 'Khai vị – Súp & Salad – Món chính – Tráng miệng', gia: 1500000, tuChon: 'set4' },
           { ten: 'Set 3 món tự chọn', tenPhu: 'Súp & Salad – Món chính – Tráng miệng', gia: 1100000, tuChon: 'set3' },

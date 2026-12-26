@@ -160,9 +160,9 @@ var DANH_SACH_TAU = [
         dong: [{ ten: 'Buffet', tenPhu: null, gia: 733320 }]
       },
       {
-        // Theo ảnh thực đơn Bến Nghé (giá công bố / khách). Ảnh từng set: anhThucDon['ben-nghe']['Set menu'] trong js/cau-hinh.js.
+        // Theo ảnh thực đơn Bến Nghé (giá / khách). Ảnh từng set: anhThucDon['ben-nghe']['Set menu'] trong js/cau-hinh.js.
         tieuDe: 'Set menu',
-        ghiChu: 'Giá công bố / khách. Mỗi set có tặng tráng miệng, trà đá hoặc nước lọc, khăn lạnh.',
+        ghiChu: 'Giá / khách. Mỗi set có tặng tráng miệng, trà đá hoặc nước lọc, khăn lạnh.',
         dong: [
           { ten: 'Menu Bến Nghé 1', tenPhu: null, gia: 469000 },
           { ten: 'Menu Bến Nghé 2', tenPhu: null, gia: 469000 },
@@ -217,12 +217,12 @@ var DANH_SACH_TAU = [
     bangGia: [
       {
         tieuDe: 'Buffet – Tầng 1',
-        ghiChu: 'Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.',
+        ghiChu: 'Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.',
         dong: [{ ten: 'Buffet', tenPhu: null, gia: 2189000 }]
       },
       {
         tieuDe: 'Set menu – Tầng 2',
-        ghiChu: 'Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.',
+        ghiChu: 'Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.',
         dong: [
           { ten: 'Menu Âu', tenPhu: null, gia: 2519000 },
           { ten: 'Menu Á', tenPhu: null, gia: 2299000 },
@@ -234,7 +234,7 @@ var DANH_SACH_TAU = [
       },
       {
         tieuDe: 'Set chill – Tầng 3 (sân thượng)',
-        ghiChu: 'Elite Saigon Chill trên sân thượng tầng 3, giá công bố đã bao gồm VAT và phí dịch vụ. Gồm: 2 lon bia Heineken 300ml (đổi được sang 2 nước khác giá tương đương); nho, ô liu, táo; bánh mì, thịt nguội, phô mai dây, xúc xích, salami; bánh quy, hạt điều, nho khô, hạnh nhân. Trẻ em dưới 4 tuổi: miễn phí 01 bé khi đi kèm đủ 02 người lớn. Phụ thu lễ, Tết như buffet và set menu.',
+        ghiChu: 'Elite Saigon Chill trên sân thượng tầng 3, giá đã bao gồm VAT và phí dịch vụ. Gồm: 2 lon bia Heineken 300ml (đổi được sang 2 nước khác giá tương đương); nho, ô liu, táo; bánh mì, thịt nguội, phô mai dây, xúc xích, salami; bánh quy, hạt điều, nho khô, hạnh nhân. Trẻ em dưới 4 tuổi: miễn phí 01 bé khi đi kèm đủ 02 người lớn. Phụ thu lễ, Tết như buffet và set menu.',
         dong: [
           { ten: 'Elite Saigon Chill', tenPhu: null, gia: 988000 },
           { ten: 'Elite Saigon Chill – Trẻ em dùng bữa', tenPhu: '4 đến dưới 11 tuổi, 85%', gia: 839800 },
@@ -425,7 +425,7 @@ var DANH_SACH_TAU = [
       {
         tieuDe: 'Set menu – Tour chiều',
         gioChay: { donKhach: '16h00', khoiHanh: '17h00', capBen: '18h00' },
-        ghiChu: 'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.',
+        ghiChu: 'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.',
         dong: [
           { ten: 'Set trà chiều', tenPhu: 'The Stellar Sunset', gia: 980000 },
           { ten: 'Set trà chiều – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 833000 },
@@ -436,7 +436,7 @@ var DANH_SACH_TAU = [
       {
         tieuDe: 'Set menu – Tour tối',
         gioChay: { donKhach: '18h30', khoiHanh: '19h45', capBen: '21h45' },
-        ghiChu: 'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.',
+        ghiChu: 'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.',
         dong: [
           { ten: 'Menu Âu', tenPhu: 'Western', gia: 2190000 },
           { ten: 'Menu Nhật', tenPhu: 'Japanese', gia: 2190000 },
