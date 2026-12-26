@@ -1555,8 +1555,6 @@ main { animation: hien-mo .7s var(--em) both; }
 #danh-sach .chip { background: transparent; color: var(--nga-mo); border: 1px solid rgba(227, 203, 152, .3); border-radius: 4px; letter-spacing: .06em; }
 #danh-sach .chip[aria-pressed="true"] { background: var(--vang); color: var(--dem); border-color: var(--vang); }
 
-.danh-sach-tau { counter-reset: chuong; }
-.the-tau { counter-increment: chuong; }
 #danh-sach .danh-sach-tau { grid-template-columns: 1fr; gap: 64px; }
 #danh-sach .the-tau { background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; transform: none !important; }
 #danh-sach .the-tau > a { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
@@ -1565,10 +1563,6 @@ main { animation: hien-mo .7s var(--em) both; }
 #danh-sach .the-tau-anh { aspect-ratio: 16 / 10; border-radius: 0; background: var(--dem-2); outline: 1px solid rgba(227, 203, 152, .28); outline-offset: 10px; }
 #danh-sach .the-tau-nhan span { background: rgba(11, 20, 38, .72); color: var(--vang-sang); border: 1px solid rgba(227, 203, 152, .4); border-radius: 3px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #danh-sach .the-tau-noi-dung { padding: 0; gap: 14px; background: none; }
-#danh-sach .the-tau-noi-dung::before {
-  content: counter(chuong, upper-roman); display: flex; align-items: center; gap: 14px;
-  font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--vang); letter-spacing: .08em;
-}
 #danh-sach .the-tau-noi-dung::after { content: none; }
 #danh-sach .the-tau h3 { color: var(--nga); font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; background-image: linear-gradient(var(--vang), var(--vang)); }
 #danh-sach .the-tau-gio { color: var(--nga-mo); gap: 18px; font-size: 13.5px; }
@@ -1658,3 +1652,38 @@ html, body { overflow-x: clip; }
   .thanh-hang .gia-nho strong { font-size: 16px; }
   .thanh-hang .nut { padding-left: 12px; padding-right: 12px; }
 }
+
+/* =====================================================================
+   CHẾ ĐỘ SÁNG (26/12/2026): khách chọn giao diện sáng thì danh sách tàu,
+   chân trang, màn mở đầu và màn chuyển trang cũng sáng (nền kem ngà,
+   chữ navy, nhấn đồng đậm). Chế độ tối giữ nguyên nền navy đêm.
+   ===================================================================== */
+html:not([data-giao-dien="toi"]) #danh-sach { background: #F1EADE; box-shadow: 0 0 0 100vmax #F1EADE; color: var(--chu); }
+html:not([data-giao-dien="toi"]) #danh-sach .khoi-dau h2, html:not([data-giao-dien="toi"]) #danh-sach .the-tau h3 { color: var(--chu); }
+html:not([data-giao-dien="toi"]) #danh-sach .khoi-dau p, html:not([data-giao-dien="toi"]) #danh-sach .the-tau-gio,
+html:not([data-giao-dien="toi"]) #danh-sach .the-tau-mo-ta, html:not([data-giao-dien="toi"]) #danh-sach .the-tau-gia small { color: var(--chu-phu); }
+html:not([data-giao-dien="toi"]) #danh-sach .the-tau-gio .icon { color: var(--dong-dam); }
+html:not([data-giao-dien="toi"]) #danh-sach .the-tau-gia strong { color: var(--dong-dam); }
+html:not([data-giao-dien="toi"]) #danh-sach .the-tau-chan { border-top-color: rgba(176, 141, 87, .35); }
+html:not([data-giao-dien="toi"]) #danh-sach .the-tau-anh { background: #E5DCCD; outline-color: rgba(176, 141, 87, .45); }
+html:not([data-giao-dien="toi"]) #danh-sach .the-tau-nhan span { background: rgba(255, 253, 249, .92); color: var(--dong-dam); border-color: rgba(176, 141, 87, .45); }
+html:not([data-giao-dien="toi"]) #danh-sach .chip { color: var(--chu-phu); border-color: rgba(176, 141, 87, .45); }
+html:not([data-giao-dien="toi"]) #danh-sach .chip[aria-pressed="true"] { background: var(--chu); color: #FBF8F3; border-color: var(--chu); }
+html:not([data-giao-dien="toi"]) #danh-sach .the-tau .nut-xanh { color: var(--chu) !important; box-shadow: inset 0 0 0 1px rgba(176, 141, 87, .45); }
+
+html:not([data-giao-dien="toi"]) .chan-trang { background: #EFE7DA !important; color: var(--chu-phu); border-top: 1px solid rgba(176, 141, 87, .35); }
+html:not([data-giao-dien="toi"]) .chan-trang a, html:not([data-giao-dien="toi"]) .chan-trang .logo,
+html:not([data-giao-dien="toi"]) .chan-trang .ds-lien-he b { color: var(--chu); }
+html:not([data-giao-dien="toi"]) .chan-trang a:hover { color: var(--dong-dam); }
+html:not([data-giao-dien="toi"]) .chan-trang h3, html:not([data-giao-dien="toi"]) .chan-trang .logo span b { color: var(--dong-dam); }
+html:not([data-giao-dien="toi"]) .chan-trang .ds-lien-he span { color: var(--chu-phu); }
+html:not([data-giao-dien="toi"]) .chan-trang .huy-hieu, html:not([data-giao-dien="toi"]) .chan-trang .huy-hieu-lon { color: var(--dong-dam) !important; border-color: rgba(122, 92, 48, .45); }
+html:not([data-giao-dien="toi"]) .chan-trang .nut-mxh { border-color: rgba(27, 42, 65, .25); }
+html:not([data-giao-dien="toi"]) .chan-trang .cong-ty { border-top-color: rgba(176, 141, 87, .35); }
+
+html:not([data-giao-dien="toi"]) .man-mo-dau { background: var(--nen); }
+html:not([data-giao-dien="toi"]) .man-mo-dau b { color: var(--chu); }
+html:not([data-giao-dien="toi"])::view-transition { background: var(--nen); }
+html:not([data-giao-dien="toi"]) .chan-trang .nut-mxh { color: var(--chu) !important; }
+html:not([data-giao-dien="toi"]) .chan-trang .nut-mxh:hover { color: var(--dong-dam) !important; border-color: var(--dong-dam); }
+html:not([data-giao-dien="toi"]) .chan-trang strong { color: var(--chu); }
