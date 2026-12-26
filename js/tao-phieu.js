@@ -15,11 +15,10 @@ function kiemTraDonTay(don, tau, bangTreEm, homNay) {
   // Dòng thêm gõ dở (có tên mà không có giá, hoặc ngược lại): báo để không mất dòng khi tạo phiếu.
   var dsThem = Array.isArray(don.dongThem) ? don.dongThem : [];
   if (typeof chuanDongThem === 'function' && dsThem.length !== chuanDongThem(dsThem).length) loi.dongThem = 'Mỗi dòng thêm cần nội dung, đơn giá khác 0 (giảm giá gõ số âm) và số lượng từ 1.';
-  // Chuyển vào tài khoản công ty bắt buộc có thông tin xuất VAT của khách.
+  // Phiếu nhắn riêng: thông tin xuất VAT không bắt buộc (để trống được); MST có gõ thì phải đúng.
   if (don.taiKhoan === 'congTy') {
-    var ct = don.congTy || {};
-    if (!String(ct.ten || '').trim()) loi.congTyTen = 'Chuyển vào tài khoản công ty: nhập tên công ty xuất VAT.';
-    if (!(typeof laMaSoThue === 'function' ? laMaSoThue(String(ct.mst || '')) : /^\d{10}(-\d{3})?$/.test(String(ct.mst || '')))) loi.congTyMst = 'Mã số thuế gồm 10 số (hoặc 10 số-3 số).';
+    var mst = String((don.congTy || {}).mst || '').trim();
+    if (mst && !(typeof laMaSoThue === 'function' ? laMaSoThue(mst) : /^\d{10}(-\d{3})?$/.test(mst))) loi.congTyMst = 'Mã số thuế gồm 10 số (hoặc 10 số-3 số), hoặc để trống.';
   }
   return loi;
 }
@@ -176,7 +175,7 @@ function taoPhieuChuyenKhoanHtml(don, tau, congTy, lienHe, bangTreEm, tk, coc50)
     '<tr><td class="giua do">' + tt.khach.nguoiLon + '</td><td class="giua do">' + tt.khach.treEm50 + '</td><td class="giua do">' + tt.khach.treEmMienPhi + '</td></tr>' +
     dongMon +
     '<tr><td class="nhan">Tổng tiền</td><td colspan="3" class="giua do">' + e(soVnd(tt.tong)) + ' VND</td></tr>' +
-    (don.vat && don.congTy && don.congTy.ten ? '<tr><td class="nhan">Xuất VAT</td><td colspan="3">' + e(don.congTy.ten) + ' – MST ' + e(don.congTy.mst) + '</td></tr>' : '') +
+    (don.vat && chuoiVat(don.congTy) ? '<tr><td class="nhan">Xuất VAT</td><td colspan="3">' + e(chuoiVat(don.congTy)) + '</td></tr>' : '') +
     '</tbody></table>' +
     (coc50 ? taoKhoiCocHtml(tt.tong, 'Tiền cọc cần chuyển (50%)') : '') +
     '<p class="phieu-luu-y">Quý khách kiểm tra thông tin trên. Nếu đúng, xin chuyển khoản ' + (coc50 ? 'tiền cọc 50% ' : '') + 'theo mã QR bên dưới; nếu sai, xin báo Ms Nguyên trước khi chuyển. Phiếu này chưa phải vé; sau khi nhận ' + (coc50 ? 'tiền cọc' : 'đủ tiền') + ', Ms Nguyên sẽ gửi phiếu xác nhận và code vé điện tử qua Zalo. Nếu tàu hết chỗ ngày đã chọn, quý khách được hoàn 100% hoặc đổi sang ngày khác.</p>' +

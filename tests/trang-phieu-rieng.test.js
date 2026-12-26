@@ -130,3 +130,20 @@ test('phiếu nhắn riêng: bỏ trống SĐT vẫn hợp lệ; gõ sai thì b�
 test('đặt chỗ trên web vẫn bắt buộc SĐT', () => {
   assert.match(doc('js/dat-cho.js'), /if \(chuanHoaSoDienThoai\(don\.soDienThoai\) === null\) loi\.soDienThoai = 'Số điện thoại không hợp lệ\.';/);
 });
+
+test('phiếu nhắn riêng: ô VAT ghi "(không bắt buộc)"; dòng Xuất VAT chỉ in phần đã nhập; trang đặt chỗ khách vẫn bắt buộc', () => {
+  for (const f of ['tao-phieu.html', 'tao-phieu-coc.html', 'tao-phieu-2027.html', 'phieu-chuyen-khoan.html', 'phieu-chuyen-khoan-coc.html', 'phieu-chuyen-khoan-2027.html']) {
+    const h = doc(f);
+    assert.match(h, /Tên công ty \(xuất VAT\) <small>\(không bắt buộc\)<\/small>/, f);
+    assert.match(h, /Mã số thuế <small>\(không bắt buộc\)<\/small>/, f);
+  }
+  assert.ok(!doc('dat-cho.html').includes('Mã số thuế <small>(không bắt buộc)'));
+  const dcm = require('../js/dat-cho.js');
+  assert.strictEqual(dcm.chuoiVat({ ten: 'Cty A', mst: '0312345678' }), 'Cty A – MST 0312345678');
+  assert.strictEqual(dcm.chuoiVat({ ten: 'Cty A', mst: '' }), 'Cty A');
+  assert.strictEqual(dcm.chuoiVat({ ten: '', mst: '0312345678' }), 'MST 0312345678');
+  assert.strictEqual(dcm.chuoiVat({ ten: ' ', mst: '' }), '');
+  // Web: đủ 4 ô thì kiểm tra bước 2 vẫn bắt buộc như cũ.
+  const loi = dcm.kiemTraBuoc2({ hoTen: 'A', soDienThoai: '0912345678', email: 'a@b.vn', vat: true, dongY: true, congTy: { ten: '', mst: '', diaChi: '', email: '' } });
+  assert.ok(loi.loi ? loi.loi.congTyTen && loi.loi.congTyMst : loi.congTyTen && loi.congTyMst);
+});

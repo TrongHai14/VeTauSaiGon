@@ -828,7 +828,7 @@ function soanTinNhanDatCho(don, tau, bangTreEm, taiKhoan) {
   var canhBao = canhBaoTreEm(don, tau, bangTreEm);
   if (canhBao) dong.push('- Lưu ý: ' + canhBao);
   if (taiKhoan) dong.push('- Đã chuyển vào: ' + taiKhoan.nganHang + ' ' + taiKhoan.soTaiKhoan + ' (' + taiKhoan.chuTaiKhoan + ')');
-  if (don.vat && don.congTy) dong.push('- Xuất VAT: ' + don.congTy.ten + ' – MST ' + don.congTy.mst);
+  if (don.vat && chuoiVat(don.congTy)) dong.push('- Xuất VAT: ' + chuoiVat(don.congTy));
   dong.push('- Họ tên: ' + don.hoTen.trim(), '- SĐT: ' + chuanHoaSoDienThoai(don.soDienThoai));
   if (laKhachTiengAnh()) dong.unshift('[English-speaking guest / Khách dùng tiếng Anh]');
   if (don.ghiChu && don.ghiChu.trim()) dong.push('- Ghi chú: ' + don.ghiChu.trim());
@@ -863,7 +863,7 @@ function taoDuLieuEmail(don, tau, bangTreEm, taiKhoan, linkXacNhan) {
     'Tài khoản nhận': taiKhoan ? taiKhoan.nganHang + ' ' + taiKhoan.soTaiKhoan + ' - ' + taiKhoan.chuTaiKhoan : '',
     'Nội dung chuyển khoản': taoNoiDungChuyenKhoan(don),
     'Xuất VAT': don.vat && don.congTy
-      ? don.congTy.ten + ' | MST ' + don.congTy.mst + ' | ' + don.congTy.diaChi + ' | ' + don.congTy.email
+      ? [chuoiVat(don.congTy, ' | '), String(don.congTy.diaChi || '').trim(), String(don.congTy.email || '').trim()].filter(Boolean).join(' | ')
       : 'Không'
   };
   if (don.ghiChu && don.ghiChu.trim()) kq['Ghi chú'] = don.ghiChu.trim();
@@ -1005,6 +1005,13 @@ function taoKhoiCocHtml(tong, nhanCoc) {
     '</div>';
 }
 
+// Dòng "Xuất VAT": chỉ ghép phần đã nhập (phiếu nhắn riêng cho phép để trống tên công ty / MST).
+function chuoiVat(ct, noi) {
+  if (!ct) return '';
+  var ten = String(ct.ten || '').trim(), mst = String(ct.mst || '').trim();
+  return [ten, mst ? 'MST ' + mst : ''].filter(Boolean).join(noi || ' – ');
+}
+
 function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
   var e = escapeHtmlDatCho;
   var tt = tomTatDon(don, tau, bangTreEm);
@@ -1048,7 +1055,7 @@ function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
     dongMon +
     '<tr><td class="nhan">' + (coc ? 'Tổng tiền' : 'Tổng thanh toán') + '</td><td colspan="3" class="giua">' + e(congThuc) + '</td></tr>' +
     '<tr><td class="nhan">Hình thức thanh toán</td><td colspan="3">' + e(taiKhoan ? 'Chuyển khoản ' + taiKhoan.nganHang + ' – ' + taiKhoan.chuTaiKhoan : '') +
-    (don.vat && don.congTy ? '<br>Xuất VAT: ' + e(don.congTy.ten) + ' – MST ' + e(don.congTy.mst) : '') + '</td></tr>' +
+    (don.vat && chuoiVat(don.congTy) ? '<br>Xuất VAT: ' + e(chuoiVat(don.congTy)) : '') + '</td></tr>' +
     (thongTin.codeVe ? '<tr><td class="nhan">Code vé điện tử</td><td colspan="3" class="do">' + e(thongTin.codeVe) + '</td></tr>' : '') +
     '<tr><td class="nhan">Trạng thái</td><td colspan="3" class="do">' + e(thongTin.trangThai) + '</td></tr>' +
     '</tbody></table>' +
@@ -2344,6 +2351,7 @@ function khoiChayTrangXacNhan() {
 
 if (typeof module !== 'undefined') {
   module.exports = {
+    chuoiVat: chuoiVat,
     taoLinkSuaDon,
     chuanHoaSoDienThoai, laEmail, laMaSoThue, timMon, layDongDon, tinhTongDon, demKhach, kiemTraBuoc1, kiemTraBuoc2,
     taoMaDon, laMaDon, gioChayDon, layPhuThuLe, khoaPhuThuLe, layNgayDacBiet, cacBangGioDaChon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,

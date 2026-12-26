@@ -47,13 +47,16 @@ test('link sua phieu: ma hoa / giai ma giu nguyen gia rieng, dong them, code ve,
   assert.ok(!ctx.taoODongThem({ ten: '"><img src=x>', gia: 1, soLuong: 1 }).includes('"><img'));
 });
 
-test('tao-phieu: chuyen tai khoan cong ty bat buoc ten cong ty + MST; dong them go do bi bao', () => {
+test('tao-phieu: VAT khong bat buoc (trong van tao duoc), MST co go thi phai dung; dong them go do bi bao', () => {
   const ctx = Object.assign({}, dc, { laNgayCoThat: (s) => /^\d{4}-\d{2}-\d{2}$/.test(s), hamHienThi: ht, escapeHtmlDatCho: ht.escapeHtml, soNguyen: (x) => { const n = parseInt(x, 10); return isNaN(n) || n < 0 ? 0 : n; } });
   vm.createContext(ctx);
   vm.runInContext(doc('js/tao-phieu.js'), ctx);
   const k = (d) => Object.keys(ctx.kiemTraDonTay(d, tau('indochina-queen'), GIA_TRE_EM, '2026-12-07'));
   assert.deepStrictEqual(k(don()), []);
-  assert.deepStrictEqual(k(don({ taiKhoan: 'congTy' })).sort(), ['congTyMst', 'congTyTen']);
+  assert.deepStrictEqual(k(don({ taiKhoan: 'congTy' })), [], 'VAT de trong');
+  assert.deepStrictEqual(k(don({ taiKhoan: 'congTy', congTy: { ten: 'Cty A', mst: '' } })), [], 'chi co ten');
+  assert.deepStrictEqual(k(don({ taiKhoan: 'congTy', congTy: { ten: '', mst: '0312345678' } })), [], 'chi co MST');
+  assert.deepStrictEqual(k(don({ taiKhoan: 'congTy', congTy: { ten: 'Cty A', mst: '123' } })), ['congTyMst'], 'MST sai');
   assert.deepStrictEqual(k(don({ taiKhoan: 'congTy', congTy: { ten: 'Cty A', mst: '0312345678' } })), []);
   assert.deepStrictEqual(k(don({ dongThem: [{ ten: 'Phụ thu', gia: 0, soLuong: 1 }] })), ['dongThem']);
   assert.deepStrictEqual(k(don({ dongThem: [{ ten: 'Giảm', gia: -5000000, soLuong: 1 }] })), ['mon'], 'tong am');
