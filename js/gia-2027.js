@@ -77,29 +77,30 @@ var GIA_2027 = {
     ]
   },
   'elite-of-saigon': {
-    // Bảng giá 2027 Elite of Saigon (Ferb gửi 21/12/2026, giá công bố). Phụ thu set menu tầng 3 giữ như 2026.
+    // Bảng giá 2027 Elite of Saigon theo file "BẢNG GIÁ 2027" trên Drive của tàu (Ferb chốt 26/12/2026): giá công bố giữ như 2026,
+    // set chill 988.000; phụ thu lễ 20% có thêm 03/09, 31/12 và 24/11. Phụ thu set menu tầng 3 giữ như 2026.
     bangGia: [
       {
         tieuDe: 'Buffet – Tầng 1',
-        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
-        dong: [{ ten: 'Buffet', tenPhu: null, gia: 2419000 }]
+        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
+        dong: [{ ten: 'Buffet', tenPhu: null, gia: 2189000 }]
       },
       {
         tieuDe: 'Set menu – Tầng 2',
-        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
+        ghiChu: 'Giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Đã gồm: tham quan sông Sài Gòn, free-flow nước suối, nước ngọt, nước ép (không gồm đồ uống có cồn), nước hoa quả chào đón, live music (piano, guitar, violin) ở tầng trệt và tầng thượng, pháo hoa tối thứ 6, thứ 7, chủ nhật, dùng hồ bơi và sân golf, tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm. Chưa gồm đồ uống khác và chi phí cá nhân. Phụ thu 20% các ngày lễ (01/01, Giỗ tổ Hùng Vương 10/03 âm lịch, 30/04 – 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày Tết Nguyên Đán theo lịch nghỉ của Nhà nước.',
         dong: [
-          { ten: 'Menu Âu', tenPhu: null, gia: 2779000 },
-          { ten: 'Menu Á', tenPhu: null, gia: 2529000 },
-          { ten: 'Menu Việt', tenPhu: null, gia: 2529000 },
-          { ten: 'Menu Ấn', tenPhu: null, gia: 2529000 },
-          { ten: 'Menu Chay', tenPhu: 'Việt/Ấn chay', gia: 2169000 },
-          { ten: 'Menu Trẻ em', tenPhu: null, gia: 1929000 }
+          { ten: 'Menu Âu', tenPhu: null, gia: 2519000 },
+          { ten: 'Menu Á', tenPhu: null, gia: 2299000 },
+          { ten: 'Menu Việt', tenPhu: null, gia: 2299000 },
+          { ten: 'Menu Ấn', tenPhu: null, gia: 2299000 },
+          { ten: 'Menu Chay', tenPhu: 'Việt/Ấn chay', gia: 1969000 },
+          { ten: 'Menu Trẻ em', tenPhu: null, gia: 1749000 }
         ]
       },
       {
         tieuDe: 'Set chill – Tầng 3 (sân thượng)',
         ghiChu: 'Elite Saigon Chill, giá công bố năm 2027, đã bao gồm VAT và phí dịch vụ. Gồm: 2 lon bia Heineken 300ml (đổi được sang nước khác giá tương đương); nho, ô liu, táo; bánh mì, thịt nguội, phô mai dây, xúc xích, salami; bánh quy, hạt điều, nho khô, hạnh nhân. Phụ thu lễ, Tết như buffet và set menu.',
-        dong: [{ ten: 'Elite Saigon Chill', tenPhu: null, gia: 1089000 }]
+        dong: [{ ten: 'Elite Saigon Chill', tenPhu: null, gia: 988000 }]
       },
       {
         tieuDe: 'Phụ thu dùng set menu trên tầng 3',

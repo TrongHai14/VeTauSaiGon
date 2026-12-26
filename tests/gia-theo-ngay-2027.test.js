@@ -53,19 +53,19 @@ test('mọi trang nạp gia-2027.js trước hien-thi.js / dat-cho.js', () => {
   }
 });
 
-test('Elite 2027 (từ 01/01/2027): buffet 2.419.000, set Âu 2.779.000, Á/Việt/Ấn 2.529.000, chay 2.169.000, trẻ em 1.929.000, set chill 1.089.000; trước đó giữ giá cũ', () => {
+test('Elite 2027 (từ 01/01/2027, theo file Drive): buffet 2.189.000, set Âu 2.519.000, Á/Việt/Ấn 2.299.000, chay 1.969.000, trẻ em 1.749.000, set chill 988.000', () => {
   const e = tau('elite-of-saigon');
   const d = (them) => don(Object.assign({ slugTau: 'elite-of-saigon', buffetMa: '0:0', nguoiLon: 1 }, them));
   assert.strictEqual(dc.tomTatDon(d(), e, GIA_TRE_EM).tong, 2189000);
-  assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01' }), e, GIA_TRE_EM).tong, 2419000);
+  assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01' }), e, GIA_TRE_EM).tong, 2189000);
   const e27 = g.tauTheoNgay(e, '2027-01-01');
   const gia = (bang) => e27.bangGia[bang].dong.map((x) => x.gia);
-  assert.deepStrictEqual(gia(1), [2779000, 2529000, 2529000, 2529000, 2169000, 1929000]);
-  assert.deepStrictEqual(gia(2), [1089000]);
-  assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01', loai: 'setMenu', mon: { '1:0': 2, '1:5': 1 } }), e, GIA_TRE_EM).tong, 2779000 * 2 + 1929000);
+  assert.deepStrictEqual(gia(1), [2519000, 2299000, 2299000, 2299000, 1969000, 1749000]);
+  assert.deepStrictEqual(gia(2), [988000]);
+  assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01', loai: 'setMenu', mon: { '1:0': 2, '1:5': 1 } }), e, GIA_TRE_EM).tong, 2519000 * 2 + 1749000);
   // Ảnh menu cũ vẫn giữ, thêm ảnh set chill.
   assert.ok(ht.layAnhMon(e27, 'Set menu – Tầng 2', 'Menu Âu').length > 0);
   assert.strictEqual(ht.layAnhMon(e27, 'Set chill – Tầng 3 (sân thượng)', 'Elite Saigon Chill')[0].src, 'anh/elite-of-saigon/menu/set-chill-2027.png');
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'anh/elite-of-saigon/menu/set-chill-2027.png')));
-  assert.strictEqual(e.bangGia[0].dong[0].gia, 2189000, 'dữ liệu gốc không bị sửa');
+  assert.ok(/03\/09, 24\/11, 31\/12/.test(e27.bangGia[0].ghiChu), 'phu thu le 2027 them ngay');
 });
