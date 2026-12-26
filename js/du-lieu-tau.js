@@ -421,7 +421,7 @@ var DANH_SACH_TAU = [
       {
         tieuDe: 'Set menu – Tour chiều',
         gioChay: { donKhach: '16h00', khoiHanh: '17h00', capBen: '18h00' },
-        ghiChu: 'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.',
+        ghiChu: 'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.',
         dong: [
           { ten: 'Set trà chiều', tenPhu: 'The Stellar Sunset', gia: 980000 },
           { ten: 'Set trà chiều – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 833000 },
@@ -432,7 +432,7 @@ var DANH_SACH_TAU = [
       {
         tieuDe: 'Set menu – Tour tối',
         gioChay: { donKhach: '18h30', khoiHanh: '19h45', capBen: '21h45' },
-        ghiChu: 'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.',
+        ghiChu: 'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.',
         dong: [
           { ten: 'Menu Âu', tenPhu: 'Western', gia: 2190000 },
           { ten: 'Menu Nhật', tenPhu: 'Japanese', gia: 2190000 },
@@ -472,6 +472,30 @@ var DANH_SACH_TAU = [
 // phuThuBeVuot: phụ thu cố định cho mỗi bé miễn phí vượt giới hạn (VND); không ghi = Ms Nguyên báo phụ phí sau.
 // treEm50VuotTinhNguoiLon: true = mỗi 2 người lớn chỉ kèm 1 trẻ tính 50%, trẻ 50% thứ 2 trở đi tính giá người lớn.
 // canhBaoTongTre: true = 2 người lớn chỉ được kèm 1 trẻ em (tính cả trẻ mua vé và bé miễn phí); vượt thì báo phụ phí bổ sung.
+// Phụ thu ngày lễ, Tết tự cộng vào đơn (Ferb 26/12/2026: ghi rõ để khách biết vì sao giá ngày đó tăng).
+// Theo bảng giá của tàu: Elite of Saigon 2027 và Stellar of Saigon phụ thu 20% ngày lễ, 30% các ngày nghỉ Tết Nguyên Đán.
+// Ngày lễ dương lịch có sẵn; Giỗ Tổ Hùng Vương và Tết Nguyên Đán phải ghi theo từng năm (Tết 2027 theo lịch nghỉ của Bộ Nội vụ: 04 – 10/02/2027).
+// Thêm năm mới: thêm ngày vào NGAY_LE_RIENG. Ngày đã có "giá đặc biệt" trong Google Sheet thì không tự cộng nữa.
+var PHU_THU_LE = {
+  tau: { 'elite-of-saigon': '2027-01-01', 'stellar-of-saigon': '2026-01-01' },   // slug: áp dụng từ ngày
+  phanTramLe: 20,
+  phanTramTet: 30,
+  ngayLeHangNam: { '01-01': 'Tết Dương lịch', '04-30': 'Ngày Giải phóng miền Nam', '05-01': 'Quốc tế Lao động',
+    '09-02': 'Quốc khánh', '09-03': 'Quốc khánh', '11-24': 'Ngày Văn hoá Việt Nam', '12-31': 'Đêm Giao thừa dương lịch' },
+  ngayLeRieng: { '2027-04-16': 'Giỗ Tổ Hùng Vương' },
+  tet: [{ tu: '2027-02-04', den: '2027-02-10' }]
+};
+// { phanTram, ten } nếu ngày đó tàu có phụ thu, không thì null.
+function phuThuLeCuaNgay(slug, ngay) {
+  var tu = PHU_THU_LE.tau[slug];
+  if (!tu || typeof ngay !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ngay) || ngay < tu) return null;
+  for (var i = 0; i < PHU_THU_LE.tet.length; i++) {
+    if (ngay >= PHU_THU_LE.tet[i].tu && ngay <= PHU_THU_LE.tet[i].den) return { phanTram: PHU_THU_LE.phanTramTet, ten: 'Tết Nguyên Đán' };
+  }
+  var ten = PHU_THU_LE.ngayLeRieng[ngay] || PHU_THU_LE.ngayLeHangNam[ngay.slice(5)];
+  return ten ? { phanTram: PHU_THU_LE.phanTramLe, ten: ten } : null;
+}
+
 var GIA_TRE_EM = {
   'indochina-star': {
     buffet: { mienPhi: '0–4 tuổi (dưới 1m)', nuaGia: '5–9 tuổi (1m – dưới 1,3m)', ghiChu: 'Từ 10 tuổi (trên 1,3m) tính như người lớn.' }
@@ -576,6 +600,6 @@ function layDongChinhSach(idMuc, tieuDeNhom) {
 if (typeof module !== 'undefined') {
   module.exports = {
     THONG_TIN_WEB, LIEN_HE, DIA_CHI_MAC_DINH, CONG_TY, DANH_SACH_TAU, TAT_CA_TAU, GIA_TRE_EM,
-    CHINH_SACH_CHUNG, LINK_BAN_DO, layDongChinhSach
+    CHINH_SACH_CHUNG, LINK_BAN_DO, layDongChinhSach, PHU_THU_LE, phuThuLeCuaNgay
   };
 }

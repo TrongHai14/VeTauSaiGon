@@ -669,10 +669,21 @@ function taoLinkVietQR(taiKhoan, soTien, noiDung) {
     '&accountName=' + encodeURIComponent(taiKhoan.chuTaiKhoan);
 }
 
+function layPhuThuLe(slug, ngay) {
+  if (typeof phuThuLeCuaNgay === 'function') return phuThuLeCuaNgay(slug, ngay);
+  return typeof module !== 'undefined' ? require('./du-lieu-tau.js').phuThuLeCuaNgay(slug, ngay) : null;
+}
 function tomTatDon(don, tau, bangTreEm) {
   // Giá riêng (phiếu nhập tay, giá ngày lễ) thay giá bảng của đúng món; dòng thêm cộng vào cuối.
   var tauTinh = apGiaRieng(tauChoNgay(tau, don.ngay), chuanGiaRieng(don.giaRieng));
   var dong = layDongDon(tauTinh, don, bangTreEm);
+  // Phụ thu lễ, Tết (du-lieu-tau.js: PHU_THU_LE): thêm 1 dòng ghi rõ lý do; ngày đã có giá đặc biệt thì không cộng.
+  var le = tauTinh && !Object.keys(chuanGiaRieng(don.giaRieng)).length ? layPhuThuLe(tauTinh.slug, don.ngay) : null;
+  var goc = tinhTongDon(dong);
+  if (le && goc > 0) {
+    var tienLe = Math.round(goc * le.phanTram / 100);
+    dong.push({ ten: 'Phụ thu ' + le.ten + ' ' + le.phanTram + '% (ngày ' + dinhDangNgay(don.ngay) + ')', gia: tienLe, soLuong: 1, thanhTien: tienLe, phuThuLe: true });
+  }
   var them = chuanDongThem(don.dongThem);
   for (var i = 0; i < them.length; i++) {
     dong.push({ ten: them[i].ten, gia: them[i].gia, soLuong: them[i].soLuong, thanhTien: them[i].gia * them[i].soLuong, dongThem: true });
@@ -1217,7 +1228,13 @@ function taoKhoiChonMon(tau, don, bangTreEm, lienHe) {
   var e = escapeHtmlDatCho;
   if (!tau) return '<p class="ghi-chu">Chọn du thuyền để xem thực đơn.</p>';
   var theoLoai = hamHienThi.layThucDonTheoLoai(tau);
-  var html = '<div class="tab-loai" role="radiogroup" aria-label="Loại dịch vụ">';
+  var html = '';
+  var le = laNgayCoThat(don.ngay) ? layPhuThuLe(tau.slug, don.ngay) : null;
+  if (le) {
+    html += '<p class="canh-bao phu-thu-le">Ngày ' + e(dinhDangNgay(don.ngay)) + ' là ' + e(le.ten) + ': tàu phụ thu ' + le.phanTram +
+      '% trên tổng tiền dịch vụ. Khoản phụ thu được ghi thành 1 dòng riêng trong Chi tiết đơn.</p>';
+  }
+  html += '<div class="tab-loai" role="radiogroup" aria-label="Loại dịch vụ">';
   var cacLoai = ['buffet', 'setMenu'];
   for (var t = 0; t < cacLoai.length; t++) {
     var co = theoLoai[cacLoai[t]].length > 0;
@@ -2235,7 +2252,7 @@ if (typeof module !== 'undefined') {
   module.exports = {
     taoLinkSuaDon,
     chuanHoaSoDienThoai, laEmail, laMaSoThue, timMon, layDongDon, tinhTongDon, demKhach, kiemTraBuoc1, kiemTraBuoc2,
-    taoMaDon, laMaDon, gioChayDon, cacBangGioDaChon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
+    taoMaDon, laMaDon, gioChayDon, layPhuThuLe, cacBangGioDaChon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
     taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, tinhTienCoc, taoKhoiCocHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan, kiemTraMonTuChon, layMonTuChonDaChon, gonChonMon, khoaChonMon, soBePhuThuVuot,
     dinhDangNgay, ngayHomNayDiaPhuong, docThamSoUrl, layGiaTreEm, DIA_CHI_NHAN_EMAIL, URL_FORMSUBMIT
   };

@@ -57,15 +57,37 @@ test('Elite 2027 (từ 01/01/2027, theo file Drive): buffet 2.189.000, set Âu 2
   const e = tau('elite-of-saigon');
   const d = (them) => don(Object.assign({ slugTau: 'elite-of-saigon', buffetMa: '0:0', nguoiLon: 1 }, them));
   assert.strictEqual(dc.tomTatDon(d(), e, GIA_TRE_EM).tong, 2189000);
-  assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01' }), e, GIA_TRE_EM).tong, 2189000);
+  assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-08' }), e, GIA_TRE_EM).tong, 2189000);
   const e27 = g.tauTheoNgay(e, '2027-01-01');
   const gia = (bang) => e27.bangGia[bang].dong.map((x) => x.gia);
   assert.deepStrictEqual(gia(1), [2519000, 2299000, 2299000, 2299000, 1969000, 1749000]);
   assert.deepStrictEqual(gia(2), [988000]);
-  assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01', loai: 'setMenu', mon: { '1:0': 2, '1:5': 1 } }), e, GIA_TRE_EM).tong, 2519000 * 2 + 1749000);
+  assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01', loai: 'setMenu', mon: { '1:0': 2, '1:5': 1 } }), e, GIA_TRE_EM).tong, Math.round((2519000 * 2 + 1749000) * 1.2), '01/01 phu thu 20%');
   // Ảnh menu cũ vẫn giữ, thêm ảnh set chill.
   assert.ok(ht.layAnhMon(e27, 'Set menu – Tầng 2', 'Menu Âu').length > 0);
   assert.strictEqual(ht.layAnhMon(e27, 'Set chill – Tầng 3 (sân thượng)', 'Elite Saigon Chill')[0].src, 'anh/elite-of-saigon/menu/set-chill-2027.png');
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'anh/elite-of-saigon/menu/set-chill-2027.png')));
   assert.ok(/03\/09, 24\/11, 31\/12/.test(e27.bangGia[0].ghiChu), 'phu thu le 2027 them ngay');
+});
+
+test('Phu thu le, Tet tu cong thanh 1 dong ghi ro ly do (Elite tu 2027, Stellar)', () => {
+  const st = tau('stellar-of-saigon');
+  const e = tau('elite-of-saigon');
+  const tt = (t, ngay, them) => dc.tomTatDon(don(Object.assign({ slugTau: t.slug, ngay, buffetMa: '0:0', nguoiLon: 2 }, them || {})), t, GIA_TRE_EM);
+  assert.strictEqual(tt(e, '2026-12-31').dong.length, 1, 'Elite 2026 khong phu thu');
+  const le = tt(e, '2027-09-03');
+  assert.strictEqual(le.tong, 2189000 * 2 * 1.2);
+  assert.strictEqual(le.dong[1].ten, 'Phụ thu Quốc khánh 20% (ngày 03/09/2027)');
+  assert.strictEqual(tt(e, '2027-02-06').dong[1].ten, 'Phụ thu Tết Nguyên Đán 30% (ngày 06/02/2027)');
+  assert.strictEqual(tt(e, '2027-04-16').dong[1].thanhTien, Math.round(2189000 * 2 * 0.2));
+  assert.strictEqual(tt(e, '2027-03-08').dong.length, 1, 'ngay thuong khong phu thu');
+  assert.strictEqual(tt(e, '2027-01-01', { giaRieng: { '0:0': 2500000 } }).dong.length, 1, 'da co gia dac biet thi khong cong them');
+  const s = tt(st, '2026-12-31', { loai: 'setMenu', mon: { '1:0': 1 } });
+  assert.ok(/Đêm Giao thừa dương lịch 20%/.test(s.dong[1].ten) && s.tong === Math.round(2190000 * 1.2));
+  assert.strictEqual(tt(tau('indochina-queen'), '2027-01-01').dong.length, 1, 'tau khac khong tu phu thu');
+  assert.ok(dc.taoKhoiChonMon(e, don({ slugTau: e.slug, ngay: '2027-01-01' }), GIA_TRE_EM, {}).includes('là Tết Dương lịch: tàu phụ thu 20%'));
+  const en = require('../js/tu-dien-en.js');
+  global.TU_DIEN_EN = en.TU_DIEN_EN; global.MAU_DICH_EN = en.MAU_DICH_EN;
+  const nn = require('../js/ngon-ngu.js');
+  assert.strictEqual(nn.dichChuoi('Phụ thu Tết Nguyên Đán 30% (ngày 06/02/2027)', 'en'), 'Lunar New Year (Tet) surcharge 30% (06/02/2027)');
 });

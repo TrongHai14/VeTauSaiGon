@@ -318,8 +318,8 @@ var TU_DIEN_EN = {
   'Giờ trên là tour tối. Tour chiều The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00.': 'Times above are for the evening tour. The Stellar Sunset afternoon tour: boarding 16:00, departure 17:00, return 18:00.',
   'Set menu – Tour chiều': 'Set menu – Afternoon tour',
   'Set menu – Tour tối': 'Set menu – Evening tour',
-  'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.': 'The Stellar Sunset: boarding 16:00, departure 17:00, return 18:00. Published prices, VAT and service charge included. Drinks and personal expenses not included.',
-  'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác.': 'Evening dinner: boarding 18:30, departure 19:45, return 21:45. Published prices, VAT and service charge included. Drinks and personal expenses not included.',
+  'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.': 'The Stellar Sunset: boarding 16:00, departure 17:00, return 18:00. Published prices, VAT and service charge included. Drinks and personal expenses not included. A 20% surcharge applies on public holidays (1 January, Hung Kings Commemoration Day on the 10th of the 3rd lunar month, 30 April, 1 May, 2 and 3 September, 24 November, 31 December) and 30% during the Lunar New Year (Tet) holiday; the website adds it automatically when you pick that date.',
+  'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá công bố, đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.': 'Evening dinner: boarding 18:30, departure 19:45, return 21:45. Published prices, VAT and service charge included. Drinks and personal expenses not included. A 20% surcharge applies on public holidays (1 January, Hung Kings Commemoration Day on the 10th of the 3rd lunar month, 30 April, 1 May, 2 and 3 September, 24 November, 31 December) and 30% during the Lunar New Year (Tet) holiday; the website adds it automatically when you pick that date.',
   'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: tour tối chọn Menu Trẻ em; tour chiều hoặc vé lên tàu tính 85% giá người lớn.': 'Children aged 4 – under 11 with a meal: Kids menu on the evening tour; afternoon tour or boarding ticket at 85% of the adult price.',
   'Tour chiều và tour tối là 2 chuyến khác nhau: mỗi đơn chỉ chọn món của 1 tour. Muốn đi cả 2 tour, vui lòng đặt 2 đơn.': 'The afternoon and evening tours are separate cruises: each booking can only include one tour. To join both, please make 2 bookings.',
   'Stellar of Saigon – Tour chiều': 'Stellar of Saigon – Sunset tour',
@@ -899,7 +899,13 @@ var LOAI_TRE_EN = {
 };
 
 // MAU_DICH_EN: câu có phần thay đổi (số, ngày, tên tàu…). [biểu thức, bản dịch hoặc hàm]
+var TEN_LE_EN = { 'Tết Dương lịch': 'New Year\'s Day', 'Ngày Giải phóng miền Nam': 'Reunification Day', 'Quốc tế Lao động': 'Labour Day',
+  'Quốc khánh': 'National Day', 'Ngày Văn hoá Việt Nam': 'Vietnamese Culture Day', 'Đêm Giao thừa dương lịch': 'New Year\'s Eve',
+  'Giỗ Tổ Hùng Vương': 'Hung Kings Commemoration Day', 'Tết Nguyên Đán': 'Lunar New Year (Tet)' };
 var MAU_DICH_EN = [
+  // Phụ thu lễ, Tết (dat-cho.js: tomTatDon, taoKhoiChonMon).
+  [/^Phụ thu (.+) (\d+)% \(ngày (\d{2}\/\d{2}\/\d{4})\)$/, function (_, ten, pt, ngay) { return (TEN_LE_EN[ten] || ten) + ' surcharge ' + pt + '% (' + ngay + ')'; }],
+  [/^Ngày (\d{2}\/\d{2}\/\d{4}) là (.+): tàu phụ thu (\d+)% trên tổng tiền dịch vụ\. Khoản phụ thu được ghi thành 1 dòng riêng trong Chi tiết đơn\.$/, function (_, ngay, ten, pt) { return ngay + ' is ' + (TEN_LE_EN[ten] || ten) + ': the cruise adds a ' + pt + '% surcharge on the service total. It is shown as a separate line in the booking details.'; }],
   // Trang tàu tạm ẩn (đang bảo trì).
   [/^Du thuyền (.+) đang bảo trì \| Vé Tàu Sài Gòn$/, '$1 cruise under maintenance | Vé Tàu Sài Gòn'],
   [/^Du thuyền (.+) đang bảo trì$/, '$1 cruise under maintenance'],
