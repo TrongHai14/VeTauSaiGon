@@ -9,11 +9,12 @@ const ht = require('../js/hien-thi.js');
 const g = require('../js/gia-2027.js');
 const { DANH_SACH_TAU, GIA_TRE_EM } = require('../js/du-lieu-tau.js');
 const tau = (s) => DANH_SACH_TAU.find((t) => t.slug === s);
-const don = (them) => Object.assign({ slugTau: 'indochina-queen', ngay: '2026-12-31', loai: 'buffet', buffetMa: '0:1', nguoiLon: 13, treEm50: 0, treEmMienPhi: 0, mon: {} }, them);
+// 31/12/2026 và 01/01/2027 Queen/Star dùng giá Giao thừa / Tết Dương lịch (tests/gia-giao-thua.test.js): dùng 30/12 và 02/01.
+const don = (them) => Object.assign({ slugTau: 'indochina-queen', ngay: '2026-12-30', loai: 'buffet', buffetMa: '0:1', nguoiLon: 13, treEm50: 0, treEmMienPhi: 0, mon: {} }, them);
 
-test('Queen buffet Tầng 2 × 13: 31/12/2026 giá cũ 8.008.000, 01/01/2027 giá mới 8.580.000', () => {
+test('Queen buffet Tầng 2 × 13: 30/12/2026 giá cũ 8.008.000, 02/01/2027 giá mới 8.580.000', () => {
   assert.strictEqual(dc.tomTatDon(don(), tau('indochina-queen'), GIA_TRE_EM).tong, 8008000);
-  assert.strictEqual(dc.tomTatDon(don({ ngay: '2027-01-01' }), tau('indochina-queen'), GIA_TRE_EM).tong, 8580000);
+  assert.strictEqual(dc.tomTatDon(don({ ngay: '2027-01-02' }), tau('indochina-queen'), GIA_TRE_EM).tong, 8580000);
 });
 test('Star 2027: Tầng 1 660.000, Tầng 2 770.000; tàu khác không đổi', () => {
   assert.strictEqual(dc.tomTatDon(don({ slugTau: 'indochina-star', ngay: '2027-03-01', buffetMa: '0:0', nguoiLon: 1 }), tau('indochina-star'), GIA_TRE_EM).tong, 660000);
@@ -34,7 +35,7 @@ test('Queen set menu 2027: Queen 1–5, phụ thu 1 khách 100.000, cả đoàn 
 });
 test('ảnh menu 2027 và quy định set menu Queen 2027 đi theo tàu 2027; dữ liệu gốc không bị sửa', () => {
   const q = tau('indochina-queen');
-  const q27 = g.tauTheoNgay(q, '2027-01-01');
+  const q27 = g.tauTheoNgay(q, '2027-01-02');
   assert.strictEqual(ht.layAnhMon(q27, 'Buffet', 'Tầng 1')[0].src, 'anh/indochina-queen/menu/buffet-2027.jpg');
   assert.strictEqual(ht.layAnhMon(q27, 'Set menu', 'Queen 3')[0].src, 'anh/indochina-queen/menu/set-queen-3.jpg');
   assert.ok(ht.layAnhMon(q, 'Buffet', 'Tầng 1')[0].src.indexOf('buffet-2027') === -1);
@@ -86,7 +87,8 @@ test('Phu thu le, Tet tu cong thanh 1 dong ghi ro ly do (Elite tu 2027, Stellar)
   assert.strictEqual(tt(e, '2027-01-01', { giaRieng: { '0:0': 2500000 } }).dong.length, 1, 'da co gia dac biet thi khong cong them');
   const s = tt(st, '2026-12-31', { loai: 'setMenu', mon: { '1:0': 1 } });
   assert.ok(/Đêm Giao thừa dương lịch 20%/.test(s.dong[1].ten) && s.tong === Math.round(2190000 * 1.2));
-  assert.strictEqual(tt(tau('indochina-queen'), '2027-01-01').dong.length, 1, 'tau khac khong tu phu thu');
+  assert.strictEqual(tt(tau('indochina-queen'), '2027-01-02').dong.length, 1, 'tau khac khong tu phu thu');
+  assert.strictEqual(tt(tau('indochina-queen'), '2027-01-01').dong.length, 1, 'Queen 01/01 gia Tet Duong lich, khong phu thu chong');
   assert.ok(dc.taoKhoiChonMon(e, don({ slugTau: e.slug, ngay: '2027-01-01' }), GIA_TRE_EM, {}).includes('là Tết Dương lịch: tàu phụ thu 20%'));
   const en = require('../js/tu-dien-en.js');
   global.TU_DIEN_EN = en.TU_DIEN_EN; global.MAU_DICH_EN = en.MAU_DICH_EN;

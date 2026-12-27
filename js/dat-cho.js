@@ -1520,7 +1520,7 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
     var soMoi = choMoi.tong + '|' + choMoi.beMienPhi;
     if (typeof lich !== 'undefined' && lich && soMoi !== soKhachLich) { soKhachLich = soMoi; lich.ve(); boChonNgayHetCho(); }
     if (khungTomTat) {
-      khungTomTat.innerHTML = (don.giaRieng && Object.keys(don.giaRieng).length
+      khungTomTat.innerHTML = ((don.giaRieng && Object.keys(don.giaRieng).length) || (tauDangXem && tauDangXem.giaNgayLe)
         ? '<p class="bao-gia-dac-biet">Ngày ' + escapeHtmlDatCho(dinhDangNgay(don.ngay)) + ' áp dụng giá đặc biệt (ngày lễ). Giá bên dưới đã cập nhật.</p>' : '') +
         taoTomTatDon(don, tauHienTai(), bangTreEm, '');
     }

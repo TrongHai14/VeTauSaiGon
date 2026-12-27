@@ -423,8 +423,88 @@ function datGia2027(tau) {
 // Tàu dùng cho một ngày đi: từ ngày áp dụng 2027 của tàu trả bản sao có giá/menu/ảnh/chính sách 2027; trước đó trả đúng tàu cũ.
 // Ngày có thực đơn ngừng bán (NGUNG_BAN_THEO_NGAY) trả thêm bản sao đánh dấu các dòng đó.
 var BO_NHO_TAU_2027 = {};
+// Giá ngày đặc biệt của Indochina Queen và Indochina Star (file "Noel- Tết DL" của tàu, Ferb gửi 27/12/2026):
+// ngày đi trong danh sách thay toàn bộ bảng giá thường bằng bảng dưới (thực đơn buffet đặc biệt, giá đã gồm 8% VAT).
+// Trẻ em giữ quy định của tàu, tính theo giá ngày đó. Không cộng phụ thu lễ lên giá này.
+var GHI_CHU_NGAY_LE = 'Giá đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027 (thực đơn buffet đặc biệt), đã bao gồm 8% VAT, chưa bao gồm thức uống. Thực đơn có thể thay đổi theo mùa hoặc nguyên liệu có sẵn.';
+var GIA_NGAY_LE = {
+  'indochina-queen': {
+    ngay: ['2026-12-24', '2026-12-31', '2027-01-01'],
+    bangGia: [
+      {
+        tieuDe: 'Buffet',
+        ghiChu: GHI_CHU_NGAY_LE + ' Ngày này không phục vụ set menu thường; phòng VIP tầng 3 phục vụ buffet.',
+        dong: [
+          { ten: 'Tầng 1', tenPhu: null, gia: 650000 },
+          { ten: 'Tầng 2', tenPhu: null, gia: 750000 },
+          { ten: 'Tầng 3 – Sảnh ngoài', tenPhu: null, gia: 850000 },
+          { ten: 'Tầng 3 – Phòng VIP', tenPhu: null, gia: 950000 }
+        ]
+      }
+    ],
+    anhThucDon: {
+      'Buffet': {
+        'Tầng 1': ['anh/indochina-queen/menu/giao-thua-buffet-1.jpg', 'anh/indochina-queen/menu/giao-thua-buffet-2.jpg'],
+        'Tầng 2': ['anh/indochina-queen/menu/giao-thua-buffet-1.jpg', 'anh/indochina-queen/menu/giao-thua-buffet-2.jpg'],
+        'Tầng 3 – Sảnh ngoài': ['anh/indochina-queen/menu/giao-thua-buffet-1.jpg', 'anh/indochina-queen/menu/giao-thua-buffet-2.jpg'],
+        'Tầng 3 – Phòng VIP': ['anh/indochina-queen/menu/giao-thua-buffet-1.jpg', 'anh/indochina-queen/menu/giao-thua-buffet-2.jpg']
+      }
+    }
+  },
+  'indochina-star': {
+    ngay: ['2026-12-24', '2026-12-31', '2027-01-01'],
+    bangGia: [
+      {
+        tieuDe: 'Buffet',
+        ghiChu: GHI_CHU_NGAY_LE,
+        dong: [
+          { ten: 'Tầng 1', tenPhu: null, gia: 750000 },
+          { ten: 'Tầng 2', tenPhu: null, gia: 850000 }
+        ]
+      },
+      {
+        tieuDe: 'Set menu – Tầng 3 (sân thượng)',
+        ghiChu: 'Set menu sân thượng đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027: khai vị Caprese bruschetta, salad Cobb, pizza Mexico sốt Guacamole, cá bống mú đút lò ăn kèm cơm hoa đậu biếc, tráng miệng panna cotta lá dứa kem táo. Giá đã bao gồm 8% VAT, chưa bao gồm thức uống. Trẻ em dùng set menu: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.',
+        dong: [
+          { ten: 'Set menu Tầng 3', tenPhu: null, gia: 1200000 }
+        ]
+      }
+    ],
+    anhThucDon: {
+      'Buffet': {
+        'Tầng 1': ['anh/indochina-star/menu/giao-thua-buffet-1.jpg', 'anh/indochina-star/menu/giao-thua-buffet-2.jpg', 'anh/indochina-star/menu/giao-thua-buffet-3.jpg'],
+        'Tầng 2': ['anh/indochina-star/menu/giao-thua-buffet-1.jpg', 'anh/indochina-star/menu/giao-thua-buffet-2.jpg', 'anh/indochina-star/menu/giao-thua-buffet-3.jpg']
+      },
+      'Set menu – Tầng 3 (sân thượng)': {
+        'Set menu Tầng 3': ['anh/indochina-star/menu/giao-thua-tang-3.jpg']
+      }
+    }
+  }
+};
+var BO_NHO_NGAY_LE = {};
+function giaNgayLeCuaTau(slug, ngay) {
+  var g = GIA_NGAY_LE[slug];
+  return g && g.ngay.indexOf(ngay) !== -1 ? g : null;
+}
+function apGiaNgayLe(tau, ngay) {
+  var g = tau && giaNgayLeCuaTau(tau.slug, ngay);
+  if (!g) return tau;
+  var khoa = tau.slug + '|' + ngay;
+  var nho = BO_NHO_NGAY_LE[khoa];
+  if (nho && nho.goc === tau) return nho.ban;
+  var ban = {};
+  for (var k in tau) if (Object.prototype.hasOwnProperty.call(tau, k)) ban[k] = tau[k];
+  ban.bangGia = JSON.parse(JSON.stringify(g.bangGia));
+  ban.anhThucDon = g.anhThucDon;
+  ban.giaNgayLe = true;
+  delete ban.phuThuSetMotKhach;
+  delete ban.motLoaiSetMoiDoan;
+  ban.phienBanGia = 'le-' + ngay;
+  BO_NHO_NGAY_LE[khoa] = { goc: tau, ban: ban };
+  return ban;
+}
 function tauTheoNgay(tau, ngay) {
-  return danhDauNgungBan(tauTheoNgay2027(tau, ngay), ngay);
+  return apGiaNgayLe(danhDauNgungBan(tauTheoNgay2027(tau, ngay), ngay), ngay);
 }
 var BO_NHO_NGUNG_BAN = {};
 function danhDauNgungBan(tau, ngay) {
@@ -487,5 +567,5 @@ function apDungGia2027(dsTau, giaTreEm, homNay) {
 })();
 
 if (typeof module !== 'undefined') {
-  module.exports = { GIA_2027, NGAY_AP_DUNG_GIA_2027, ANH_THUC_DON_2027, CHINH_SACH_SET_QUEEN_2027, NGUNG_BAN_THEO_NGAY, apDungGia2027, tauTheoNgay, laNgayGia2027, ngayApDung2027, datGia2027 };
+  module.exports = { GIA_2027, GIA_NGAY_LE, giaNgayLeCuaTau, NGAY_AP_DUNG_GIA_2027, ANH_THUC_DON_2027, CHINH_SACH_SET_QUEEN_2027, NGUNG_BAN_THEO_NGAY, apDungGia2027, tauTheoNgay, laNgayGia2027, ngayApDung2027, datGia2027 };
 }
