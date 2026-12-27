@@ -137,8 +137,8 @@ var TU_DIEN_EN = {
   'Tầng 1 khoảng 100 khách, tầng 2 khoảng 150 khách (tầng thượng để ngắm cảnh)': 'Deck 1 about 100 guests, deck 2 about 150 guests (rooftop for sightseeing)',
   'Khoảng 260 khách ăn tối': 'About 260 dinner guests',
   'Hội nghị': 'Conferences',
-  "Giá đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027 (thực đơn buffet đặc biệt), đã bao gồm 8% VAT, chưa bao gồm thức uống. Thực đơn có thể thay đổi theo mùa hoặc nguyên liệu có sẵn. Ngày này không phục vụ set menu thường; phòng VIP tầng 3 phục vụ buffet.": "New Year’s Eve 31/12/2026 and New Year’s Day 01/01/2027 prices (special buffet menu), including 8% VAT, excluding drinks. The menu may change by season or ingredient availability. Regular set menus are not served on these days; the deck 3 VIP room serves the buffet.",
-  "Giá đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027 (thực đơn buffet đặc biệt), đã bao gồm 8% VAT, chưa bao gồm thức uống. Thực đơn có thể thay đổi theo mùa hoặc nguyên liệu có sẵn.": "New Year’s Eve 31/12/2026 and New Year’s Day 01/01/2027 prices (special buffet menu), including 8% VAT, excluding drinks. The menu may change by season or ingredient availability.",
+  "Giá đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027 (thực đơn buffet đặc biệt), đã bao gồm 8% VAT, chưa bao gồm thức uống. Trẻ em 5–9 tuổi (1m – dưới 1,3m) tính 70% giá người lớn. Thực đơn có thể thay đổi theo mùa hoặc nguyên liệu có sẵn. Ngày này không phục vụ set menu thường; phòng VIP tầng 3 phục vụ buffet.": "New Year’s Eve 31/12/2026 and New Year’s Day 01/01/2027 prices (special buffet menu), including 8% VAT, excluding drinks. Children 5–9 years (1m – under 1.3m) pay 70% of the adult price. The menu may change by season or ingredient availability. Regular set menus are not served on these days; the deck 3 VIP room serves the buffet.",
+  "Giá đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027 (thực đơn buffet đặc biệt), đã bao gồm 8% VAT, chưa bao gồm thức uống. Trẻ em 5–9 tuổi (1m – dưới 1,3m) tính 70% giá người lớn. Thực đơn có thể thay đổi theo mùa hoặc nguyên liệu có sẵn.": "New Year’s Eve 31/12/2026 and New Year’s Day 01/01/2027 prices (special buffet menu), including 8% VAT, excluding drinks. Children 5–9 years (1m – under 1.3m) pay 70% of the adult price. The menu may change by season or ingredient availability.",
   "Tầng 3 – Sảnh ngoài": "Deck 3 – Outdoor hall",
   "Tầng 3 – Phòng VIP": "Deck 3 – VIP room",
   "Xem menu Tầng 3 – Sảnh ngoài": "View menu Deck 3 – Outdoor hall",
@@ -146,7 +146,9 @@ var TU_DIEN_EN = {
   "Set menu – Tầng 3 (sân thượng)": "Set menu – Deck 3 (rooftop)",
   "Set menu Tầng 3": "Deck 3 set menu",
   "Xem menu Set menu Tầng 3": "View menu Deck 3 set menu",
-  "Set menu sân thượng đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027: khai vị Caprese bruschetta, salad Cobb, pizza Mexico sốt Guacamole, cá bống mú đút lò ăn kèm cơm hoa đậu biếc, tráng miệng panna cotta lá dứa kem táo. Giá đã bao gồm 8% VAT, chưa bao gồm thức uống. Trẻ em dùng set menu: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.": "Rooftop set menu for New Year’s Eve 31/12/2026 and New Year’s Day 01/01/2027: Caprese bruschetta starter, Cobb salad, Mexican pizza with guacamole, baked grouper with butterfly pea flower rice, pandan panna cotta with apple cream. Price includes 8% VAT, excludes drinks. Children having the set menu: please note the number in the Notes box and Ms Nguyen will quote the price.",
+  "Set menu Tầng 3 – Trẻ em 5–9 tuổi (70%)": "Deck 3 set menu – Child 5–9 years (70%)",
+  "Xem menu Set menu Tầng 3 – Trẻ em 5–9 tuổi (70%)": "View menu Deck 3 set menu – Child 5–9 years (70%)",
+  "Set menu sân thượng đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027: khai vị Caprese bruschetta, salad Cobb, pizza Mexico sốt Guacamole, cá bống mú đút lò ăn kèm cơm hoa đậu biếc, tráng miệng panna cotta lá dứa kem táo. Giá đã bao gồm 8% VAT, chưa bao gồm thức uống. Trẻ em 5–9 tuổi chọn suất “Trẻ em” (70% giá người lớn); dưới 5 tuổi miễn phí.": "Rooftop set menu for New Year’s Eve 31/12/2026 and New Year’s Day 01/01/2027: Caprese bruschetta starter, Cobb salad, Mexican pizza with guacamole, baked grouper with butterfly pea flower rice, pandan panna cotta with apple cream. Price includes 8% VAT, excludes drinks. Children 5–9 years choose the “Child” portion (70% of the adult price); under 5 free.",
   'Set chill – Tầng 3 (sân thượng)': 'Set chill – Deck 3 (rooftop)',
   'Elite Saigon Chill – Trẻ em dùng bữa': 'Elite Saigon Chill – Child, eating',
   'Elite Saigon Chill – Trẻ em không dùng bữa': 'Elite Saigon Chill – Child, not eating',
@@ -627,6 +629,8 @@ var TU_DIEN_EN = {
   'Người lớn': 'Adults',
   'Tính giá đầy đủ': 'Full price',
   'Trẻ em 50%': 'Children 50%',
+  'Trẻ em 70%': 'Children 70%',
+  'Bé miễn phí: 2 người lớn chỉ được kèm 1 bé, bé thứ 2 trở đi tự tính vé trẻ em (70%).': 'Free children: each 2 adults may bring 1 free child; additional children are charged the child fare (70%).',
   'Trẻ em miễn phí': 'Free children',
   'Bé miễn phí: 2 người lớn chỉ được kèm 1 bé, bé thứ 2 trở đi tự tính vé trẻ em (50%).': 'Free children: each 2 adults may bring 1 free child; additional children are charged the child fare (50%).',
   'Theo chính sách của tàu': 'Per the cruise’s policy',
@@ -914,6 +918,7 @@ var TEN_TAU_DUNG_NGUYEN = new RegExp('^' + CAC_TAU_EN + '$');
 var LOAI_TRE_EN = {
   'người lớn': 'adult',
   'trẻ em 50%': 'child 50%',
+  'trẻ em 70%': 'child 70%',
   'bé thứ 2 trở đi, vé trẻ em': '2nd child onwards, child fare',
   'trẻ 1m–1,3m thứ 2 trở đi, tính như người lớn': '2nd child 1 m–1.3 m onwards, adult fare'
 };
@@ -977,9 +982,9 @@ var MAU_DICH_EN = [
   [/^Theo quy định của tàu, (\d+) người lớn chỉ được kèm tối đa (\d+) bé miễn phí\. Đơn có (\d+) bé, (\d+) bé vượt phụ thu (.+)\/bé\.$/, 'Per the cruise’s rules, $1 adults may bring at most $2 free children. This booking has $3 free children; each extra child ($4) is charged $5.'],
   [/^Theo quy định của tàu, (\d+) người lớn chỉ được kèm tối đa (\d+) bé miễn phí\. Đơn có (\d+) bé, (\d+) bé vượt phụ thu (.+)\/bé\. Phụ thu đã cộng vào đơn\.$/, 'Per the cruise’s rules, $1 adults may bring at most $2 free children. This booking has $3 free children; each extra child ($4) is charged $5. The surcharge has been added to the order.'],
   [/^Theo quy định của tàu, (\d+) người lớn chỉ được kèm tối đa (\d+) bé miễn phí\. Đơn có (\d+) bé, Ms Nguyên sẽ thông báo lại phụ phí bổ sung \(nếu có\)\.$/, 'Per the cruise’s rules, $1 adults may bring at most $2 free children. This booking has $3 free children; Ms Nguyên will let you know about any extra charge.'],
-  [/^(.+) \((người lớn|trẻ em 50%|bé thứ 2 trở đi, vé trẻ em|trẻ 1m–1,3m thứ 2 trở đi, tính như người lớn)\)$/, function (_, ten, loai) { return dichTungDoan(ten) + ' (' + LOAI_TRE_EN[loai] + ')'; }],
+  [/^(.+) \((người lớn|trẻ em 50%|trẻ em 70%|bé thứ 2 trở đi, vé trẻ em|trẻ 1m–1,3m thứ 2 trở đi, tính như người lớn)\)$/, function (_, ten, loai) { return dichTungDoan(ten) + ' (' + LOAI_TRE_EN[loai] + ')'; }],
   [/^Set menu (.+)$/, function (_, mon) { return 'Set menu ' + dichTungDoan(mon); }],
-  [/^(.+) – tính 50% giá vé$/, function (_, nhan) { return dichTungDoan(nhan) + ' – 50% of the ticket price'; }],
+  [/^(.+) – tính (50|70)% giá vé$/, function (_, nhan, pt) { return dichTungDoan(nhan) + ' – ' + pt + '% of the ticket price'; }],
   [/^Mã QR chuyển khoản ACB (\d+)$/, 'Bank transfer QR code, ACB $1'],
   [/^(\d+) người lớn((?: · \d+ trẻ em)?)((?: · \d+ bé miễn phí)?)$/, function (_, nl, te, mp) {
     return nl + ' adult(s)' + te.replace(/ trẻ em/, ' child(ren)') + mp.replace(/ bé miễn phí/, ' free child(ren)');

@@ -425,8 +425,9 @@ function datGia2027(tau) {
 var BO_NHO_TAU_2027 = {};
 // Giá ngày đặc biệt của Indochina Queen và Indochina Star (file "Noel- Tết DL" của tàu, Ferb gửi 27/12/2026):
 // ngày đi trong danh sách thay toàn bộ bảng giá thường bằng bảng dưới (thực đơn buffet đặc biệt, giá đã gồm 8% VAT).
-// Trẻ em giữ quy định của tàu, tính theo giá ngày đó. Không cộng phụ thu lễ lên giá này.
-var GHI_CHU_NGAY_LE = 'Giá đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027 (thực đơn buffet đặc biệt), đã bao gồm 8% VAT, chưa bao gồm thức uống. Thực đơn có thể thay đổi theo mùa hoặc nguyên liệu có sẵn.';
+// Trẻ em 5–9 tuổi (1m – dưới 1,3m) tính 70% giá người lớn của ngày đó (Ferb 27/12/2026); dưới 5 tuổi miễn phí, từ 10 tuổi tính người lớn.
+// Không cộng phụ thu lễ lên giá này.
+var GHI_CHU_NGAY_LE = 'Giá đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027 (thực đơn buffet đặc biệt), đã bao gồm 8% VAT, chưa bao gồm thức uống. Trẻ em 5–9 tuổi (1m – dưới 1,3m) tính 70% giá người lớn. Thực đơn có thể thay đổi theo mùa hoặc nguyên liệu có sẵn.';
 var GIA_NGAY_LE = {
   'indochina-queen': {
     ngay: ['2026-12-24', '2026-12-31', '2027-01-01'],
@@ -464,9 +465,10 @@ var GIA_NGAY_LE = {
       },
       {
         tieuDe: 'Set menu – Tầng 3 (sân thượng)',
-        ghiChu: 'Set menu sân thượng đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027: khai vị Caprese bruschetta, salad Cobb, pizza Mexico sốt Guacamole, cá bống mú đút lò ăn kèm cơm hoa đậu biếc, tráng miệng panna cotta lá dứa kem táo. Giá đã bao gồm 8% VAT, chưa bao gồm thức uống. Trẻ em dùng set menu: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.',
+        ghiChu: 'Set menu sân thượng đêm Giao thừa 31/12/2026 và Tết Dương lịch 01/01/2027: khai vị Caprese bruschetta, salad Cobb, pizza Mexico sốt Guacamole, cá bống mú đút lò ăn kèm cơm hoa đậu biếc, tráng miệng panna cotta lá dứa kem táo. Giá đã bao gồm 8% VAT, chưa bao gồm thức uống. Trẻ em 5–9 tuổi chọn suất “Trẻ em” (70% giá người lớn); dưới 5 tuổi miễn phí.',
         dong: [
-          { ten: 'Set menu Tầng 3', tenPhu: null, gia: 1200000 }
+          { ten: 'Set menu Tầng 3', tenPhu: null, gia: 1200000 },
+          { ten: 'Set menu Tầng 3 – Trẻ em 5–9 tuổi (70%)', tenPhu: null, gia: 840000 }
         ]
       }
     ],
@@ -476,7 +478,8 @@ var GIA_NGAY_LE = {
         'Tầng 2': ['anh/indochina-star/menu/giao-thua-buffet-1.jpg', 'anh/indochina-star/menu/giao-thua-buffet-2.jpg', 'anh/indochina-star/menu/giao-thua-buffet-3.jpg']
       },
       'Set menu – Tầng 3 (sân thượng)': {
-        'Set menu Tầng 3': ['anh/indochina-star/menu/giao-thua-tang-3.jpg']
+        'Set menu Tầng 3': ['anh/indochina-star/menu/giao-thua-tang-3.jpg'],
+        'Set menu Tầng 3 – Trẻ em 5–9 tuổi (70%)': ['anh/indochina-star/menu/giao-thua-tang-3.jpg']
       }
     }
   }
@@ -497,6 +500,7 @@ function apGiaNgayLe(tau, ngay) {
   ban.bangGia = JSON.parse(JSON.stringify(g.bangGia));
   ban.anhThucDon = g.anhThucDon;
   ban.giaNgayLe = true;
+  ban.phanTramTreBuffet = 70;
   delete ban.phuThuSetMotKhach;
   delete ban.motLoaiSetMoiDoan;
   ban.phienBanGia = 'le-' + ngay;

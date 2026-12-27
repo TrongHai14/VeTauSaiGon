@@ -22,7 +22,7 @@ test('Queen 31/12 va 01/01: buffet 650/750/850 (sanh ngoai)/950 (VIP), khong set
 
 test('Star 31/12 va 01/01: buffet 750/850, set menu tang 3 1.200.000', () => {
   for (const n of ['2026-12-31', '2027-01-01']) {
-    assert.deepStrictEqual(gia('indochina-star', n), ['Buffet: Tầng 1=750000, Tầng 2=850000', 'Set menu – Tầng 3 (sân thượng): Set menu Tầng 3=1200000'], n);
+    assert.deepStrictEqual(gia('indochina-star', n), ['Buffet: Tầng 1=750000, Tầng 2=850000', 'Set menu – Tầng 3 (sân thượng): Set menu Tầng 3=1200000, Set menu Tầng 3 – Trẻ em 5–9 tuổi (70%)=840000'], n);
   }
 });
 
@@ -32,9 +32,15 @@ test('ngay khac giu bang gia thuong (30/12/2026, 02/01/2027)', () => {
   assert.strictEqual(g.tauTheoNgay(tau('indochina-star'), '2027-01-02').bangGia.length, 1);
 });
 
-test('tinh tien: tre 50% theo gia ngay le, be mien phi 0, khong phu thu le chong', () => {
+test('tinh tien: tre em 70% gia nguoi lon ngay le (Ferb 27/12/2026), be mien phi 0, khong phu thu le chong', () => {
   const tt = dc.tomTatDon(don('indochina-queen', '2027-01-01', { buffetMa: '0:3', treEm50: 1, treEmMienPhi: 1 }), tau('indochina-queen'), GIA_TRE_EM);
-  assert.strictEqual(tt.tong, 950000 * 2 + 475000);
+  assert.strictEqual(tt.tong, 950000 * 2 + 665000);
+  assert.ok(tt.dong.some((d) => /\(trẻ em 70%\)$/.test(d.ten) && d.gia === 665000), 'dong tre em 70%');
+  const sk = dc.tomTatDon(don('indochina-star', '2026-12-31', { buffetMa: '0:1', nguoiLon: 1, treEm50: 1 }), tau('indochina-star'), GIA_TRE_EM);
+  assert.strictEqual(sk.tong, 850000 + 595000);
+  assert.strictEqual(dc.tomTatDon(don('indochina-star', '2026-12-30', { nguoiLon: 1, treEm50: 1 }), tau('indochina-star'), GIA_TRE_EM).tong, 616000 + 308000, 'ngay thuong van 50%');
+  const form = dc.taoKhoiChonMon(g.tauTheoNgay(tau('indochina-queen'), '2027-01-01'), don('indochina-queen', '2027-01-01'), GIA_TRE_EM, {});
+  assert.ok(form.includes('Trẻ em 70%') && !form.includes('Trẻ em 50%'), 'form ghi 70%');
   const star = dc.tomTatDon(don('indochina-star', '2026-12-31', { loai: 'setMenu', buffetMa: '', mon: { '1:0': 3 } }), tau('indochina-star'), GIA_TRE_EM);
   assert.strictEqual(star.tong, 3600000);
   assert.ok(!star.dong.some((d) => /Phụ thu/.test(d.ten)));

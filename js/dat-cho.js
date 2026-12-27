@@ -141,9 +141,11 @@ function layDongDon(tau, don, bangTreEm) {
       dong.push({ ten: tenHang + ' (người lớn)', gia: hang.dong.gia, soLuong: nguoiLon, thanhTien: hang.dong.gia * nguoiLon });
     }
     var pb = phanBoTreBuffet(don, layChinhSachTre(bangTreEm, tau.slug, 'buffet'));
-    var giaTre = Math.round(hang.dong.gia / 2);
+    // Trẻ em buffet thường tính 50%; ngày có giá riêng (Giao thừa, Tết Dương lịch Queen/Star) có thể khác (70%).
+    var ptTre = phanTramTreBuffet(tau);
+    var giaTre = Math.round(hang.dong.gia * ptTre / 100);
     if (pb.tre50 > 0) {
-      dong.push({ ten: tenHang + ' (trẻ em 50%)', gia: giaTre, soLuong: pb.tre50, thanhTien: giaTre * pb.tre50 });
+      dong.push({ ten: tenHang + ' (trẻ em ' + ptTre + '%)', gia: giaTre, soLuong: pb.tre50, thanhTien: giaTre * pb.tre50 });
     }
     if (pb.tre50Vuot > 0) {
       dong.push({ ten: tenHang + ' (trẻ 1m–1,3m thứ 2 trở đi, tính như người lớn)', gia: hang.dong.gia, soLuong: pb.tre50Vuot, thanhTien: hang.dong.gia * pb.tre50Vuot });
@@ -189,6 +191,11 @@ function layDongDon(tau, don, bangTreEm) {
 function chinhSachSetCoPhuThu(tau, bangTreEm) {
   return (tau && tau.giaTreEm && tau.giaTreEm.setMenu) || (tau ? layChinhSachTre(bangTreEm, tau.slug, 'setMenu') : null);
 }
+// Phần trăm giá người lớn tính cho trẻ em buffet (mặc định 50%).
+function phanTramTreBuffet(tau) {
+  return (tau && tau.phanTramTreBuffet) || 50;
+}
+
 // Số bé miễn phí vượt giới hạn có phụ thu cố định (phuThuBeVuot, ví dụ 2 tàu Princess) – tính cho mọi ngày.
 function soBePhuThuVuot(tau, don, bangTreEm) {
   var cs = chinhSachSetCoPhuThu(tau, bangTreEm);
@@ -981,7 +988,7 @@ function taoPhieuHtml(don, tau, congTy, lienHe, bangTreEm, taiKhoan, thongTin) {
     (String(don.soDienThoai || '').trim() ? '<tr><td class="nhan">Điện thoại liên hệ:</td><td colspan="3">' + e(chuanHoaSoDienThoai(don.soDienThoai) || don.soDienThoai) + '</td></tr>' : '') +
     '<tr><td class="nhan">Thời gian sử dụng dịch vụ:</td><td colspan="3" class="do">' + e(dinhDangNgay(don.ngay).replace(/\//g, '.')) + '</td></tr>' +
     '<tr><td class="nhan" rowspan="2">Số lượng khách:</td>' +
-    '<td class="giua xanh-chu">Người lớn</td><td class="giua xanh-chu">' + (don.loai === 'setMenu' ? 'Trẻ em (menu trẻ em)' : 'Trẻ em (50%)') + '</td><td class="giua xanh-chu">Trẻ em miễn phí</td></tr>' +
+    '<td class="giua xanh-chu">Người lớn</td><td class="giua xanh-chu">' + (don.loai === 'setMenu' ? 'Trẻ em (menu trẻ em)' : 'Trẻ em (' + phanTramTreBuffet(tauChoNgay(tau, don.ngay)) + '%)') + '</td><td class="giua xanh-chu">Trẻ em miễn phí</td></tr>' +
     '<tr><td class="giua do">' + hai(tt.khach.nguoiLon) + '</td><td class="giua do">' + tt.khach.treEm50 +
     '</td><td class="giua do">' + tt.khach.treEmMienPhi + '</td></tr>' +
     dongMon +
@@ -1286,14 +1293,14 @@ function taoKhoiChonMon(tau, don, bangTreEm, lienHe) {
   if (don.loai === 'buffet') {
     html += '<div class="dong-dem"><div><strong>Người lớn</strong><span>Tính giá đầy đủ</span></div>' + taoODem('nguoiLon', soNguyen(don.nguoiLon), 1) + '</div>';
     if (cs.nuaGia) {
-      html += '<div class="dong-dem"><div><strong>Trẻ em 50%</strong><span>' + e(cs.nuaGia) + ' – tính 50% giá vé</span></div>' +
+      html += '<div class="dong-dem"><div><strong>Trẻ em ' + phanTramTreBuffet(tau) + '%</strong><span>' + e(cs.nuaGia) + ' – tính ' + phanTramTreBuffet(tau) + '% giá vé</span></div>' +
         taoODem('treEm50', soNguyen(don.treEm50), 0) + '</div>';
     }
   }
   html += '<div class="dong-dem"><div><strong>Trẻ em miễn phí</strong><span>' + e(cs.mienPhi || 'Theo chính sách của tàu') + '</span></div>' +
     taoODem('treEmMienPhi', soNguyen(don.treEmMienPhi), 0) + '</div>';
   if (don.loai === 'buffet' && cs.nuaGia) {
-    html += '<p class="ghi-chu">Bé miễn phí: 2 người lớn chỉ được kèm 1 bé, bé thứ 2 trở đi tự tính vé trẻ em (50%).</p>';
+    html += '<p class="ghi-chu">Bé miễn phí: 2 người lớn chỉ được kèm 1 bé, bé thứ 2 trở đi tự tính vé trẻ em (' + phanTramTreBuffet(tau) + '%).</p>';
   }
   if (cs.ghiChu) html += '<p class="ghi-chu">' + e(cs.ghiChu) + '</p>';
   html += '<p class="canh-bao-tre" data-canh-bao-tre' + (canhBaoTreEm(don, tau, bangTreEm) ? '' : ' hidden') + '>' + e(canhBaoTreEm(don, tau, bangTreEm) || '') + '</p>';
