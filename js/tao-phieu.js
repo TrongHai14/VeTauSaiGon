@@ -364,8 +364,8 @@ function khoiChayTrangTaoPhieu(cheDo) {
 
   function capNhatTong() {
     var tau = tauDangChon();
-    // Ngày đi vừa đổi qua lại mốc 01/01/2027: vẽ lại ô món theo bảng giá mới.
-    var dauMoi2027 = el.tau.value + '|' + !!(tau && tau.la2027);
+    // Ngày đi vừa đổi qua lại mốc 01/01/2027 hoặc ngày có giá riêng (Giao thừa, Tết Dương lịch): vẽ lại ô món theo bảng giá mới.
+    var dauMoi2027 = el.tau.value + '|' + !!(tau && tau.la2027) + '|' + ((tau && tau.phienBanGia) || '');
     if (dau2027 !== null && dauMoi2027 !== dau2027) { dau2027 = dauMoi2027; veLoai(); return; }
     dau2027 = dauMoi2027;
     var donTong = docDon();
