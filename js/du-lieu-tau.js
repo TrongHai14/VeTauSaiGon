@@ -430,8 +430,9 @@ var DANH_SACH_TAU = [
           { ten: 'Set trà chiều', tenPhu: 'The Stellar Sunset', gia: 980000 },
           { ten: 'Set trà chiều – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 833000 },
           { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          // Trẻ 4 – dưới 11 tuổi không dùng bữa: 50% giá vé người lớn (Ferb 28/12/2026).
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi, không dùng bữa (50% giá vé người lớn)', gia: 345000 }
+          // Bảng giá hợp đồng Stellar: trẻ 4 – dưới 11 tuổi có dùng bữa (vé lên tàu hoặc set trà chiều) 85%, không dùng bữa 50% giá vé người lớn (Ferb 28/12/2026).
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 586500 },
+          { ten: 'Trẻ em không dùng bữa', tenPhu: '4 – dưới 11 tuổi (50% giá vé người lớn)', gia: 345000 }
         ]
       },
       {
@@ -447,8 +448,9 @@ var DANH_SACH_TAU = [
           { ten: 'Menu Chay Âu', tenPhu: 'Western vegetarian', gia: 1790000 },
           { ten: 'Menu Trẻ em', tenPhu: '4 – dưới 11 tuổi', gia: 1590000 },
           { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          // Trẻ 4 – dưới 11 tuổi không dùng bữa: 50% giá vé người lớn (Ferb 28/12/2026).
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi, không dùng bữa (50% giá vé người lớn)', gia: 345000 }
+          // Bảng giá hợp đồng Stellar: trẻ 4 – dưới 11 tuổi có dùng bữa (vé lên tàu hoặc set trà chiều) 85%, không dùng bữa 50% giá vé người lớn (Ferb 28/12/2026).
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 586500 },
+          { ten: 'Trẻ em không dùng bữa', tenPhu: '4 – dưới 11 tuổi (50% giá vé người lớn)', gia: 345000 }
         ]
       }
     ],
@@ -460,8 +462,8 @@ var DANH_SACH_TAU = [
     ],
     chinhSachTreEm: [
       'Trẻ em dưới 4 tuổi: miễn phí vé cho 01 bé đầu tiên đi cùng 02 người lớn, không bao gồm suất ăn. Từ bé thứ hai trở đi tính 50% giá vé người lớn, không bao gồm suất ăn.',
-      'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: tour tối chọn Menu Trẻ em; tour chiều chọn Set trà chiều – Trẻ em (85% giá người lớn).',
-      'Trẻ em từ 4 đến dưới 11 tuổi, không dùng bữa: tính 50% giá vé người lớn (chọn Vé lên tàu – Trẻ em).',
+      'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: tour tối chọn Menu Trẻ em; tour chiều chọn Set trà chiều – Trẻ em; vé lên tàu chọn Vé lên tàu – Trẻ em (85% giá người lớn).',
+      'Trẻ em từ 4 đến dưới 11 tuổi, không dùng bữa: tính 50% giá vé người lớn (chọn Trẻ em không dùng bữa).',
       'Trẻ em từ 11 tuổi trở lên: tính giá người lớn.'
     ],
     giaiTri: [
@@ -563,7 +565,7 @@ var GIA_TRE_EM = {
     setMenu: { mienPhi: 'Dưới 6 tuổi (ăn chung với bố mẹ, tặng 1 phần soup)', nuaGia: null, beMienPhiMoiNguoiLon: 1, phuThuBeVuot: 100000, ghiChu: 'Mỗi người lớn kèm tối đa 1 bé dưới 6 tuổi, bé phát sinh phụ thu 100.000 VND/bé. Trẻ 6–11 tuổi: chọn thực đơn Trẻ em (Donald hoặc Pluto).' }
   },
   'stellar-of-saigon': {
-    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, ghiChu: 'Trẻ 4 – dưới 11 tuổi có dùng bữa: chọn “Menu Trẻ em” (tour tối) hoặc “Set trà chiều – Trẻ em” (tour chiều, 85%). Trẻ 4 – dưới 11 tuổi không dùng bữa (50% giá vé người lớn): chọn “Vé lên tàu – Trẻ em”. Bé dưới 4 tuổi thứ hai trở đi tính 50% giá vé người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.' }
+    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, ghiChu: 'Trẻ 4 – dưới 11 tuổi có dùng bữa: chọn “Menu Trẻ em” (tour tối), “Set trà chiều – Trẻ em” hoặc “Vé lên tàu – Trẻ em” (85%). Trẻ 4 – dưới 11 tuổi không dùng bữa (50% giá vé người lớn): chọn “Trẻ em không dùng bữa”. Bé dưới 4 tuổi thứ hai trở đi tính 50% giá vé người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.' }
   }
 };
 // Tàu có tamAn: true (đang bảo trì) không hiện trên web: không có thẻ tàu, trang tàu, không đặt được.

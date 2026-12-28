@@ -13,14 +13,16 @@ const { LIEN_HE } = require('../js/du-lieu-tau.js');
 const tau = (s) => DANH_SACH_TAU.find((t) => t.slug === s);
 const don = (slug, ngay, o) => Object.assign({ slugTau: slug, ngay, loai: 'setMenu', buffetMa: '', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {} }, o);
 
-test('Stellar: ca 2 tour co Ve len tau va Ve len tau – Tre em 50% (345.000), tre em tinh vao so tre', () => {
+test('Stellar: ca 2 tour co Ve len tau, tre em 85% (586.500) va tre em khong dung bua 50% (345.000)', () => {
   for (const n of ['2026-12-29', '2027-01-05']) {
     const t = g.tauTheoNgay(tau('stellar-of-saigon'), n);
     for (const b of t.bangGia) {
       const ve = b.dong.find((d) => d.ten === 'Vé lên tàu');
       const tre = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em');
+      const khong = b.dong.find((d) => d.ten === 'Trẻ em không dùng bữa');
       assert.ok(ve && ve.gia === 690000, b.tieuDe + ' ve len tau');
-      assert.ok(tre && tre.gia === 345000 && /không dùng bữa/.test(tre.tenPhu), b.tieuDe + ' tre 50%');
+      assert.ok(tre && tre.gia === 586500, b.tieuDe + ' tre 85%');
+      assert.ok(khong && khong.gia === 345000, b.tieuDe + ' tre 50% khong dung bua');
     }
   }
 });

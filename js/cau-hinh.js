@@ -346,6 +346,7 @@ var CAU_HINH = {
         'Set trà chiều – Trẻ em': ['anh/stellar-of-saigon/menu/set-tra-chieu-tre-em.jpg'],
         'Vé lên tàu': ['anh/stellar-of-saigon/menu/ve-len-tau-chieu.jpg'],
         'Vé lên tàu – Trẻ em': ['anh/stellar-of-saigon/menu/ve-len-tau-chieu-tre-em.jpg'],
+        'Trẻ em không dùng bữa': ['anh/stellar-of-saigon/menu/ve-len-tau-chieu-tre-em.jpg'],
       },
       'Set menu – Tour tối': {
         'Menu Âu': ['anh/stellar-of-saigon/menu/set-au-1.jpg', 'anh/stellar-of-saigon/menu/set-au-2.jpg'],
@@ -357,6 +358,7 @@ var CAU_HINH = {
         'Menu Trẻ em': ['anh/stellar-of-saigon/menu/set-tre-em-1.jpg', 'anh/stellar-of-saigon/menu/set-tre-em-2.jpg'],
         'Vé lên tàu': ['anh/stellar-of-saigon/menu/ve-len-tau.jpg'],
         'Vé lên tàu – Trẻ em': ['anh/stellar-of-saigon/menu/ve-len-tau-tre-em.jpg'],
+        'Trẻ em không dùng bữa': ['anh/stellar-of-saigon/menu/ve-len-tau-tre-em.jpg'],
       },
     },
   }
