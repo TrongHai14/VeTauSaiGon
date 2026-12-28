@@ -617,7 +617,8 @@ var GIA_TRE_EM = {
     setMenu: { mienPhi: 'Dưới 6 tuổi (ăn chung với bố mẹ, tặng 1 phần soup)', nuaGia: null, beMienPhiMoiNguoiLon: 1, phuThuBeVuot: 100000, ghiChu: 'Mỗi người lớn kèm tối đa 1 bé dưới 6 tuổi, bé phát sinh phụ thu 100.000 VND/bé. Trẻ 6–11 tuổi: chọn thực đơn Trẻ em (Donald hoặc Pluto).' }
   },
   'stellar-of-saigon': {
-    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, ghiChu: 'Trẻ 4 – dưới 11 tuổi có dùng bữa: chọn “Menu Trẻ em” (tour tối), “Set trà chiều – Trẻ em” hoặc “Vé lên tàu – Trẻ em” (85%). Trẻ 4 – dưới 11 tuổi không dùng bữa (50% giá vé người lớn): chọn “Trẻ em không dùng bữa”. Bé dưới 4 tuổi thứ hai trở đi tính 50% giá vé người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.' }
+    // Bảng giá hợp đồng Stellar: 01 bé dưới 4 tuổi đầu tiên đi cùng 02 người lớn miễn phí; từ bé thứ hai 50% giá vé người lớn (690.000 → 345.000), web tự cộng.
+    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, beMienPhiMoiNguoiLon: 0.5, phuThuBeVuot: 345000, tenPhuThuBe: 'Bé dưới 4 tuổi thứ hai trở đi (50% giá vé người lớn, không gồm suất ăn)', ghiChu: 'Trẻ 4 – dưới 11 tuổi có dùng bữa: chọn “Menu Trẻ em” (tour tối), “Set trà chiều – Trẻ em” hoặc “Vé lên tàu – Trẻ em” (85%). Trẻ 4 – dưới 11 tuổi không dùng bữa (50% giá vé người lớn): chọn “Trẻ em không dùng bữa”. Bé dưới 4 tuổi: mỗi 02 người lớn kèm 01 bé miễn phí; từ bé thứ hai tính 50% giá vé người lớn (345.000 VND/bé), web tự cộng vào đơn.' }
   }
 };
 // Tàu có tamAn: true (đang bảo trì) không hiện trên web: không có thẻ tàu, trang tàu, không đặt được.

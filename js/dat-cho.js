@@ -181,7 +181,7 @@ function layDongDon(tau, don, bangTreEm) {
     var soBeVuot = soBePhuThuVuot(tau, don, bangTreEm);
     if (soBeVuot > 0) {
       var csBe = chinhSachSetCoPhuThu(tau, bangTreEm);
-      dong.push({ ten: 'Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm ' + csBe.beMienPhiMoiNguoiLon + ' bé)', gia: csBe.phuThuBeVuot, soLuong: soBeVuot, thanhTien: csBe.phuThuBeVuot * soBeVuot });
+      dong.push({ ten: csBe.tenPhuThuBe || ('Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm ' + csBe.beMienPhiMoiNguoiLon + ' bé)'), gia: csBe.phuThuBeVuot, soLuong: soBeVuot, thanhTien: csBe.phuThuBeVuot * soBeVuot });
     }
   }
   return dong;
@@ -208,7 +208,7 @@ function soBePhuThuVuot(tau, don, bangTreEm) {
     }
   }
   if (nguoiLon === 0) return 0;
-  return Math.max(0, soNguyen(don.treEmMienPhi) - nguoiLon * cs.beMienPhiMoiNguoiLon);
+  return Math.max(0, soNguyen(don.treEmMienPhi) - Math.floor(nguoiLon * cs.beMienPhiMoiNguoiLon));
 }
 
 // Set tự chọn món: món khách chọn lưu ở don.chonMon['<mã set>|<phần>|<món>'] = số phần (mỗi phần cộng lại bằng số suất set).
@@ -338,7 +338,7 @@ function canhBaoTreEm(don, tau, bangTreEm) {
   var cs = (tauNgay && tauNgay.giaTreEm && tauNgay.giaTreEm[don.loai]) || layChinhSachTre(bangTreEm, tau.slug, don.loai);
   var khach = demKhach(don, tau, bangTreEm);
   if (khach.nguoiLon === 0) return null;
-  var gioiHan = cs.beMienPhiMoiNguoiLon ? khach.nguoiLon * cs.beMienPhiMoiNguoiLon : soTreToiDa(khach.nguoiLon);
+  var gioiHan = cs.beMienPhiMoiNguoiLon ? Math.floor(khach.nguoiLon * cs.beMienPhiMoiNguoiLon) : soTreToiDa(khach.nguoiLon);
   if (cs.canhBaoTongTre) {
     // Tàu tính giới hạn trên TỔNG số trẻ (trẻ mua vé + bé miễn phí), ví dụ Indochina Queen.
     var tongTre = khach.treEm50 + khach.treEmMienPhi;

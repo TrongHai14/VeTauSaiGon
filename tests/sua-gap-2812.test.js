@@ -76,3 +76,19 @@ test('Chinh sach rieng tung tau theo tai lieu hang: Elite, Stellar co phu thu 20
   assert.ok(/chinh-sach-saigon-princess/.test(sp));
   assert.ok(!/Phụ thu 20%/.test(sp), 'Princess khong co phu thu tu dong');
 });
+
+test('Stellar: be duoi 4 tuoi thu hai (moi 2 nguoi lon 1 be mien phi) tu cong 345.000/be', () => {
+  global.CAU_HINH = global.CAU_HINH || require('../js/cau-hinh.js').CAU_HINH;
+  const d = require('../js/du-lieu-tau.js');
+  const dc = require('../js/dat-cho.js');
+  const tau = d.DANH_SACH_TAU.find((t) => t.slug === 'stellar-of-saigon');
+  const ve = ht.layThucDonTheoLoai(tau).setMenu.flatMap((n) => n.dong).find((m) => m.ten === 'Vé lên tàu');
+  const don = (nl, be) => ({ slugTau: tau.slug, ngay: '2027-01-12', loai: 'setMenu', mon: { [ve.ma]: nl }, treEmMienPhi: be });
+  const phu = (o) => dc.layDongDon(tau, o, d.GIA_TRE_EM).filter((x) => /Bé dưới 4 tuổi thứ hai/.test(x.ten));
+  assert.strictEqual(phu(don(2, 1)).length, 0);
+  const a = phu(don(2, 2));
+  assert.ok(a.length === 1 && a[0].gia === 345000 && a[0].soLuong === 1, JSON.stringify(a));
+  assert.strictEqual(phu(don(3, 2))[0].soLuong, 1);
+  assert.strictEqual(phu(don(1, 1))[0].soLuong, 1);
+  assert.strictEqual(phu(don(4, 2)).length, 0);
+});
