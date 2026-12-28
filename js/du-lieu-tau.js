@@ -609,9 +609,9 @@ var GIA_TRE_EM = {
     setMenu: { mienPhi: '0–4 tuổi (dưới 1m)', nuaGia: null, ghiChu: 'Trẻ 5–9 tuổi (1m – dưới 1,3m) dùng set menu tính 50% giá set: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá. Từ 10 tuổi (trên 1,3m) tính như người lớn.' }
   },
   'elite-of-saigon': {
-    // Mỗi 02 người lớn kèm 01 bé dưới 4 tuổi miễn phí; bé dưới 4 tuổi còn lại (kể cả khi không đủ 2 người lớn) web tự tính tiền.
+    // Mỗi 02 người lớn kèm 01 bé dưới 4 tuổi miễn phí; bé dưới 4 tuổi còn lại (kể cả khi không đủ 2 người lớn) web tự tính tiền (Ferb chốt 28/12/2026).
     buffet: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn)', nuaGia: '4 – dưới 11 tuổi', beMienPhiMoiNguoiLon: 0.5, ghiChu: 'Bé dưới 4 tuổi thứ hai, hoặc đi cùng 1 người lớn: tính 50% giá người lớn, web tự cộng vào đơn.' },
-    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn)', nuaGia: null, beMienPhiMoiNguoiLon: 0.5, ghiChu: 'Trẻ 4 – dưới 11 tuổi: dùng bữa chọn “Menu Trẻ em” (set chill: “Trẻ em dùng bữa”, 85%), không dùng bữa chọn “Trẻ em không dùng bữa” (50% set Trẻ em; set chill 50% giá người lớn). Bé dưới 4 tuổi thứ hai, hoặc đi cùng 1 người lớn: tính như trẻ 4 – dưới 11 tuổi, vui lòng chọn suất Trẻ em (dùng bữa hoặc không dùng bữa) cho bé.' }
+    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn)', nuaGia: null, beMienPhiMoiNguoiLon: 0.5, phuThuBeVuot: 874500, phuThuBeVuotNhom: { 'Set chill – Tầng 3 (sân thượng)': 494000 }, tenPhuThuBe: 'Bé dưới 4 tuổi vượt quy định (không dùng bữa, 50%)', ghiChu: 'Trẻ 4 – dưới 11 tuổi: dùng bữa chọn “Menu Trẻ em” (set chill: “Trẻ em dùng bữa”, 85%), không dùng bữa chọn “Trẻ em không dùng bữa” (50% set Trẻ em; set chill 50% giá người lớn). Bé dưới 4 tuổi thứ hai, hoặc đi cùng 1 người lớn: web tự cộng 50% (không dùng bữa); bé dùng bữa thì chọn suất Trẻ em.' }
   },
   'saigon-princess': {
     setMenu: { mienPhi: 'Dưới 6 tuổi (ăn chung với bố mẹ, tặng 1 phần soup)', nuaGia: null, beMienPhiMoiNguoiLon: 1, phuThuBeVuot: 100000, ghiChu: 'Mỗi người lớn kèm tối đa 1 bé dưới 6 tuổi, bé phát sinh phụ thu 100.000 VND/bé. Trẻ 6–11 tuổi: chọn thực đơn Trẻ em (Donald hoặc Pluto).' }

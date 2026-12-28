@@ -99,9 +99,10 @@ test('Elite: buffet be duoi 4 tuoi vuot (moi 2 nguoi lon 1 be) tu tinh 50%; set 
     const vuot = (o) => L(o).filter((x) => /vượt quy định|bé thứ 2 trở đi/.test(x.ten));
     assert.strictEqual(vuot({ loai: 'buffet', buffetMa: '0:0', nguoiLon: 1, treEmMienPhi: 1 })[0].gia, 1094500, n + ' buffet 1 NL');
     assert.strictEqual(vuot({ loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEmMienPhi: 1 }).length, 0);
-    // Set menu / set chill: tai lieu khong noi be vuot co dung bua hay khong, nen web khong tu cong (Ferb 28/12: khong tu bia).
-    const o = { slugTau: e.slug, ngay: n, loai: 'setMenu', mon: { [ma('Menu Âu')]: 2 }, nguoiLon: 0, treEm50: 0, treEmMienPhi: 2 };
-    assert.strictEqual(vuot(o).length, 0);
-    assert.ok(/chỉ được kèm tối đa 1 bé miễn phí/.test(dc.canhBaoTreEm(o, e, GIA_TRE_EM)));
+    // Ferb chot 28/12: be vuot tu cong 50% (khong dung bua): set menu 874.500, set chill 494.000.
+    assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Menu Âu')]: 2 }, treEmMienPhi: 2 })[0].gia, 874500);
+    if (ds.some((m) => m.ten === 'Elite Saigon Chill')) {
+      assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Elite Saigon Chill')]: 1 }, treEmMienPhi: 1 })[0].gia, 494000);
+    }
   }
 });
