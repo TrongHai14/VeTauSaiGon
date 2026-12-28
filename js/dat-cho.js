@@ -4,7 +4,7 @@ var hamHienThi = (typeof escapeHtml === 'function')
   ? {
     escapeHtml: escapeHtml, dinhDangGia: dinhDangGia, layNhomThucDon: layNhomThucDon,
     layThucDonTheoLoai: layThucDonTheoLoai, icon: icon, taoAnh: taoAnh, layAnhDaiDien: layAnhDaiDien,
-    layNhomCon: layNhomCon, taoChipNhomCon: taoChipNhomCon, locNhomCon: locNhomCon
+    layNhomCon: layNhomCon, taoChipNhomCon: taoChipNhomCon, locNhomCon: locNhomCon, taoLuuYThucDon: taoLuuYThucDon
   }
   : require('./hien-thi.js');
 var escapeHtmlDatCho = hamHienThi.escapeHtml;
@@ -1286,6 +1286,7 @@ function taoKhoiChonMon(tau, don, bangTreEm, lienHe) {
     }
   }
   html += '</div>';
+  if (nhom.length) html += hamHienThi.taoLuuYThucDon(tau, don.loai);
   html += '<p class="loi" data-loi="mon"></p>';
 
   var cs = (tau.giaTreEm && tau.giaTreEm[don.loai]) || layGiaTreEm(bangTreEm, tau.slug, don.loai) || {};
@@ -1511,7 +1512,10 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
     var tauDangXem = tauHienTai();
     // Phiên bản bảng giá của ngày đi: 2026, 2027, hoặc ngày có thực đơn ngừng bán (Bến Thành Princess 01/01/2027).
     var la2027 = tauDangXem ? (tauDangXem.phienBanGia || String(!!tauDangXem.la2027)) : 'false';
-    var dauMoi = don.slugTau + '|' + JSON.stringify(don.giaRieng || {}) + '|' + la2027;
+    // Ngày lễ có phụ thu: dòng báo phụ thu nằm trong khối chọn món, đổi ngày lễ phải vẽ lại cho đúng tên và ngày.
+    var leDangXem = tauDangXem && laNgayCoThat(don.ngay) ? layPhuThuLe(tauDangXem.slug, don.ngay) : null;
+    var dauLe = leDangXem ? don.ngay + ':' + leDangXem.phanTram : '';
+    var dauMoi = don.slugTau + '|' + JSON.stringify(don.giaRieng || {}) + '|' + dauLe + '|' + la2027;
     if (dauMoi !== dauGiaDacBiet) {
       var lanDau = !dauGiaDacBiet;
       // Đổi ngày qua lại mốc giá 2027: danh sách set menu khác hẳn nên bỏ suất đã chọn; hạng buffet giữ nếu vẫn còn.

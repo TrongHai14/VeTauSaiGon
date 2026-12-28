@@ -241,12 +241,13 @@ test('Queen: khach khong thay chu nam sinh, 01-03, 04-09, 70%, canh bao tong tre
     const chu = chuHienThi(doc(f));
     assert.ok(!/năm sinh/i.test(chu), f + ' nam sinh');
     assert.ok(!/01\s*[–-]\s*03/.test(chu) && !/04\s*[–-]\s*09/.test(chu), f + ' moc cu');
-    assert.ok(!/70\s*%/.test(chu), f + ' 70%');
+    // 28/12/2026: Ferb yêu cầu hiện khung "Quy định áp dụng set menu" của Queen (có mức trẻ em 70%) ngay dưới danh sách set menu.
+    if (f !== 'tau/indochina-queen.html') assert.ok(!/70\s*%/.test(chu), f + ' 70%');
     assert.ok(!/2 người lớn chỉ được kèm 1 trẻ em/.test(chu), f + ' canh bao tong tre');
   }
   // Trang sinh ra tu ma nguon
   const h = ht.taoTrangTau(tau('indochina-queen'), LIEN_HE, '../');
-  assert.ok(!/năm sinh|01–03|04–09|70%/.test(chuHienThi(h)));
+  assert.ok(!/năm sinh|01–03|04–09/.test(chuHienThi(h)));
   // Tin nhan / canh bao cho don Queen khong nhac nam sinh
   const q = tau('indochina-queen');
   const g = JSON.stringify(GIA_TRE_EM['indochina-queen']);

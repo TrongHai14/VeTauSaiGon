@@ -277,8 +277,9 @@ var CAU_HINH = {
       },
       'Set menu – Tầng 2': {
         // Mỗi loại có nhiều thực đơn (Menu 1, 2, 3…): khách bấm xem lần lượt.
-        'Menu Âu': ['anh/elite-of-saigon/menu/set-au-1.jpg', 'anh/elite-of-saigon/menu/set-au-2.jpg', 'anh/elite-of-saigon/menu/set-au-3.jpg', 'anh/elite-of-saigon/menu/set-au-4.jpg'],
-        'Menu Á': ['anh/elite-of-saigon/menu/set-a-2.jpg', 'anh/elite-of-saigon/menu/set-a-3.jpg', 'anh/elite-of-saigon/menu/set-a-4.jpg'],
+        // Theo thư mục Set Menu trên Drive của tàu (Ferb 28/12/2026): Âu 1–3 (Menu Âu 4 ngừng bán), Á 1–3.
+        'Menu Âu': ['anh/elite-of-saigon/menu/set-au-1.jpg', 'anh/elite-of-saigon/menu/set-au-2.jpg', 'anh/elite-of-saigon/menu/set-au-3.jpg'],
+        'Menu Á': ['anh/elite-of-saigon/menu/set-a-1.jpg', 'anh/elite-of-saigon/menu/set-a-2.jpg', 'anh/elite-of-saigon/menu/set-a-3.jpg'],
         'Menu Việt': ['anh/elite-of-saigon/menu/set-viet-1.jpg', 'anh/elite-of-saigon/menu/set-viet-2.jpg'],
         'Menu Ấn': ['anh/elite-of-saigon/menu/set-an.jpg'],
         'Menu Chay': ['anh/elite-of-saigon/menu/set-chay-viet.jpg', 'anh/elite-of-saigon/menu/set-chay-an.jpg'],

@@ -2,6 +2,7 @@
 if (typeof module !== 'undefined' && typeof CHINH_SACH_CHUNG === 'undefined') {
   var duLieuChung = require('./du-lieu-tau.js');
   var CHINH_SACH_CHUNG = duLieuChung.CHINH_SACH_CHUNG;
+  var LUU_Y_THUC_DON = duLieuChung.LUU_Y_THUC_DON;
   var LINK_BAN_DO = duLieuChung.LINK_BAN_DO;
 }
 
@@ -373,6 +374,7 @@ function taoMucThucDon(tau, tienTo, lienHe) {
       html += taoDanhSachMonTuChon(tau, nhom);
       html += '</div>';
     }
+    if (theoLoai[loai].length) html += taoLuuYThucDon(tau, loai);
     html += '</div>';
   }
 
@@ -388,6 +390,22 @@ function taoMucThucDon(tau, tienTo, lienHe) {
     html += '</ul>' + (bangGia[k].ghiChu ? '<p class="ghi-chu">' + escapeHtml(bangGia[k].ghiChu) + '</p>' : '') + '</div>';
   }
   return taoMuc('thuc-don', 'menu', 'Chọn thực đơn', html);
+}
+
+// Khung lưu ý / thực đơn dạng chữ của tàu cho một loại dịch vụ (LUU_Y_THUC_DON trong du-lieu-tau.js).
+function taoLuuYThucDon(tau, loai) {
+  var bang = typeof LUU_Y_THUC_DON !== 'undefined' ? LUU_Y_THUC_DON : null;
+  var ly = tau && bang && bang[tau.slug] && bang[tau.slug][loai];
+  if (!ly) return '';
+  var than = '';
+  for (var i = 0; i < ly.nhom.length; i++) {
+    than += '<div class="lytd-nhom"><h4>' + escapeHtml(ly.nhom[i].tieuDe) + '</h4><ul>';
+    for (var j = 0; j < ly.nhom[i].dong.length; j++) than += '<li>' + escapeHtml(ly.nhom[i].dong[j]) + '</li>';
+    than += '</ul></div>';
+  }
+  if (ly.ghiChu) than += '<p class="ghi-chu">' + escapeHtml(ly.ghiChu) + '</p>';
+  return '<details class="luu-y-thuc-don"' + (ly.moSan ? ' open' : '') + '><summary>' + escapeHtml(ly.tieuDe) + '</summary>' +
+    '<div class="lytd-than">' + than + '</div></details>';
 }
 
 // Danh sách món của các set tự chọn (Saigon Princess, Bến Thành Princess 2027): mỗi phần chọn 1 món, món phụ thu ghi giá cộng thêm.
@@ -1051,7 +1069,7 @@ function khoiChayTrangTau() {
 
 if (typeof module !== 'undefined') {
   module.exports = {
-    locDonCuaToiConHan, escapeHtml, dinhDangGia, icon, timTau, giaThapNhat, layNhomThucDon, layThucDonTheoLoai, layLoaiBang, layAnhMon, layNhanTau, taoLinkDatCho, apDungCauHinhChung, layAnhTau, layAnhDaiDien, layAnhKhuyenMai, taoAnhCho, taoAnh, layNhomCon, taoChipNhomCon, cacNgayNhanh,
+    locDonCuaToiConHan, escapeHtml, dinhDangGia, icon, timTau, giaThapNhat, layNhomThucDon, layThucDonTheoLoai, layLoaiBang, layAnhMon, layNhanTau, taoLinkDatCho, apDungCauHinhChung, layAnhTau, layAnhDaiDien, layAnhKhuyenMai, taoAnhCho, taoAnh, layNhomCon, taoChipNhomCon, cacNgayNhanh, taoLuuYThucDon,
     ghepAnh, taoTheTau, taoTrangTau, taoNutLienHe, taoKhoiChinhSach, taoMucGioiThieu, khoiChayTrangChu, khoiChayTrangTau
   };
 }

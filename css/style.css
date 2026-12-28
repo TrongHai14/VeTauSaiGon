@@ -1382,6 +1382,12 @@ html[data-giao-dien="toi"] .lich-ngay.chon, html[data-giao-dien="toi"] .lich-nga
 .phieu-mon-chon { font-size: 11px; font-weight: 400; text-transform: none; }
 .mon-tu-chon { margin-top: 10px; border: 1px solid var(--vien); border-radius: 4px; padding: 10px 14px; }
 .mon-tu-chon summary { cursor: pointer; font-weight: 600; }
+.luu-y-thuc-don { margin-top: 14px; border: 1px solid var(--vien); border-left: 3px solid var(--vang, #b8925a); border-radius: 4px; padding: 12px 16px; }
+.luu-y-thuc-don summary { cursor: pointer; font-weight: 600; }
+.luu-y-thuc-don .lytd-than { margin-top: 10px; display: grid; gap: 10px; }
+.luu-y-thuc-don h4 { margin: 0 0 4px; font-size: .95rem; }
+.luu-y-thuc-don ul { margin: 0; padding-left: 18px; }
+.luu-y-thuc-don li { margin: 2px 0; line-height: 1.5; }
 .mtc-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 22px; margin-top: 8px; }
 .mtc-luoi h4 { font-size: 14.5px; margin: 0 0 4px; }
 .mtc-luoi ul { margin: 0; padding-left: 18px; font-size: 14px; }

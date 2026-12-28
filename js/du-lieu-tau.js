@@ -425,18 +425,19 @@ var DANH_SACH_TAU = [
       {
         tieuDe: 'Set menu – Tour chiều',
         gioChay: { donKhach: '16h00', khoiHanh: '17h00', capBen: '18h00' },
-        ghiChu: 'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.',
+        ghiChu: 'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó. Thời gian áp dụng phụ thu Tết sẽ được hãng tàu cập nhật khi có lịch nghỉ chính thức.',
         dong: [
           { ten: 'Set trà chiều', tenPhu: 'The Stellar Sunset', gia: 980000 },
           { ten: 'Set trà chiều – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 833000 },
-          { ten: 'Vé lên tàu', tenPhu: 'Kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 586500 }
+          { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
+          // Trẻ 4 – dưới 11 tuổi không dùng bữa: 50% giá vé người lớn (Ferb 28/12/2026).
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi, không dùng bữa (50% giá vé người lớn)', gia: 345000 }
         ]
       },
       {
         tieuDe: 'Set menu – Tour tối',
         gioChay: { donKhach: '18h30', khoiHanh: '19h45', capBen: '21h45' },
-        ghiChu: 'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó.',
+        ghiChu: 'Dạ tiệc tối: đón khách 18h30, tàu chạy 19h45, cập bến 21h45. Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó. Thời gian áp dụng phụ thu Tết sẽ được hãng tàu cập nhật khi có lịch nghỉ chính thức.',
         dong: [
           { ten: 'Menu Âu', tenPhu: 'Western', gia: 2190000 },
           { ten: 'Menu Nhật', tenPhu: 'Japanese', gia: 2190000 },
@@ -446,7 +447,8 @@ var DANH_SACH_TAU = [
           { ten: 'Menu Chay Âu', tenPhu: 'Western vegetarian', gia: 1790000 },
           { ten: 'Menu Trẻ em', tenPhu: '4 – dưới 11 tuổi', gia: 1590000 },
           { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 586500 }
+          // Trẻ 4 – dưới 11 tuổi không dùng bữa: 50% giá vé người lớn (Ferb 28/12/2026).
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi, không dùng bữa (50% giá vé người lớn)', gia: 345000 }
         ]
       }
     ],
@@ -458,8 +460,8 @@ var DANH_SACH_TAU = [
     ],
     chinhSachTreEm: [
       'Trẻ em dưới 4 tuổi: miễn phí vé cho 01 bé đầu tiên đi cùng 02 người lớn, không bao gồm suất ăn. Từ bé thứ hai trở đi tính 50% giá vé người lớn, không bao gồm suất ăn.',
-      'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: tour tối chọn Menu Trẻ em; tour chiều hoặc vé lên tàu tính 85% giá người lớn.',
-      'Trẻ em từ 4 đến dưới 11 tuổi, không dùng bữa: tính 50% giá vé người lớn.',
+      'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: tour tối chọn Menu Trẻ em; tour chiều chọn Set trà chiều – Trẻ em (85% giá người lớn).',
+      'Trẻ em từ 4 đến dưới 11 tuổi, không dùng bữa: tính 50% giá vé người lớn (chọn Vé lên tàu – Trẻ em).',
       'Trẻ em từ 11 tuổi trở lên: tính giá người lớn.'
     ],
     giaiTri: [
@@ -500,6 +502,43 @@ function phuThuLeCuaNgay(slug, ngay) {
   return ten ? { phanTram: PHU_THU_LE.phanTramLe, ten: ten } : null;
 }
 
+// Lưu ý / thực đơn dạng chữ hiện ngay dưới danh sách món (trang tàu và trang đặt chỗ), theo loại dịch vụ.
+// moSan: true = hiện sẵn nội dung (khung lưu ý); false = khung gập, bấm để xem (thực đơn dài).
+var LUU_Y_THUC_DON = {
+  // Queen: quy định set menu (Ferb 28/12/2026, nguyên văn của tàu).
+  'indochina-queen': {
+    setMenu: {
+      tieuDe: 'Quy định áp dụng set menu, điều kiện đặt bàn & chính sách phụ thu', moSan: true,
+      nhom: [
+        { tieuDe: 'Quy định phục vụ món Lẩu', dong: ['Các Set Menu có món Lẩu chỉ áp dụng cho nhóm từ 04 khách trở lên. Nhóm dưới 04 khách, món Lẩu sẽ được thay thế bằng một trong các món: Mì xào hải sản, Mì xào bò hoặc Cơm chiên hải sản. Trường hợp khách có nhu cầu giữ nguyên món Lẩu, áp dụng phụ thu 45.000 VNĐ/khách.'] },
+        { tieuDe: 'Chính sách giá dành cho trẻ em', dong: ['Dưới 05 tuổi miễn phí vé lên tàu.', 'Từ 05 đến 09 tuổi: 70% giá người lớn.', 'Từ 10 tuổi trở lên: 100% giá người lớn.', 'Lưu ý: Vé và suất ăn trẻ em (nếu có) phải được đăng ký và thanh toán cùng thời điểm xác nhận đặt dịch vụ.'] },
+        { tieuDe: 'Quy định đặt Set Menu cho 01 khách', dong: ['Phụ thu 100.000 VNĐ/suất. Các món phục vụ nguyên con sẽ được điều chỉnh thành phi lê cá để phù hợp khẩu phần.'] },
+        { tieuDe: 'Quy định lựa chọn Set Menu theo đoàn', dong: ['Mỗi đoàn vui lòng chọn thống nhất 01 loại Set Menu cho toàn bộ thành viên, nhằm đảm bảo chất lượng món ăn, thời gian phục vụ và sự đồng bộ.'] }
+      ],
+      ghiChu: 'Lưu ý chung: Quý khách vui lòng xác nhận số lượng khách, số lượng trẻ em và loại Set Menu trước khi đặt dịch vụ để nhà hàng chuẩn bị và phục vụ chu đáo nhất.'
+    }
+  },
+  // Elite: thực đơn Dinner Buffet (ảnh của tàu, Ferb 28/12/2026), chép lại dạng chữ song ngữ.
+  'elite-of-saigon': {
+    buffet: {
+      tieuDe: 'Thực đơn Dinner Buffet (tầng 1, 19h00 – 20h45)', moSan: false,
+      nhom: [
+        { tieuDe: 'Khai vị / Appetizers', dong: ['Quầy phục vụ Salad Caesar trực tiếp / Caesar Salad Live Station', 'Salad cà chua phô mai Mozzarella kiểu Ý / Tomato Caprese Salad', 'Gỏi bò khoai môn / Tender Beef and Crispy Taro Salad', 'Salad dầu giấm / Mixed Green Salad with Lemon Vinaigrette', 'Gỏi xoài hải sản sốt nước mắm truyền thống / Fresh Seafood and Green Mango Salad', 'Bánh phở cuốn / Vietnamese Flat Rice Noodle Rolls', 'Gỏi cuốn / Vietnamese Summer Rolls', 'Chả giò tôm thịt chiên giòn / Golden-fried Imperial Rolls', 'Há cảo chiên / Crispy Fried Dumplings'] },
+        { tieuDe: 'Thịt nguội / Antipasti', dong: ['Salami', 'Chả lụa truyền thống / Banana Leaf-wrapped Silky Pork Roll', 'Giò thủ / Vietnamese Pressed Pork Roll', 'Phô mai sợi / String Cheese', 'Phô mai Brie / Brie Cheese'] },
+        { tieuDe: 'Súp / Soup', dong: ['Súp kiểu Âu / European-style soup', 'Súp kiểu Á / Asian-style soup'] },
+        { tieuDe: 'Sushi & Sashimi', dong: ['Sushi và Sashimi Nhật Bản / Premium Japanese Sushi and Sashimi Platter'] },
+        { tieuDe: 'Đồ nướng / Grills', dong: ['Sườn heo nướng xốt BBQ / Slow-roasted Pork Ribs with Smoky BBQ Glaze', 'Bò nướng lõi vai xốt tiêu xanh / Char-grilled Flat Iron Steak with Green Peppercorn Sauce'] },
+        { tieuDe: 'Hải sản / Seafood', dong: ['Bào ngư / Abalone', 'Ốc hương / Sweet Snails', 'Tôm càng xanh / Giant River Prawn', 'Bạch tuộc / Octopus', 'Vẹm New Zealand / New Zealand Mussel', 'Cá chẽm / Seabass'] },
+        { tieuDe: 'Món mời / Invitation dish', dong: ['Cua Cà Mau / Ca Mau Mud Crab: 1 con/khách', 'Tôm hùm / Lobster: 1/2 con/khách'] },
+        { tieuDe: 'Món chính / Main course', dong: ['Cơm chiên hải sản / Classic Seafood Fried Rice', 'Cải thìa xào nấm đông cô / Sautéed Baby Bok Choy and Shiitake Mushrooms', 'Hủ tiếu xào kiểu Thái / Pad Thai', 'Rau củ theo mùa xào bơ tỏi / Sautéed Mixed Vegetables with Garlic Butter', 'Khoai tây đúc lò / Oven-baked Potatoes', 'Bò hầm rượu vang / Beef Bourguignon', 'Gà đúc lò / Oven-roasted Chicken'] },
+        { tieuDe: 'Ẩm thực Á Đông / Signature Asian broths', dong: ['Phở bò / Vietnamese Beef Pho', 'Súp sườn heo hầm thảo mộc / Bak Kut Teh (Pork Rib Broth)'] },
+        { tieuDe: 'Tráng miệng / Desserts', dong: ['Panna cotta', 'Bánh Opera / Opera Cake', 'Chè khúc bạch / Vietnamese Milk Jelly with Lychee', 'Bánh su kem / Choux Pastry', 'Bánh mì Focaccia', 'Bánh mì Ciabatta', 'Doughnut', 'Passion Mousse', 'Strawberry Mousse', 'Banana Cake', 'Trái cây theo mùa / Seasonal Fresh Fruits'] }
+      ],
+      ghiChu: 'Thực đơn có thể được điều chỉnh linh hoạt theo nguồn nguyên liệu tươi ngon nhất của từng mùa.'
+    }
+  }
+};
+
 var GIA_TRE_EM = {
   'indochina-star': {
     buffet: { mienPhi: '0–4 tuổi (dưới 1m)', nuaGia: '5–9 tuổi (1m – dưới 1,3m)', ghiChu: 'Từ 10 tuổi (trên 1,3m) tính như người lớn.' }
@@ -524,7 +563,7 @@ var GIA_TRE_EM = {
     setMenu: { mienPhi: 'Dưới 6 tuổi (ăn chung với bố mẹ, tặng 1 phần soup)', nuaGia: null, beMienPhiMoiNguoiLon: 1, phuThuBeVuot: 100000, ghiChu: 'Mỗi người lớn kèm tối đa 1 bé dưới 6 tuổi, bé phát sinh phụ thu 100.000 VND/bé. Trẻ 6–11 tuổi: chọn thực đơn Trẻ em (Donald hoặc Pluto).' }
   },
   'stellar-of-saigon': {
-    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, ghiChu: 'Trẻ 4 – dưới 11 tuổi: chọn “Menu Trẻ em”, “Set trà chiều – Trẻ em” hoặc “Vé lên tàu – Trẻ em”. Bé dưới 4 tuổi thứ hai trở đi, hoặc trẻ không dùng bữa, tính 50% giá người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.' }
+    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, ghiChu: 'Trẻ 4 – dưới 11 tuổi có dùng bữa: chọn “Menu Trẻ em” (tour tối) hoặc “Set trà chiều – Trẻ em” (tour chiều, 85%). Trẻ 4 – dưới 11 tuổi không dùng bữa (50% giá vé người lớn): chọn “Vé lên tàu – Trẻ em”. Bé dưới 4 tuổi thứ hai trở đi tính 50% giá vé người lớn: vui lòng ghi số bé ở ô Ghi chú, Ms Nguyên sẽ báo giá.' }
   }
 };
 // Tàu có tamAn: true (đang bảo trì) không hiện trên web: không có thẻ tàu, trang tàu, không đặt được.
@@ -604,6 +643,6 @@ function layDongChinhSach(idMuc, tieuDeNhom) {
 if (typeof module !== 'undefined') {
   module.exports = {
     THONG_TIN_WEB, LIEN_HE, DIA_CHI_MAC_DINH, CONG_TY, DANH_SACH_TAU, TAT_CA_TAU, GIA_TRE_EM,
-    CHINH_SACH_CHUNG, LINK_BAN_DO, layDongChinhSach, PHU_THU_LE, phuThuLeCuaNgay
+    CHINH_SACH_CHUNG, LINK_BAN_DO, layDongChinhSach, PHU_THU_LE, phuThuLeCuaNgay, LUU_Y_THUC_DON
   };
 }

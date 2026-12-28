@@ -1,0 +1,62 @@
+// Sửa gấp 28/12/2026 (Ferb): Stellar trẻ em 50% không dùng bữa, Queen lưu ý set menu, Elite menu buffet chữ và set menu theo Drive,
+// dòng báo phụ thu lễ đúng ngày đang chọn.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+global.CAU_HINH = require('../js/cau-hinh.js').CAU_HINH;
+const { DANH_SACH_TAU, GIA_TRE_EM } = require('../js/du-lieu-tau.js');
+const g = require('../js/gia-2027.js');
+const dc = require('../js/dat-cho.js');
+const ht = require('../js/hien-thi.js');
+const { LIEN_HE } = require('../js/du-lieu-tau.js');
+const tau = (s) => DANH_SACH_TAU.find((t) => t.slug === s);
+const don = (slug, ngay, o) => Object.assign({ slugTau: slug, ngay, loai: 'setMenu', buffetMa: '', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {} }, o);
+
+test('Stellar: ca 2 tour co Ve len tau va Ve len tau – Tre em 50% (345.000), tre em tinh vao so tre', () => {
+  for (const n of ['2026-12-29', '2027-01-05']) {
+    const t = g.tauTheoNgay(tau('stellar-of-saigon'), n);
+    for (const b of t.bangGia) {
+      const ve = b.dong.find((d) => d.ten === 'Vé lên tàu');
+      const tre = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em');
+      assert.ok(ve && ve.gia === 690000, b.tieuDe + ' ve len tau');
+      assert.ok(tre && tre.gia === 345000 && /không dùng bữa/.test(tre.tenPhu), b.tieuDe + ' tre 50%');
+    }
+  }
+});
+
+test('Queen: khung luu y set menu hien duoi danh sach set menu (trang tau + form), khong hien o buffet', () => {
+  const q = tau('indochina-queen');
+  const h = ht.taoTrangTau(q, LIEN_HE, '../');
+  assert.ok(h.includes('Quy định áp dụng set menu, điều kiện đặt bàn &amp; chính sách phụ thu'));
+  assert.ok(h.includes('phụ thu 45.000 VNĐ/khách'));
+  const f = dc.taoKhoiChonMon(g.tauTheoNgay(q, '2027-01-05'), don('indochina-queen', '2027-01-05'), GIA_TRE_EM, LIEN_HE);
+  assert.ok(f.includes('luu-y-thuc-don') && f.includes('Quy định lựa chọn Set Menu theo đoàn'));
+  const fb = dc.taoKhoiChonMon(g.tauTheoNgay(q, '2027-01-05'), don('indochina-queen', '2027-01-05', { loai: 'buffet' }), GIA_TRE_EM, LIEN_HE);
+  assert.ok(!fb.includes('luu-y-thuc-don'));
+});
+
+test('Elite: thuc don Dinner Buffet dang chu; set menu Au 3 anh (khong con Au 4), A 1–3', () => {
+  const e = g.tauTheoNgay(tau('elite-of-saigon'), '2027-01-05');
+  const fb = dc.taoKhoiChonMon(e, don('elite-of-saigon', '2027-01-05', { loai: 'buffet' }), GIA_TRE_EM, LIEN_HE);
+  assert.ok(fb.includes('Thực đơn Dinner Buffet') && fb.includes('Cua Cà Mau / Ca Mau Mud Crab'));
+  const set = ht.layThucDonTheoLoai(e).setMenu.find((n) => /Set menu/.test(n.tieuDe));
+  const au = set.dong.find((d) => d.ten === 'Menu Âu');
+  assert.deepStrictEqual(au.anh.map((a) => path.basename(a.src)), ['set-au-1.jpg', 'set-au-2.jpg', 'set-au-3.jpg']);
+  const a = set.dong.find((d) => d.ten === 'Menu Á');
+  assert.deepStrictEqual(a.anh.map((x) => path.basename(x.src)), ['set-a-1.jpg', 'set-a-2.jpg', 'set-a-3.jpg']);
+  assert.ok(!fs.existsSync(path.join(__dirname, '..', 'anh/elite-of-saigon/menu/set-au-4.jpg')));
+});
+
+test('Dong bao phu thu le: dung ten va ngay dang chon (30/04, 01/05, 01/01), form ve lai khi doi ngay le', () => {
+  const e = tau('elite-of-saigon');
+  const cases = [['2027-04-30', 'Ngày Giải phóng miền Nam'], ['2027-05-01', 'Quốc tế Lao động'], ['2027-01-01', 'Tết Dương lịch'], ['2027-02-06', 'Tết Nguyên Đán']];
+  for (const [n, ten] of cases) {
+    const h = dc.taoKhoiChonMon(g.tauTheoNgay(e, n), don('elite-of-saigon', n), GIA_TRE_EM, LIEN_HE);
+    const d = n.split('-').reverse().join('/');
+    assert.ok(h.includes('Ngày ' + d + ' là ' + ten), n);
+  }
+  // Chữ ký vẽ lại khung chọn món phải đổi khi đổi qua ngày lễ khác (trước đây 01/01 → 30/04 giữ dòng cũ).
+  const src = fs.readFileSync(path.join(__dirname, '..', 'js/dat-cho.js'), 'utf8');
+  assert.ok(/var dauMoi = don\.slugTau \+ '\|' \+ JSON\.stringify\(don\.giaRieng \|\| \{\}\) \+ '\|' \+ dauLe \+ '\|' \+ la2027;/.test(src));
+});
