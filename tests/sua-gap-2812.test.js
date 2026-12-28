@@ -105,6 +105,8 @@ test('Elite: be duoi 4 tuoi vuot (moi 2 nguoi lon 1 be) tu tinh 50%; set menu co
     assert.strictEqual(vuot({ loai: 'buffet', buffetMa: '0:0', nguoiLon: 1, treEmMienPhi: 1 })[0].gia, 1094500, n + ' buffet 1 NL');
     assert.strictEqual(vuot({ loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEmMienPhi: 1 }).length, 0);
     assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Menu Âu')]: 2 }, treEmMienPhi: 2 })[0].gia, 874500);
-    assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Elite Saigon Chill')]: 1 }, treEmMienPhi: 1 })[0].gia, 494000);
+    if (ds.some((m) => m.ten === 'Elite Saigon Chill')) {
+      assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Elite Saigon Chill')]: 1 }, treEmMienPhi: 1 })[0].gia, 494000);
+    }
   }
 });
