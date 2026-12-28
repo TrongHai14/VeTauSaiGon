@@ -61,7 +61,7 @@ test('Elite 2027 (từ 01/01/2027, theo file Drive): buffet 2.189.000, set Âu 2
   assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-08' }), e, GIA_TRE_EM).tong, 2189000);
   const e27 = g.tauTheoNgay(e, '2027-01-01');
   const gia = (bang) => e27.bangGia[bang].dong.map((x) => x.gia);
-  assert.deepStrictEqual(gia(1), [2519000, 2299000, 2299000, 2299000, 1969000, 1749000]);
+  assert.deepStrictEqual(gia(1), [2519000, 2299000, 2299000, 2299000, 1969000, 1749000, 874500]);
   assert.deepStrictEqual(gia(2), [988000, 839800, 494000]);
   assert.strictEqual(dc.tomTatDon(d({ ngay: '2027-01-01', loai: 'setMenu', mon: { '1:0': 2, '1:5': 1 } }), e, GIA_TRE_EM).tong, Math.round((2519000 * 2 + 1749000) * 1.2), '01/01 phu thu 20%');
   // Ảnh menu cũ vẫn giữ; set chill dùng ảnh thực đơn mới (không ghi giá, Drive 26/12/2026) + 2 ảnh khay.

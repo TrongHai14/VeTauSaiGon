@@ -92,3 +92,19 @@ test('Stellar: be duoi 4 tuoi thu hai (moi 2 nguoi lon 1 be mien phi) tu cong 34
   assert.strictEqual(phu(don(1, 1))[0].soLuong, 1);
   assert.strictEqual(phu(don(4, 2)).length, 0);
 });
+
+test('Elite: be duoi 4 tuoi vuot (moi 2 nguoi lon 1 be) tu tinh 50%; set menu co Tre em khong dung bua 874.500', () => {
+  const e = tau('elite-of-saigon');
+  for (const n of ['2026-12-29', '2027-01-12']) {
+    const t = g.tauTheoNgay(e, n);
+    const ds = ht.layThucDonTheoLoai(t).setMenu.flatMap((x) => x.dong);
+    const ma = (ten) => ds.find((m) => m.ten === ten).ma;
+    assert.strictEqual(ds.find((m) => m.ten === 'Trẻ em không dùng bữa').gia, 874500);
+    const L = (o) => dc.layDongDon(e, Object.assign({ slugTau: e.slug, ngay: n, mon: {}, nguoiLon: 0, treEm50: 0, treEmMienPhi: 0 }, o), GIA_TRE_EM);
+    const vuot = (o) => L(o).filter((x) => /vượt quy định|bé thứ 2 trở đi/.test(x.ten));
+    assert.strictEqual(vuot({ loai: 'buffet', buffetMa: '0:0', nguoiLon: 1, treEmMienPhi: 1 })[0].gia, 1094500, n + ' buffet 1 NL');
+    assert.strictEqual(vuot({ loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEmMienPhi: 1 }).length, 0);
+    assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Menu Âu')]: 2 }, treEmMienPhi: 2 })[0].gia, 874500);
+    assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Elite Saigon Chill')]: 1 }, treEmMienPhi: 1 })[0].gia, 494000);
+  }
+});

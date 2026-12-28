@@ -181,7 +181,8 @@ function layDongDon(tau, don, bangTreEm) {
     var soBeVuot = soBePhuThuVuot(tau, don, bangTreEm);
     if (soBeVuot > 0) {
       var csBe = chinhSachSetCoPhuThu(tau, bangTreEm);
-      dong.push({ ten: csBe.tenPhuThuBe || ('Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm ' + csBe.beMienPhiMoiNguoiLon + ' bé)'), gia: csBe.phuThuBeVuot, soLuong: soBeVuot, thanhTien: csBe.phuThuBeVuot * soBeVuot });
+      var giaBe = giaPhuThuBeVuot(tau, don, csBe);
+      dong.push({ ten: csBe.tenPhuThuBe || ('Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm ' + csBe.beMienPhiMoiNguoiLon + ' bé)'), gia: giaBe, soLuong: soBeVuot, thanhTien: giaBe * soBeVuot });
     }
   }
   return dong;
@@ -194,6 +195,22 @@ function chinhSachSetCoPhuThu(tau, bangTreEm) {
 // Phần trăm giá người lớn tính cho trẻ em buffet (mặc định 50%).
 function phanTramTreBuffet(tau) {
   return (tau && tau.phanTramTreBuffet) || 50;
+}
+
+// Giá mỗi bé vượt: phuThuBeVuotNhom[tên nhóm] nếu mọi suất người lớn trong đơn thuộc nhóm đó (Elite set chill 494.000), không thì phuThuBeVuot.
+function giaPhuThuBeVuot(tau, don, cs) {
+  if (!cs.phuThuBeVuotNhom) return cs.phuThuBeVuot;
+  var nhom = hamHienThi.layThucDonTheoLoai(tau).setMenu;
+  var tenNhom = null;
+  for (var i = 0; i < nhom.length; i++) {
+    for (var j = 0; j < nhom[i].dong.length; j++) {
+      var m = nhom[i].dong[j];
+      if (/Trẻ em/.test(m.ten) || !soNguyen(don.mon && don.mon[m.ma])) continue;
+      if (tenNhom && tenNhom !== nhom[i].tieuDe) return cs.phuThuBeVuot;
+      tenNhom = nhom[i].tieuDe;
+    }
+  }
+  return tenNhom && cs.phuThuBeVuotNhom[tenNhom] ? cs.phuThuBeVuotNhom[tenNhom] : cs.phuThuBeVuot;
 }
 
 // Số bé miễn phí vượt giới hạn có phụ thu cố định (phuThuBeVuot, ví dụ 2 tàu Princess) – tính cho mọi ngày.
@@ -318,7 +335,8 @@ function layChinhSachTre(bangTreEm, slug, loai) {
 // - Trẻ 50% vượt giới hạn: tính như người lớn nếu tàu có cờ treEm50VuotTinhNguoiLon (Queen).
 function phanBoTreBuffet(don, chinhSach) {
   var nguoiLon = soNguyen(don.nguoiLon);
-  var gioiHan = soTreToiDa(nguoiLon);
+  // Tàu có beMienPhiMoiNguoiLon (Elite: 0,5 = mỗi 2 người lớn 1 bé): bé vượt tính vé trẻ em, kể cả khi chỉ 1 người lớn.
+  var gioiHan = chinhSach.beMienPhiMoiNguoiLon ? Math.floor(nguoiLon * chinhSach.beMienPhiMoiNguoiLon) : soTreToiDa(nguoiLon);
   var tre50 = soNguyen(don.treEm50);
   var mienPhi = soNguyen(don.treEmMienPhi);
   var tre50Vuot = chinhSach.treEm50VuotTinhNguoiLon ? Math.max(0, tre50 - gioiHan) : 0;
@@ -349,8 +367,9 @@ function canhBaoTreEm(don, tau, bangTreEm) {
   if (khach.treEmMienPhi <= gioiHan) return null;
   if (cs.phuThuBeVuot) {
     // Tàu có mức phụ thu cố định cho bé vượt (ví dụ 2 tàu Princess: 100.000 VND/bé). Giá 2027 đã tự cộng vào đơn.
-    return 'Theo quy định của tàu, ' + khach.nguoiLon + ' người lớn chỉ được kèm tối đa ' + gioiHan + ' bé miễn phí. Đơn có ' +
-      khach.treEmMienPhi + ' bé, ' + (khach.treEmMienPhi - gioiHan) + ' bé vượt phụ thu ' + hamHienThi.dinhDangGia(cs.phuThuBeVuot) + '/bé.' +
+    return (gioiHan === 0 ? 'Theo quy định của tàu, bé chỉ được miễn phí khi đi cùng đủ 02 người lớn. Đơn có ' :
+      'Theo quy định của tàu, ' + khach.nguoiLon + ' người lớn chỉ được kèm tối đa ' + gioiHan + ' bé miễn phí. Đơn có ') +
+      khach.treEmMienPhi + ' bé, ' + (khach.treEmMienPhi - gioiHan) + ' bé vượt phụ thu ' + hamHienThi.dinhDangGia(giaPhuThuBeVuot(tauNgay, don, cs)) + '/bé.' +
       (soBePhuThuVuot(tauNgay, don, bangTreEm) > 0 ? ' Phụ thu đã cộng vào đơn.' : '');
   }
   return 'Theo quy định của tàu, ' + khach.nguoiLon + ' người lớn chỉ được kèm tối đa ' + gioiHan +

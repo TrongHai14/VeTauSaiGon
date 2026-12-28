@@ -284,6 +284,7 @@ var CAU_HINH = {
         'Menu Ấn': ['anh/elite-of-saigon/menu/set-an.jpg'],
         'Menu Chay': ['anh/elite-of-saigon/menu/set-chay-viet.jpg', 'anh/elite-of-saigon/menu/set-chay-an.jpg'],
         'Menu Trẻ em': ['anh/elite-of-saigon/menu/set-tre-em.jpg'],
+        'Trẻ em không dùng bữa': ['anh/elite-of-saigon/menu/set-tre-em.jpg'],
       },
       // Set chill (Drive 26/12/2026): thực đơn không ghi giá + 2 ảnh khay.
       'Set chill – Tầng 3 (sân thượng)': {

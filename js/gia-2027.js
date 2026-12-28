@@ -94,7 +94,8 @@ var GIA_2027 = {
           { ten: 'Menu Việt', tenPhu: null, gia: 2299000 },
           { ten: 'Menu Ấn', tenPhu: null, gia: 2299000 },
           { ten: 'Menu Chay', tenPhu: 'Việt/Ấn chay', gia: 1969000 },
-          { ten: 'Menu Trẻ em', tenPhu: null, gia: 1749000 }
+          { ten: 'Menu Trẻ em', tenPhu: '4 – dưới 11 tuổi, dùng bữa', gia: 1749000 },
+          { ten: 'Trẻ em không dùng bữa', tenPhu: '4 – dưới 11 tuổi (50% set Trẻ em)', gia: 874500 }
         ]
       },
       {

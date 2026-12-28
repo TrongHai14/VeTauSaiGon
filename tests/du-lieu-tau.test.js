@@ -60,7 +60,7 @@ test('gia khop giai-dap.md: Princess', () => {
 test('Elite: bang va phu thu', () => {
   const e = tau('elite-of-saigon');
   assert.ok(bang(e, 'Buffet – Tầng 1') && bang(e, 'Set menu – Tầng 2') && bang(e, 'Set chill – Tầng 3 (sân thượng)'));
-  assert.strictEqual(bang(e, 'Set menu – Tầng 2').dong.length, 6);
+  assert.strictEqual(bang(e, 'Set menu – Tầng 2').dong.length, 7);
   const pt = bang(e, 'Phụ thu dùng set menu trên tầng 3').dong;
   assert.deepStrictEqual(pt.map((d) => [d.ten, d.gia, d.tenPhu]), [
     ['Thứ 2 – Thứ 4', 490000, 'Không tặng set chill'],
