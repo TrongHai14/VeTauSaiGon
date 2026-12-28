@@ -58,5 +58,5 @@ test('Dong bao phu thu le: dung ten va ngay dang chon (30/04, 01/05, 01/01), for
   }
   // Chữ ký vẽ lại khung chọn món phải đổi khi đổi qua ngày lễ khác (trước đây 01/01 → 30/04 giữ dòng cũ).
   const src = fs.readFileSync(path.join(__dirname, '..', 'js/dat-cho.js'), 'utf8');
-  assert.ok(/var dauMoi = don\.slugTau \+ '\|' \+ JSON\.stringify\(don\.giaRieng \|\| \{\}\) \+ '\|' \+ dauLe \+ '\|' \+ la2027;/.test(src));
+  assert.ok(/var dauMoi = don\.slugTau \+ '\|' \+ JSON\.stringify\(don\.giaRieng \|\| \{\}\) \+ '\|' \+ (dauLe|leMoi) \+ '\|' \+ la2027;/.test(src));
 });
