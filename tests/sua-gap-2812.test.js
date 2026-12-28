@@ -77,23 +77,16 @@ test('Chinh sach rieng tung tau theo tai lieu hang: Elite, Stellar co phu thu 20
   assert.ok(!/Phụ thu 20%/.test(sp), 'Princess khong co phu thu tu dong');
 });
 
-test('Stellar: be duoi 4 tuoi thu hai (moi 2 nguoi lon 1 be mien phi) tu cong 345.000/be', () => {
-  global.CAU_HINH = global.CAU_HINH || require('../js/cau-hinh.js').CAU_HINH;
-  const d = require('../js/du-lieu-tau.js');
-  const dc = require('../js/dat-cho.js');
-  const tau = d.DANH_SACH_TAU.find((t) => t.slug === 'stellar-of-saigon');
-  const ve = ht.layThucDonTheoLoai(tau).setMenu.flatMap((n) => n.dong).find((m) => m.ten === 'Vé lên tàu');
-  const don = (nl, be) => ({ slugTau: tau.slug, ngay: '2027-01-12', loai: 'setMenu', mon: { [ve.ma]: nl }, treEmMienPhi: be });
-  const phu = (o) => dc.layDongDon(tau, o, d.GIA_TRE_EM).filter((x) => /Bé dưới 4 tuổi thứ hai/.test(x.ten));
-  assert.strictEqual(phu(don(2, 1)).length, 0);
-  const a = phu(don(2, 2));
-  assert.ok(a.length === 1 && a[0].gia === 345000 && a[0].soLuong === 1, JSON.stringify(a));
-  assert.strictEqual(phu(don(3, 2))[0].soLuong, 1);
-  assert.strictEqual(phu(don(1, 1))[0].soLuong, 1);
-  assert.strictEqual(phu(don(4, 2)).length, 0);
+test('Stellar: be duoi 4 tuoi thu hai khong tu cong (tai lieu khong ghi 50% cua ve nao), canh bao Ms Nguyen bao gia', () => {
+  const t = tau('stellar-of-saigon');
+  const ds = ht.layThucDonTheoLoai(g.tauTheoNgay(t, '2027-01-12')).setMenu.flatMap((n) => n.dong);
+  const ve = ds.find((m) => m.ten === 'Vé lên tàu');
+  const o = { slugTau: t.slug, ngay: '2027-01-12', loai: 'setMenu', mon: { [ve.ma]: 2 }, nguoiLon: 0, treEm50: 0, treEmMienPhi: 2 };
+  assert.strictEqual(dc.layDongDon(t, o, GIA_TRE_EM).length, 1);
+  assert.ok(/Ms Nguyên sẽ thông báo lại/.test(dc.canhBaoTreEm(o, t, GIA_TRE_EM)));
 });
 
-test('Elite: be duoi 4 tuoi vuot (moi 2 nguoi lon 1 be) tu tinh 50%; set menu co Tre em khong dung bua 874.500', () => {
+test('Elite: buffet be duoi 4 tuoi vuot (moi 2 nguoi lon 1 be) tu tinh 50%; set menu co Tre em khong dung bua 874.500, be vuot chi canh bao', () => {
   const e = tau('elite-of-saigon');
   for (const n of ['2026-12-29', '2027-01-12']) {
     const t = g.tauTheoNgay(e, n);
@@ -104,9 +97,9 @@ test('Elite: be duoi 4 tuoi vuot (moi 2 nguoi lon 1 be) tu tinh 50%; set menu co
     const vuot = (o) => L(o).filter((x) => /vượt quy định|bé thứ 2 trở đi/.test(x.ten));
     assert.strictEqual(vuot({ loai: 'buffet', buffetMa: '0:0', nguoiLon: 1, treEmMienPhi: 1 })[0].gia, 1094500, n + ' buffet 1 NL');
     assert.strictEqual(vuot({ loai: 'buffet', buffetMa: '0:0', nguoiLon: 2, treEmMienPhi: 1 }).length, 0);
-    assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Menu Âu')]: 2 }, treEmMienPhi: 2 })[0].gia, 874500);
-    if (ds.some((m) => m.ten === 'Elite Saigon Chill')) {
-      assert.strictEqual(vuot({ loai: 'setMenu', mon: { [ma('Elite Saigon Chill')]: 1 }, treEmMienPhi: 1 })[0].gia, 494000);
-    }
+    // Set menu / set chill: tai lieu khong noi be vuot co dung bua hay khong, nen web khong tu cong (Ferb 28/12: khong tu bia).
+    const o = { slugTau: e.slug, ngay: n, loai: 'setMenu', mon: { [ma('Menu Âu')]: 2 }, nguoiLon: 0, treEm50: 0, treEmMienPhi: 2 };
+    assert.strictEqual(vuot(o).length, 0);
+    assert.ok(/chỉ được kèm tối đa 1 bé miễn phí/.test(dc.canhBaoTreEm(o, e, GIA_TRE_EM)));
   }
 });
