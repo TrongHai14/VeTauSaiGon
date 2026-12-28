@@ -62,3 +62,17 @@ test('Dong bao phu thu le: dung ten va ngay dang chon (30/04, 01/05, 01/01), for
   const src = fs.readFileSync(path.join(__dirname, '..', 'js/dat-cho.js'), 'utf8');
   assert.ok(/var dauMoi = don\.slugTau \+ '\|' \+ JSON\.stringify\(don\.giaRieng \|\| \{\}\) \+ '\|' \+ (dauLe|leMoi) \+ '\|' \+ la2027;/.test(src));
 });
+
+test('Chinh sach rieng tung tau theo tai lieu hang: Elite, Stellar co phu thu 20%/30%; Saigon Princess khong tu phu thu', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const doc = (f) => fs.readFileSync(path.join(__dirname, '..', 'tau', f), 'utf8');
+  for (const f of ['elite-of-saigon.html', 'stellar-of-saigon.html']) {
+    const h = doc(f);
+    assert.ok(/Phụ thu 20% trên giá dịch vụ các ngày lễ/.test(h), f + ' le 20%');
+    assert.ok(/Phụ thu 30%/.test(h), f + ' Tet 30%');
+  }
+  const sp = doc('saigon-princess.html');
+  assert.ok(/chinh-sach-saigon-princess/.test(sp));
+  assert.ok(!/Phụ thu 20%/.test(sp), 'Princess khong co phu thu tu dong');
+});

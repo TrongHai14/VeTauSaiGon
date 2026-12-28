@@ -504,6 +504,58 @@ function phuThuLeCuaNgay(slug, ngay) {
   return ten ? { phanTram: PHU_THU_LE.phanTramLe, ten: ten } : null;
 }
 
+// Chính sách riêng của tàu theo bảng giá hợp đồng của hãng (chỉ phần dành cho khách), hiện ở mục "Điều kiện vé và chính sách" trang tàu.
+// Ferb 28/12/2026: mỗi tàu một mục chính sách riêng, đúng tài liệu của tàu; tài liệu không nói thì không ghi.
+var NGAY_LE_PHU_THU_CHU = 'Tết Dương lịch (01/01), Giỗ Tổ Hùng Vương (10/03 âm lịch; năm 2027 là 16/04), Ngày Giải phóng miền Nam (30/04), Quốc tế Lao động (01/05), Quốc khánh (02/09 và 03/09), Ngày Văn hóa Việt Nam (24/11), Đêm Giao thừa dương lịch (31/12)';
+var CHINH_SACH_RIENG_TAU = {
+  'elite-of-saigon': [{
+    id: 'chinh-sach-elite', tieuDe: 'Chính sách của du thuyền Elite of Saigon (năm 2027)',
+    nhom: [
+      { tieuDe: 'Phụ thu ngày lễ, Tết (từ 01/01/2027)', dong: [
+        'Phụ thu 20% trên giá dịch vụ các ngày lễ: ' + NGAY_LE_PHU_THU_CHU + '.',
+        'Phụ thu 30% trong các ngày nghỉ Tết Nguyên Đán theo lịch nghỉ Tết của Nhà nước (Tết 2027: 04/02 – 10/02/2027).',
+        'Web tự cộng phụ thu thành 1 dòng riêng trong Chi tiết đơn khi Quý khách chọn các ngày này.'
+      ] },
+      { tieuDe: 'Giá đã bao gồm', dong: [
+        'Tham quan sông Sài Gòn; nước hoa quả chào đón khi lên tàu.',
+        'Free-flow nước ngọt, nước hoa quả (không gồm đồ uống có cồn).',
+        'Live music (piano, guitar, violin) ở tầng trệt và tầng thượng; pháo hoa tối thứ 6, thứ 7, chủ nhật.',
+        'Sử dụng bể bơi, sân golf mini; tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm ngày cưới.',
+        'VAT và phí dịch vụ.'
+      ] },
+      { tieuDe: 'Giá chưa bao gồm', dong: ['Đồ uống khác và các chi phí cá nhân.'] }
+    ]
+  }],
+  'stellar-of-saigon': [{
+    id: 'chinh-sach-stellar', tieuDe: 'Chính sách của du thuyền Stellar of Saigon',
+    nhom: [
+      { tieuDe: 'Phụ thu ngày lễ, Tết', dong: [
+        'Phụ thu 20% trên giá dịch vụ các ngày lễ: ' + NGAY_LE_PHU_THU_CHU + '.',
+        'Phụ thu 30% trong thời gian nghỉ Tết Nguyên Đán theo lịch nghỉ Tết chính thức của Nhà nước. Du thuyền sẽ cập nhật thời gian áp dụng phụ thu Tết sau khi có lịch nghỉ chính thức.',
+        'Web tự cộng phụ thu thành 1 dòng riêng trong Chi tiết đơn khi Quý khách chọn các ngày này.'
+      ] },
+      { tieuDe: 'Giá đã bao gồm', dong: [
+        'Tham quan sông Sài Gòn; nước ép trái cây chào đón khi lên tàu.',
+        'Nhạc sống piano, guitar, violin tại tầng thượng; sử dụng bể sục Jacuzzi.',
+        'Tặng bánh và hoa cho sinh nhật, cầu hôn, kỷ niệm ngày cưới.',
+        'VAT và phí dịch vụ.'
+      ] },
+      { tieuDe: 'Giá chưa bao gồm', dong: ['Đồ uống (cả có cồn và không cồn) và các chi phí cá nhân khác.'] }
+    ]
+  }],
+  'saigon-princess': [{
+    id: 'chinh-sach-saigon-princess', tieuDe: 'Chính sách của tàu Saigon Princess (năm 2027)',
+    nhom: [
+      { tieuDe: 'Giá đã bao gồm', dong: ['Dịch vụ trên tàu theo thực đơn và lịch trình đã xác nhận.', 'VAT và phí phục vụ.'] },
+      { tieuDe: 'Giá chưa bao gồm', dong: ['Đồ uống ngoài thực đơn, xe đưa đón, chi phí cá nhân và các dịch vụ phát sinh ngoài thực đơn đã xác nhận.'] },
+      { tieuDe: 'Ngày lễ, Tết và sự kiện đặc biệt', dong: ['Vào ngày lễ, Tết và các dịp đặc biệt (Giáng sinh, Giao thừa…), tàu có thể áp dụng thực đơn và giá riêng, thông báo trước ít nhất 15 ngày. Ms Nguyên sẽ báo lại Quý khách khi xác nhận chỗ.'] }
+    ]
+  }]
+};
+for (var iCs = 0; iCs < DANH_SACH_TAU.length; iCs++) {
+  if (CHINH_SACH_RIENG_TAU[DANH_SACH_TAU[iCs].slug]) DANH_SACH_TAU[iCs].chinhSachThem = CHINH_SACH_RIENG_TAU[DANH_SACH_TAU[iCs].slug];
+}
+
 // Lưu ý / thực đơn dạng chữ hiện ngay dưới danh sách món (trang tàu và trang đặt chỗ), theo loại dịch vụ.
 // moSan: true = hiện sẵn nội dung (khung lưu ý); false = khung gập, bấm để xem (thực đơn dài).
 var LUU_Y_THUC_DON = {
