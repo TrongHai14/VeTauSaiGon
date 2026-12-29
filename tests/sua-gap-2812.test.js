@@ -13,11 +13,16 @@ const { LIEN_HE } = require('../js/du-lieu-tau.js');
 const tau = (s) => DANH_SACH_TAU.find((t) => t.slug === s);
 const don = (slug, ngay, o) => Object.assign({ slugTau: slug, ngay, loai: 'setMenu', buffetMa: '', nguoiLon: 2, treEm50: 0, treEmMienPhi: 0, mon: {} }, o);
 
-test('Stellar: ca 2 tour co Ve len tau, tre em 85% (586.500) va tre em khong dung bua 50% (345.000)', () => {
+test('Stellar: tour chieu co Ve len tau, tre em 85% / 50%; tour toi chi set menu (Ferb 29/12)', () => {
   for (const n of ['2026-12-29', '2027-01-05']) {
     const t = g.tauTheoNgay(tau('stellar-of-saigon'), n);
     for (const b of t.bangGia) {
       const ve = b.dong.find((d) => d.ten === 'Vé lên tàu');
+      if (/tối/.test(b.tieuDe)) {
+        assert.ok(!b.dong.some((d) => /Vé lên tàu/.test(d.ten)), 'tour toi khong co ve len tau (Ferb 29/12)');
+        assert.deepStrictEqual(['Menu Trẻ em', 'Menu Trẻ em – không dùng bữa'].map((x) => b.dong.find((d) => d.ten === x).gia), [1590000, 795000]);
+        continue;
+      }
       const tre = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em');
       const khong = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em không dùng bữa');
       assert.ok(ve && ve.gia === 690000, b.tieuDe + ' ve len tau');
@@ -84,7 +89,7 @@ test('Stellar: be duoi 4 tuoi vuot tu cong muc khong dung bua theo mon nguoi lon
   const t = tau('stellar-of-saigon');
   const ds = ht.layThucDonTheoLoai(g.tauTheoNgay(t, '2027-01-12')).setMenu.flatMap((n) => n.dong);
   const ma = (ten) => ds.find((m) => m.ten === ten).ma;
-  const veChieu = ds.filter((m) => m.ten === 'Vé lên tàu')[0].ma;
+  const veChieu = ds.find((m) => m.ten === 'Vé lên tàu').ma;
   const phu = (mon, be) => dc.layDongDon(t, { slugTau: t.slug, ngay: '2027-01-12', loai: 'setMenu', mon, nguoiLon: 0, treEm50: 0, treEmMienPhi: be }, GIA_TRE_EM).filter((x) => /Bé dưới 4 tuổi vượt/.test(x.ten));
   assert.strictEqual(phu({ [veChieu]: 2 }, 1).length, 0);
   assert.ok(phu({ [veChieu]: 2 }, 2)[0].gia === 345000 && phu({ [veChieu]: 2 }, 2)[0].soLuong === 1);

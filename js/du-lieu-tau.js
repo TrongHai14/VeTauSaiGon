@@ -449,12 +449,10 @@ var DANH_SACH_TAU = [
           { ten: 'Menu Việt', tenPhu: 'Vietnamese', gia: 1990000 },
           { ten: 'Menu Chay Việt', tenPhu: 'Vietnamese vegetarian', gia: 1790000 },
           { ten: 'Menu Chay Âu', tenPhu: 'Western vegetarian', gia: 1790000 },
-          // Ferb chốt 29/12/2026: set menu tối – dùng bữa tính đủ set Trẻ em, không dùng bữa 50% set Trẻ em; vé lên tàu như tour chiều.
+          // Ferb chốt 29/12/2026: set menu tối – dùng bữa tính đủ set Trẻ em, không dùng bữa 50% set Trẻ em.
           { ten: 'Menu Trẻ em', tenPhu: 'Dùng bữa (đủ giá set Trẻ em)', gia: 1590000 },
-          { ten: 'Menu Trẻ em – không dùng bữa', tenPhu: '50% set Trẻ em', gia: 795000 },
-          { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 586500 },
-          { ten: 'Vé lên tàu – Trẻ em không dùng bữa', tenPhu: '50% giá người lớn', gia: 345000 }
+          { ten: 'Menu Trẻ em – không dùng bữa', tenPhu: '50% set Trẻ em', gia: 795000 }
+          // Ferb 29/12/2026: tour tối chỉ bán set menu, không có vé lên tàu (vé lên tàu chỉ ở tour chiều).
         ]
       }
     ],
@@ -466,10 +464,10 @@ var DANH_SACH_TAU = [
     ],
     // Ferb chốt 29/12/2026.
     chinhSachTreEm: [
-      'Set trà chiều (The Stellar Sunset) và vé lên tàu – dưới 4 tuổi: miễn phí 01 trẻ em khi đi kèm đủ 02 người lớn.',
-      'Set trà chiều và vé lên tàu – trẻ em dưới 4 tuổi không đi kèm đủ 2 người lớn, hoặc từ 4 đến dưới 11 tuổi: nếu dùng bữa 85% của một người lớn; nếu không dùng bữa 50% của một người lớn.',
-      'Set menu buổi tối – dưới 4 tuổi: miễn phí 01 trẻ em khi đi kèm đủ 02 người lớn.',
-      'Set menu buổi tối – trẻ em dưới 4 tuổi không đi kèm đủ 2 người lớn, hoặc từ 4 đến dưới 11 tuổi: nếu dùng bữa tính đủ giá set Trẻ em; nếu không dùng bữa 50% set Trẻ em.',
+      'Tour chiều (set trà chiều The Stellar Sunset và vé lên tàu) – dưới 4 tuổi: miễn phí 01 trẻ em khi đi kèm đủ 02 người lớn.',
+      'Tour chiều (set trà chiều và vé lên tàu) – trẻ em dưới 4 tuổi không đi kèm đủ 2 người lớn, hoặc từ 4 đến dưới 11 tuổi: nếu dùng bữa 85% của một người lớn; nếu không dùng bữa 50% của một người lớn.',
+      'Tour tối (set menu) – dưới 4 tuổi: miễn phí 01 trẻ em khi đi kèm đủ 02 người lớn.',
+      'Tour tối (set menu) – trẻ em dưới 4 tuổi không đi kèm đủ 2 người lớn, hoặc từ 4 đến dưới 11 tuổi: nếu dùng bữa tính đủ giá set Trẻ em; nếu không dùng bữa 50% set Trẻ em.',
       'Trẻ em từ 11 tuổi trở lên: tính giá người lớn.'
     ],
     giaiTri: [
