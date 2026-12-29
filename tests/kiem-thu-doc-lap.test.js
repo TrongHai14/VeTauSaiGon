@@ -308,6 +308,7 @@ test('moi mon chon duoc deu co it nhat 1 o anh trong cau-hinh', () => {
   for (const t of DANH_SACH_TAU) {
     for (const loai of ['buffet', 'setMenu']) {
       for (const nhom of ht.layThucDonTheoLoai(t)[loai]) for (const mon of nhom.dong) {
+        if (/không dùng bữa/i.test(mon.ten)) continue;
         assert.ok(ht.layAnhMon(t, nhom.tieuDe, mon.ten).length >= 1, [t.slug, loai, nhom.tieuDe, mon.ten].join(' / '));
       }
     }

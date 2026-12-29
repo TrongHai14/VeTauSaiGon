@@ -4,7 +4,8 @@ var hamHienThi = (typeof escapeHtml === 'function')
   ? {
     escapeHtml: escapeHtml, dinhDangGia: dinhDangGia, layNhomThucDon: layNhomThucDon,
     layThucDonTheoLoai: layThucDonTheoLoai, icon: icon, taoAnh: taoAnh, layAnhDaiDien: layAnhDaiDien,
-    layNhomCon: layNhomCon, taoChipNhomCon: taoChipNhomCon, locNhomCon: locNhomCon, taoLuuYThucDon: taoLuuYThucDon
+    layNhomCon: layNhomCon, taoChipNhomCon: taoChipNhomCon, locNhomCon: locNhomCon, taoLuuYThucDon: taoLuuYThucDon,
+    laMonKhongDungBua: laMonKhongDungBua
   }
   : require('./hien-thi.js');
 var escapeHtmlDatCho = hamHienThi.escapeHtml;
@@ -1308,9 +1309,10 @@ function taoKhoiChonMon(tau, don, bangTreEm, lienHe) {
       var mon = nhom[g].dong[j];
       var dangChon = don.loai === 'buffet' ? don.buffetMa === mon.ma : soNguyen(don.mon && don.mon[mon.ma]) > 0;
       html += '<div class="mon' + (dangChon ? ' dang-chon' : '') + '" data-nhom-con="' + e(hamHienThi.layNhomCon(mon.ten)) + '">' +
-        '<button type="button" class="anh-mon" data-mo-anh="mon:' + mon.ma + '" data-i="0" aria-label="Xem menu ' + e(mon.ten) + '">' + taoAnhNhoMon(mon) + '</button>' +
+        (hamHienThi.laMonKhongDungBua(mon.ten) ? '<span class="anh-mon anh-mon-trong" aria-hidden="true"></span>'
+          : '<button type="button" class="anh-mon" data-mo-anh="mon:' + mon.ma + '" data-i="0" aria-label="Xem menu ' + e(mon.ten) + '">' + taoAnhNhoMon(mon) + '</button>') +
         '<div class="mon-ten"><strong>' + e(mon.ten) + '</strong>' + (mon.tenPhu ? '<span>' + e(mon.tenPhu) + '</span>' : '') +
-        '<button type="button" class="nut-xem-menu" data-mo-anh="mon:' + mon.ma + '" data-i="0">' + hamHienThi.icon('anh') + 'Xem menu</button></div>' +
+        (hamHienThi.laMonKhongDungBua(mon.ten) ? '' : '<button type="button" class="nut-xem-menu" data-mo-anh="mon:' + mon.ma + '" data-i="0">' + hamHienThi.icon('anh') + 'Xem menu</button>') + '</div>' +
         '<div class="mon-gia"><strong>' + e(hamHienThi.dinhDangGia(mon.gia)) + '</strong><small>/ khách</small></div>' +
         (don.loai === 'buffet'
           ? '<label class="chon-tron"><input type="radio" name="buffetMa" value="' + e(mon.ma) + '"' + (dangChon ? ' checked' : '') + '><span>Chọn</span></label>'

@@ -320,16 +320,21 @@ function locNhomCon(goc, chip) {
   for (var k = 0; k < xemThem.length; k++) xemThem[k].parentNode.removeChild(xemThem[k]);
 }
 
+// Suất "không dùng bữa" (chỉ vé, không có món): không hiện ảnh thực đơn, không có nút Xem menu (Ferb 29/12/2026).
+function laMonKhongDungBua(ten) { return /không dùng bữa/i.test(String(ten || '')); }
+
 // Một dòng món: ảnh nhỏ, tên, giá, nút Xem menu và nút Đặt.
 function taoDongMon(tau, dong, loai, an, tienTo) {
+  var khongBua = laMonKhongDungBua(dong.ten);
   var anhNho = dong.anh.length > 0
     ? taoAnh(dong.anh[0].src, dong.anh[0].alt, tienTo, true, dong.ten)
     : '<span class="anh-trong">' + icon('menu') + '</span>';
   return '<div class="dong-thuc-don" data-nhom-con="' + escapeHtml(layNhomCon(dong.ten)) + '"' + (an ? ' hidden data-an' : '') + '>' +
-    '<button type="button" class="anh-mon" data-mo-anh="mon:' + dong.ma + '" data-i="0" aria-label="Xem menu ' + escapeHtml(dong.ten) + '">' + anhNho + '</button>' +
+    (khongBua ? '<span class="anh-mon anh-mon-trong" aria-hidden="true"></span>'
+      : '<button type="button" class="anh-mon" data-mo-anh="mon:' + dong.ma + '" data-i="0" aria-label="Xem menu ' + escapeHtml(dong.ten) + '">' + anhNho + '</button>') +
     '<div class="ten"><strong>' + escapeHtml(dong.ten) + '</strong>' +
     (dong.tenPhu ? '<span class="ten-phu">' + escapeHtml(dong.tenPhu) + '</span>' : '') +
-    '<button type="button" class="nut-xem-menu" data-mo-anh="mon:' + dong.ma + '" data-i="0">' + icon('anh') + 'Xem menu</button></div>' +
+    (khongBua ? '' : '<button type="button" class="nut-xem-menu" data-mo-anh="mon:' + dong.ma + '" data-i="0">' + icon('anh') + 'Xem menu</button>') + '</div>' +
     '<div class="gia"><strong>' + escapeHtml(dinhDangGia(dong.gia)) + '</strong><small>/ khách</small></div>' +
     '<a class="nut nut-nho" href="' + escapeHtml(taoLinkDatCho(tienTo, tau.slug, dong.ma, loai)) + '">Đặt</a></div>';
 }
@@ -1069,7 +1074,7 @@ function khoiChayTrangTau() {
 
 if (typeof module !== 'undefined') {
   module.exports = {
-    locDonCuaToiConHan, escapeHtml, dinhDangGia, icon, timTau, giaThapNhat, layNhomThucDon, layThucDonTheoLoai, layLoaiBang, layAnhMon, layNhanTau, taoLinkDatCho, apDungCauHinhChung, layAnhTau, layAnhDaiDien, layAnhKhuyenMai, taoAnhCho, taoAnh, layNhomCon, taoChipNhomCon, cacNgayNhanh, taoLuuYThucDon,
+    locDonCuaToiConHan, escapeHtml, dinhDangGia, icon, timTau, giaThapNhat, layNhomThucDon, layThucDonTheoLoai, layLoaiBang, layAnhMon, layNhanTau, taoLinkDatCho, apDungCauHinhChung, layAnhTau, layAnhDaiDien, layAnhKhuyenMai, taoAnhCho, taoAnh, layNhomCon, taoChipNhomCon, cacNgayNhanh, taoLuuYThucDon, laMonKhongDungBua,
     ghepAnh, taoTheTau, taoTrangTau, taoNutLienHe, taoKhoiChinhSach, taoMucGioiThieu, khoiChayTrangChu, khoiChayTrangTau
   };
 }

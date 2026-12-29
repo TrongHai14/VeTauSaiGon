@@ -284,13 +284,11 @@ var CAU_HINH = {
         'Menu Ấn': ['anh/elite-of-saigon/menu/set-an.jpg'],
         'Menu Chay': ['anh/elite-of-saigon/menu/set-chay-viet.jpg', 'anh/elite-of-saigon/menu/set-chay-an.jpg'],
         'Menu Trẻ em': ['anh/elite-of-saigon/menu/set-tre-em.jpg'],
-        'Trẻ em không dùng bữa': ['anh/elite-of-saigon/menu/set-tre-em.jpg'],
       },
       // Set chill (Drive 26/12/2026): thực đơn không ghi giá + 2 ảnh khay.
       'Set chill – Tầng 3 (sân thượng)': {
         'Elite Saigon Chill': ['anh/elite-of-saigon/menu/set-chill-1.jpg', 'anh/elite-of-saigon/menu/set-chill-menu.jpg', 'anh/elite-of-saigon/menu/set-chill-2.jpg'],
         'Elite Saigon Chill – Trẻ em dùng bữa': ['anh/elite-of-saigon/menu/set-chill-1.jpg', 'anh/elite-of-saigon/menu/set-chill-menu.jpg', 'anh/elite-of-saigon/menu/set-chill-2.jpg'],
-        'Elite Saigon Chill – Trẻ em không dùng bữa': ['anh/elite-of-saigon/menu/set-chill-1.jpg', 'anh/elite-of-saigon/menu/set-chill-menu.jpg', 'anh/elite-of-saigon/menu/set-chill-2.jpg'],
       },
     },
     'saigon-princess': {   // Saigon Princess
@@ -345,10 +343,8 @@ var CAU_HINH = {
       'Set menu – Tour chiều': {
         'Set trà chiều': ['anh/stellar-of-saigon/menu/set-tra-chieu.jpg'],
         'Set trà chiều – Trẻ em': ['anh/stellar-of-saigon/menu/set-tra-chieu-tre-em.jpg'],
-        'Set trà chiều – Trẻ em không dùng bữa': ['anh/stellar-of-saigon/menu/set-tra-chieu-tre-em.jpg'],
         'Vé lên tàu': ['anh/stellar-of-saigon/menu/ve-len-tau-chieu.jpg'],
         'Vé lên tàu – Trẻ em': ['anh/stellar-of-saigon/menu/ve-len-tau-chieu-tre-em.jpg'],
-        'Vé lên tàu – Trẻ em không dùng bữa': ['anh/stellar-of-saigon/menu/ve-len-tau-chieu-tre-em.jpg'],
       },
       'Set menu – Tour tối': {
         'Menu Âu': ['anh/stellar-of-saigon/menu/set-au-1.jpg', 'anh/stellar-of-saigon/menu/set-au-2.jpg'],
@@ -358,7 +354,6 @@ var CAU_HINH = {
         'Menu Chay Việt': ['anh/stellar-of-saigon/menu/set-viet-chay.jpg'],
         'Menu Chay Âu': ['anh/stellar-of-saigon/menu/set-au-chay.jpg'],
         'Menu Trẻ em': ['anh/stellar-of-saigon/menu/set-tre-em-1.jpg', 'anh/stellar-of-saigon/menu/set-tre-em-2.jpg'],
-        'Menu Trẻ em – không dùng bữa': ['anh/stellar-of-saigon/menu/set-tre-em-1.jpg', 'anh/stellar-of-saigon/menu/set-tre-em-2.jpg'],
       },
     },
   }

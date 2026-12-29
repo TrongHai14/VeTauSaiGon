@@ -37,6 +37,7 @@ test('moi tau co o anh dai dien, thu vien, anh menu cho TUNG mon chon duoc', () 
     assert.ok(a.thuVien.length >= 4, t.slug + ' it nhat 4 o thu vien');
     for (const nhom of ht.layNhomThucDon(t)) {
       for (const mon of nhom.dong) {
+        if (ht.laMonKhongDungBua(mon.ten)) { assert.strictEqual(mon.anh.length, 0, mon.ten + ' khong dung bua: khong anh'); continue; }
         assert.ok(mon.anh.length >= 1, t.slug + ' / ' + nhom.tieuDe + ' / ' + mon.ten + ' chua co o anh');
         for (const anh of mon.anh) assert.ok(anh.src.startsWith('anh/' + t.slug + '/menu/'), anh.src);
       }
