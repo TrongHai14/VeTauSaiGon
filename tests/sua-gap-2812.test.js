@@ -19,10 +19,13 @@ test('Stellar: ca 2 tour co Ve len tau, tre em 85% (586.500) va tre em khong dun
     for (const b of t.bangGia) {
       const ve = b.dong.find((d) => d.ten === 'Vé lên tàu');
       const tre = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em');
-      const khong = b.dong.find((d) => d.ten === 'Trẻ em không dùng bữa');
+      const khong = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em không dùng bữa');
       assert.ok(ve && ve.gia === 690000, b.tieuDe + ' ve len tau');
       assert.ok(tre && tre.gia === 586500, b.tieuDe + ' tre 85%');
       assert.ok(khong && khong.gia === 345000, b.tieuDe + ' tre 50% khong dung bua');
+      const gia = (ten) => (b.dong.find((d) => d.ten === ten) || {}).gia;
+      if (/chiều/.test(b.tieuDe)) assert.deepStrictEqual([gia('Set trà chiều – Trẻ em'), gia('Set trà chiều – Trẻ em không dùng bữa')], [833000, 490000]);
+      else assert.deepStrictEqual([gia('Menu Trẻ em'), gia('Menu Trẻ em – không dùng bữa')], [1590000, 795000]);
     }
   }
 });
@@ -77,15 +80,17 @@ test('Chinh sach rieng tung tau theo tai lieu hang: Elite, Stellar co phu thu 20
   assert.ok(!/Phụ thu 20%/.test(sp), 'Princess khong co phu thu tu dong');
 });
 
-test('Stellar: be duoi 4 tuoi thu hai (moi 2 nguoi lon 1 be mien phi) tu cong 345.000/be (Ferb chot 28/12)', () => {
+test('Stellar: be duoi 4 tuoi vuot tu cong muc khong dung bua theo mon nguoi lon (Ferb chot 29/12)', () => {
   const t = tau('stellar-of-saigon');
   const ds = ht.layThucDonTheoLoai(g.tauTheoNgay(t, '2027-01-12')).setMenu.flatMap((n) => n.dong);
-  const ve = ds.find((m) => m.ten === 'Vé lên tàu');
-  const phu = (nl, be) => dc.layDongDon(t, { slugTau: t.slug, ngay: '2027-01-12', loai: 'setMenu', mon: { [ve.ma]: nl }, nguoiLon: 0, treEm50: 0, treEmMienPhi: be }, GIA_TRE_EM).filter((x) => /Bé dưới 4 tuổi thứ hai/.test(x.ten));
-  assert.strictEqual(phu(2, 1).length, 0);
-  assert.ok(phu(2, 2)[0].gia === 345000 && phu(2, 2)[0].soLuong === 1);
-  assert.strictEqual(phu(1, 1)[0].soLuong, 1);
-  assert.strictEqual(phu(4, 2).length, 0);
+  const ma = (ten) => ds.find((m) => m.ten === ten).ma;
+  const veChieu = ds.filter((m) => m.ten === 'Vé lên tàu')[0].ma;
+  const phu = (mon, be) => dc.layDongDon(t, { slugTau: t.slug, ngay: '2027-01-12', loai: 'setMenu', mon, nguoiLon: 0, treEm50: 0, treEmMienPhi: be }, GIA_TRE_EM).filter((x) => /Bé dưới 4 tuổi vượt/.test(x.ten));
+  assert.strictEqual(phu({ [veChieu]: 2 }, 1).length, 0);
+  assert.ok(phu({ [veChieu]: 2 }, 2)[0].gia === 345000 && phu({ [veChieu]: 2 }, 2)[0].soLuong === 1);
+  assert.strictEqual(phu({ [ma('Set trà chiều')]: 1 }, 1)[0].gia, 490000);
+  assert.strictEqual(phu({ [ma('Menu Âu')]: 2 }, 2)[0].gia, 795000);
+  assert.strictEqual(phu({ [ma('Menu Âu')]: 4 }, 2).length, 0);
 });
 
 test('Elite: buffet be duoi 4 tuoi vuot (moi 2 nguoi lon 1 be) tu tinh 50%; set menu co Tre em khong dung bua 874.500, be vuot chi canh bao', () => {

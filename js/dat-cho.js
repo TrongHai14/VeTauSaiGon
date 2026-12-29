@@ -182,7 +182,7 @@ function layDongDon(tau, don, bangTreEm) {
     if (soBeVuot > 0) {
       var csBe = chinhSachSetCoPhuThu(tau, bangTreEm);
       var giaBe = giaPhuThuBeVuot(tau, don, csBe);
-      dong.push({ ten: csBe.tenPhuThuBe || ('Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm ' + csBe.beMienPhiMoiNguoiLon + ' bé)'), gia: giaBe, soLuong: soBeVuot, thanhTien: giaBe * soBeVuot });
+      if (giaBe) dong.push({ ten: csBe.tenPhuThuBe || ('Phụ thu bé dưới 6 tuổi vượt quy định (mỗi người lớn kèm ' + csBe.beMienPhiMoiNguoiLon + ' bé)'), gia: giaBe, soLuong: soBeVuot, thanhTien: giaBe * soBeVuot });
     }
   }
   return dong;
@@ -198,7 +198,22 @@ function phanTramTreBuffet(tau) {
 }
 
 // Giá mỗi bé vượt: phuThuBeVuotNhom[tên nhóm] nếu mọi suất người lớn trong đơn thuộc nhóm đó (Elite set chill 494.000), không thì phuThuBeVuot.
+// phuThuBeVuotMon[tên món người lớn]: giá bé vượt theo món người lớn đã chọn (Stellar: set trà chiều 490.000, vé lên tàu 345.000,
+// set tối theo phuThuBeVuot 795.000). Đơn có nhiều mức khác nhau thì trả null: không tự cộng, Ms Nguyên báo giá.
 function giaPhuThuBeVuot(tau, don, cs) {
+  if (cs.phuThuBeVuotMon) {
+    var dsMon = hamHienThi.layThucDonTheoLoai(tau).setMenu, giaChung = null;
+    for (var a = 0; a < dsMon.length; a++) {
+      for (var b = 0; b < dsMon[a].dong.length; b++) {
+        var mm = dsMon[a].dong[b];
+        if (/Trẻ em/.test(mm.ten) || !soNguyen(don.mon && don.mon[mm.ma])) continue;
+        var g = cs.phuThuBeVuotMon[mm.ten] || cs.phuThuBeVuot;
+        if (giaChung !== null && giaChung !== g) return null;
+        giaChung = g;
+      }
+    }
+    return giaChung;
+  }
   if (!cs.phuThuBeVuotNhom) return cs.phuThuBeVuot;
   var nhom = hamHienThi.layThucDonTheoLoai(tau).setMenu;
   var tenNhom = null;
@@ -365,7 +380,7 @@ function canhBaoTreEm(don, tau, bangTreEm) {
       ' người lớn, Ms Nguyên sẽ thông báo lại phụ phí bổ sung (nếu có).';
   }
   if (khach.treEmMienPhi <= gioiHan) return null;
-  if (cs.phuThuBeVuot) {
+  if (cs.phuThuBeVuot && giaPhuThuBeVuot(tauNgay, don, cs)) {
     // Tàu có mức phụ thu cố định cho bé vượt (ví dụ 2 tàu Princess: 100.000 VND/bé). Giá 2027 đã tự cộng vào đơn.
     return (gioiHan === 0 ? 'Theo quy định của tàu, bé chỉ được miễn phí khi đi cùng đủ 02 người lớn. Đơn có ' :
       'Theo quy định của tàu, ' + khach.nguoiLon + ' người lớn chỉ được kèm tối đa ' + gioiHan + ' bé miễn phí. Đơn có ') +

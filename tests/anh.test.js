@@ -49,7 +49,7 @@ test('ten file anh: khong dau, khong khoang trang, .jpg/.png/.mp4, khong trung',
   for (const f of ds) assert.match(f, /^anh\/[a-z0-9\-\/]+\.(jpg|jpeg|png|webp|mp4)$/, f);
   // Logo header và footer được phép dùng chung một file; ảnh thực đơn buffet dùng chung cho các tầng của cùng tàu;
   // ảnh set chill Elite dùng chung cho suất người lớn và suất trẻ em.
-  const chung = /\/menu\/(buffet-\d+|set-chill-[a-z0-9]+|ve-len-tau(-chieu)?-tre-em|set-tre-em)\.jpg$/;
+  const chung = /\/menu\/(buffet-\d+|set-chill-[a-z0-9]+|ve-len-tau(-chieu)?-tre-em|set-tre-em(-\d+)?|set-tra-chieu-tre-em)\.jpg$/;
   const khongLogo = [...new Set(ds.filter((f) => chung.test(f)))].concat(ds.filter((f) => f.indexOf('anh/logo/') !== 0 && !chung.test(f)));
   assert.strictEqual(new Set(khongLogo).size, khongLogo.length, 'co duong dan bi trung');
 });

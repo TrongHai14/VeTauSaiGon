@@ -430,11 +430,12 @@ var DANH_SACH_TAU = [
         ghiChu: 'The Stellar Sunset: đón khách 16h00, tàu chạy 17h00, cập bến 18h00. Giá đã bao gồm VAT và phí dịch vụ. Chưa bao gồm đồ uống và chi phí cá nhân khác. Phụ thu 20% các ngày lễ (01/01, Giỗ Tổ Hùng Vương 10/03 âm lịch, 30/04, 01/05, 02/09 và 03/09, 24/11, 31/12) và 30% các ngày nghỉ Tết Nguyên Đán; web tự cộng khi khách chọn ngày đó. Thời gian áp dụng phụ thu Tết sẽ được hãng tàu cập nhật khi có lịch nghỉ chính thức.',
         dong: [
           { ten: 'Set trà chiều', tenPhu: 'The Stellar Sunset', gia: 980000 },
-          { ten: 'Set trà chiều – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 833000 },
+          // Chính sách trẻ em Stellar Ferb chốt 29/12/2026: set trà chiều và vé lên tàu – dùng bữa 85%, không dùng bữa 50% của một người lớn.
+          { ten: 'Set trà chiều – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 833000 },
+          { ten: 'Set trà chiều – Trẻ em không dùng bữa', tenPhu: '50% giá người lớn', gia: 490000 },
           { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          // Bảng giá hợp đồng Stellar: trẻ 4 – dưới 11 tuổi có dùng bữa (vé lên tàu hoặc set trà chiều) 85%, không dùng bữa 50% giá vé người lớn (Ferb 28/12/2026).
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 586500 },
-          { ten: 'Trẻ em không dùng bữa', tenPhu: '4 – dưới 11 tuổi (50% giá vé người lớn)', gia: 345000 }
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 586500 },
+          { ten: 'Vé lên tàu – Trẻ em không dùng bữa', tenPhu: '50% giá người lớn', gia: 345000 }
         ]
       },
       {
@@ -448,11 +449,12 @@ var DANH_SACH_TAU = [
           { ten: 'Menu Việt', tenPhu: 'Vietnamese', gia: 1990000 },
           { ten: 'Menu Chay Việt', tenPhu: 'Vietnamese vegetarian', gia: 1790000 },
           { ten: 'Menu Chay Âu', tenPhu: 'Western vegetarian', gia: 1790000 },
-          { ten: 'Menu Trẻ em', tenPhu: '4 – dưới 11 tuổi', gia: 1590000 },
+          // Ferb chốt 29/12/2026: set menu tối – dùng bữa tính đủ set Trẻ em, không dùng bữa 50% set Trẻ em; vé lên tàu như tour chiều.
+          { ten: 'Menu Trẻ em', tenPhu: 'Dùng bữa (đủ giá set Trẻ em)', gia: 1590000 },
+          { ten: 'Menu Trẻ em – không dùng bữa', tenPhu: '50% set Trẻ em', gia: 795000 },
           { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          // Bảng giá hợp đồng Stellar: trẻ 4 – dưới 11 tuổi có dùng bữa (vé lên tàu hoặc set trà chiều) 85%, không dùng bữa 50% giá vé người lớn (Ferb 28/12/2026).
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi (85% giá người lớn)', gia: 586500 },
-          { ten: 'Trẻ em không dùng bữa', tenPhu: '4 – dưới 11 tuổi (50% giá vé người lớn)', gia: 345000 }
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 586500 },
+          { ten: 'Vé lên tàu – Trẻ em không dùng bữa', tenPhu: '50% giá người lớn', gia: 345000 }
         ]
       }
     ],
@@ -462,10 +464,12 @@ var DANH_SACH_TAU = [
         noiDung: 'Tặng bánh và hoa cho dịp sinh nhật, cầu hôn và kỷ niệm ngày cưới.'
       }
     ],
+    // Ferb chốt 29/12/2026.
     chinhSachTreEm: [
-      'Trẻ em dưới 4 tuổi: miễn phí vé cho 01 bé đầu tiên đi cùng 02 người lớn, không bao gồm suất ăn. Từ bé thứ hai trở đi tính 50% giá vé người lớn, không bao gồm suất ăn.',
-      'Trẻ em từ 4 đến dưới 11 tuổi, có dùng bữa: tour tối chọn Menu Trẻ em; tour chiều chọn Set trà chiều – Trẻ em; vé lên tàu chọn Vé lên tàu – Trẻ em (85% giá người lớn).',
-      'Trẻ em từ 4 đến dưới 11 tuổi, không dùng bữa: tính 50% giá vé người lớn (chọn Trẻ em không dùng bữa).',
+      'Set trà chiều (The Stellar Sunset) và vé lên tàu – dưới 4 tuổi: miễn phí 01 trẻ em khi đi kèm đủ 02 người lớn.',
+      'Set trà chiều và vé lên tàu – trẻ em dưới 4 tuổi không đi kèm đủ 2 người lớn, hoặc từ 4 đến dưới 11 tuổi: nếu dùng bữa 85% của một người lớn; nếu không dùng bữa 50% của một người lớn.',
+      'Set menu buổi tối – dưới 4 tuổi: miễn phí 01 trẻ em khi đi kèm đủ 02 người lớn.',
+      'Set menu buổi tối – trẻ em dưới 4 tuổi không đi kèm đủ 2 người lớn, hoặc từ 4 đến dưới 11 tuổi: nếu dùng bữa tính đủ giá set Trẻ em; nếu không dùng bữa 50% set Trẻ em.',
       'Trẻ em từ 11 tuổi trở lên: tính giá người lớn.'
     ],
     giaiTri: [
@@ -620,9 +624,9 @@ var GIA_TRE_EM = {
     setMenu: { mienPhi: 'Dưới 6 tuổi (ăn chung với bố mẹ, tặng 1 phần soup)', nuaGia: null, beMienPhiMoiNguoiLon: 1, phuThuBeVuot: 100000, ghiChu: 'Mỗi người lớn kèm tối đa 1 bé dưới 6 tuổi, bé phát sinh phụ thu 100.000 VND/bé. Trẻ 6–11 tuổi: chọn thực đơn Trẻ em (Donald hoặc Pluto).' }
   },
   'stellar-of-saigon': {
-    // Bảng giá hợp đồng Stellar: 01 bé dưới 4 tuổi đầu tiên đi cùng 02 người lớn miễn phí; từ bé thứ hai 50% giá vé người lớn (690.000 → 345.000).
-    // Ferb đã đọc và chốt 28/12/2026: web tự cộng bé thứ hai.
-    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi cùng 02 người lớn, không gồm suất ăn)', nuaGia: null, beMienPhiMoiNguoiLon: 0.5, phuThuBeVuot: 345000, tenPhuThuBe: 'Bé dưới 4 tuổi thứ hai trở đi (50% giá vé người lớn, không gồm suất ăn)', ghiChu: 'Trẻ 4 – dưới 11 tuổi có dùng bữa: chọn “Menu Trẻ em” (tour tối), “Set trà chiều – Trẻ em” hoặc “Vé lên tàu – Trẻ em” (85%). Trẻ 4 – dưới 11 tuổi không dùng bữa (50% giá vé người lớn): chọn “Trẻ em không dùng bữa”. Bé dưới 4 tuổi: mỗi 02 người lớn kèm 01 bé miễn phí; từ bé thứ hai tính 50% giá vé người lớn (345.000 VND/bé), web tự cộng vào đơn.' }
+    // Chính sách trẻ em Stellar Ferb chốt 29/12/2026. Bé dưới 4 tuổi vượt (không đủ 2 người lớn kèm 1 bé): web tự cộng mức
+    // "không dùng bữa" theo món người lớn: set trà chiều 490.000, vé lên tàu 345.000, set menu tối 795.000 (50% set Trẻ em).
+    setMenu: { mienPhi: 'Dưới 4 tuổi (01 bé đi kèm đủ 02 người lớn)', nuaGia: null, beMienPhiMoiNguoiLon: 0.5, phuThuBeVuot: 795000, phuThuBeVuotMon: { 'Set trà chiều': 490000, 'Vé lên tàu': 345000 }, tenPhuThuBe: 'Bé dưới 4 tuổi vượt quy định (không dùng bữa)', ghiChu: 'Dưới 4 tuổi: miễn phí 01 bé khi đi kèm đủ 02 người lớn. Bé dưới 4 tuổi không đi kèm đủ 2 người lớn, hoặc từ 4 đến dưới 11 tuổi: chọn suất trẻ em theo món người lớn (dùng bữa hoặc không dùng bữa). Bé dưới 4 tuổi vượt quy định: web tự cộng mức không dùng bữa của món người lớn đã chọn; bé dùng bữa thì chọn suất Trẻ em.' }
   }
 };
 // Tàu có tamAn: true (đang bảo trì) không hiện trên web: không có thẻ tàu, trang tàu, không đặt được.
