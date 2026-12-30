@@ -434,7 +434,7 @@ var DANH_SACH_TAU = [
           { ten: 'Set trà chiều – Trẻ em', tenPhu: '4 – dưới 11 tuổi, dùng bữa (85%)', gia: 833000 },
           // Ferb 30/12/2026: bỏ dòng "Set trà chiều – Trẻ em không dùng bữa"; bé dưới 4 tuổi vượt quy định web vẫn tự cộng 490.000.
           { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi, dùng bữa (85%)', gia: 586500 },
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi, kèm 1 lon nước ngọt hoặc 1 chai nước suối (85%)', gia: 586500 },
           { ten: 'Vé lên tàu – Trẻ em không dùng bữa', tenPhu: '4 – dưới 11 tuổi, không dùng bữa (50%)', gia: 345000 }
         ]
       },
