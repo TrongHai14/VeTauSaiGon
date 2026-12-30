@@ -250,7 +250,7 @@ function layCacPhanTuChon(tau, mon) {
   // Món nhiều set: 1 phần "Set", mỗi suất chọn 1 set (không phụ thu).
   if (mon && typeof mon.tuChon === 'string' && mon.tuChon.indexOf('bienThe:') === 0) {
     var bt = hamHienThi.layBienTheSet(tau, mon.tuChon.slice(8));
-    return bt ? [{ phan: 'Set', chonSet: true, mon: bt }] : null;
+    return bt ? [{ phan: 'Thực đơn', chonSet: true, mon: bt }] : null;
   }
   return (mon && mon.tuChon && tau && tau.thucDonTuChon && tau.thucDonTuChon[mon.tuChon]) || null;
 }

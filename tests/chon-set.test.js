@@ -38,7 +38,7 @@ test('Stellar Menu Au x3: khung chon set, bat buoc chon du, chi tiet don ghi set
   const dong = dc.layDongDon(t, d, GIA_TRE_EM);
   assert.strictEqual(dong.length, 1);
   assert.strictEqual(dong[0].thanhTien, 3 * 2190000);
-  assert.strictEqual(dong[0].chiTiet, 'Set: Set Âu 1 x2, Set Âu 2');
+  assert.strictEqual(dong[0].chiTiet, 'Thực đơn: Set Âu 1 x2, Set Âu 2');
 });
 
 test('mon chi co 1 set (Menu Nhat, Elite Menu An) khong co khung chon set', () => {
