@@ -137,6 +137,8 @@ var TU_DIEN_EN = {
   'Tầng 1 khoảng 100 khách, tầng 2 khoảng 150 khách (tầng thượng để ngắm cảnh)': 'Deck 1 about 100 guests, deck 2 about 150 guests (rooftop for sightseeing)',
   'Khoảng 260 khách ăn tối': 'About 260 dinner guests',
   'Hội nghị': 'Conferences',
+  "4 – dưới 11 tuổi, dùng bữa (85%)": "Ages 4 – under 11, with a meal (85%)",
+  "4 – dưới 11 tuổi, không dùng bữa (50%)": "Ages 4 – under 11, without a meal (50%)",
   "Set Âu 1": "Western set 1",
   "Set Âu 2": "Western set 2",
   "Set Á 1": "Asian set 1",

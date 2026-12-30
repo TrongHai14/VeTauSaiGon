@@ -431,11 +431,11 @@ var DANH_SACH_TAU = [
         dong: [
           { ten: 'Set trà chiều', tenPhu: 'The Stellar Sunset', gia: 980000 },
           // Chính sách trẻ em Stellar Ferb chốt 29/12/2026: set trà chiều và vé lên tàu – dùng bữa 85%, không dùng bữa 50% của một người lớn.
-          { ten: 'Set trà chiều – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 833000 },
+          { ten: 'Set trà chiều – Trẻ em', tenPhu: '4 – dưới 11 tuổi, dùng bữa (85%)', gia: 833000 },
           // Ferb 30/12/2026: bỏ dòng "Set trà chiều – Trẻ em không dùng bữa"; bé dưới 4 tuổi vượt quy định web vẫn tự cộng 490.000.
           { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 586500 },
-          { ten: 'Vé lên tàu – Trẻ em không dùng bữa', tenPhu: '50% giá người lớn', gia: 345000 }
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: '4 – dưới 11 tuổi, dùng bữa (85%)', gia: 586500 },
+          { ten: 'Vé lên tàu – Trẻ em không dùng bữa', tenPhu: '4 – dưới 11 tuổi, không dùng bữa (50%)', gia: 345000 }
         ]
       },
       {
