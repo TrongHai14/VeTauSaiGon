@@ -4,6 +4,7 @@ if (typeof module !== 'undefined' && typeof CHINH_SACH_CHUNG === 'undefined') {
   var CHINH_SACH_CHUNG = duLieuChung.CHINH_SACH_CHUNG;
   var LUU_Y_THUC_DON = duLieuChung.LUU_Y_THUC_DON;
   var LINK_BAN_DO = duLieuChung.LINK_BAN_DO;
+  var BIEN_THE_SET = duLieuChung.BIEN_THE_SET;
 }
 
 function escapeHtml(chuoi) {
@@ -136,6 +137,8 @@ function layNhomThucDon(tau) {
         anh: layAnhMon(tau, bang.tieuDe, bang.dong[j].ten)
       };
       if (bang.dong[j].tuChon) monMoi.tuChon = bang.dong[j].tuChon;
+      // Món có nhiều set (BIEN_THE_SET): khách chọn set cho từng suất, dùng chung khung chọn của set tự chọn.
+      else if (layBienTheSet(tau, bang.dong[j].ten)) monMoi.tuChon = 'bienThe:' + bang.dong[j].ten;
       dong.push(monMoi);
     }
     if (dong.length === 0) continue;
@@ -318,6 +321,12 @@ function locNhomCon(goc, chip) {
   for (var j = 0; j < cacMon.length; j++) cacMon[j].hidden = !!gt && cacMon[j].getAttribute('data-nhom-con') !== gt;
   var xemThem = khung.querySelectorAll('[data-xem-them]');
   for (var k = 0; k < xemThem.length; k++) xemThem[k].parentNode.removeChild(xemThem[k]);
+}
+
+// Các set của một món (Stellar, Elite: Set 1 / Set 2, Chay Việt / Chay Ấn…); null nếu món chỉ có 1 set.
+function layBienTheSet(tau, tenMon) {
+  var bang = typeof BIEN_THE_SET !== 'undefined' ? BIEN_THE_SET : null;
+  return (bang && tau && bang[tau.slug] && bang[tau.slug][tenMon]) || null;
 }
 
 // Suất "không dùng bữa" (chỉ vé, không có món): không hiện ảnh thực đơn, không có nút Xem menu (Ferb 29/12/2026).
@@ -1074,7 +1083,7 @@ function khoiChayTrangTau() {
 
 if (typeof module !== 'undefined') {
   module.exports = {
-    locDonCuaToiConHan, escapeHtml, dinhDangGia, icon, timTau, giaThapNhat, layNhomThucDon, layThucDonTheoLoai, layLoaiBang, layAnhMon, layNhanTau, taoLinkDatCho, apDungCauHinhChung, layAnhTau, layAnhDaiDien, layAnhKhuyenMai, taoAnhCho, taoAnh, layNhomCon, taoChipNhomCon, cacNgayNhanh, taoLuuYThucDon, laMonKhongDungBua,
+    locDonCuaToiConHan, escapeHtml, dinhDangGia, icon, timTau, giaThapNhat, layNhomThucDon, layThucDonTheoLoai, layLoaiBang, layAnhMon, layNhanTau, taoLinkDatCho, apDungCauHinhChung, layAnhTau, layAnhDaiDien, layAnhKhuyenMai, taoAnhCho, taoAnh, layNhomCon, taoChipNhomCon, cacNgayNhanh, taoLuuYThucDon, laMonKhongDungBua, layBienTheSet,
     ghepAnh, taoTheTau, taoTrangTau, taoNutLienHe, taoKhoiChinhSach, taoMucGioiThieu, khoiChayTrangChu, khoiChayTrangTau
   };
 }

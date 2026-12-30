@@ -434,8 +434,8 @@ var DANH_SACH_TAU = [
           { ten: 'Set trà chiều – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 833000 },
           { ten: 'Set trà chiều – Trẻ em không dùng bữa', tenPhu: '50% giá người lớn', gia: 490000 },
           { ten: 'Vé lên tàu', tenPhu: 'Không dùng bữa, kèm 1 lon bia, nước ngọt hoặc 1 chai nước suối', gia: 690000 },
-          { ten: 'Vé lên tàu – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 586500 },
-          { ten: 'Vé lên tàu – Trẻ em không dùng bữa', tenPhu: '50% giá người lớn', gia: 345000 }
+          { ten: 'Vé lên tàu – Trẻ em', tenPhu: 'Dùng bữa (85% giá người lớn)', gia: 586500 }
+          // Ferb 30/12/2026: bỏ dòng "Vé lên tàu – Trẻ em không dùng bữa" (dư); bé dưới 4 tuổi vượt quy định web vẫn tự cộng 345.000.
         ]
       },
       {
@@ -450,8 +450,8 @@ var DANH_SACH_TAU = [
           { ten: 'Menu Chay Việt', tenPhu: 'Vietnamese vegetarian', gia: 1790000 },
           { ten: 'Menu Chay Âu', tenPhu: 'Western vegetarian', gia: 1790000 },
           // Ferb chốt 29/12/2026: set menu tối – dùng bữa tính đủ set Trẻ em, không dùng bữa 50% set Trẻ em.
-          { ten: 'Menu Trẻ em', tenPhu: 'Dùng bữa (đủ giá set Trẻ em)', gia: 1590000 },
-          { ten: 'Menu Trẻ em – không dùng bữa', tenPhu: '50% set Trẻ em', gia: 795000 }
+          { ten: 'Menu Trẻ em', tenPhu: 'Dùng bữa (đủ giá set Trẻ em)', gia: 1590000 }
+          // Ferb 30/12/2026: bỏ dòng "Menu Trẻ em – không dùng bữa" (dư); bé dưới 4 tuổi vượt quy định web vẫn tự cộng 795.000.
           // Ferb 29/12/2026: tour tối chỉ bán set menu, không có vé lên tàu (vé lên tàu chỉ ở tour chiều).
         ]
       }
@@ -701,9 +701,52 @@ function layDongChinhSach(idMuc, tieuDeNhom) {
   return [];
 }
 
+// Món có nhiều set trong ảnh thực đơn của tàu (Ferb 30/12/2026): khách đặt mấy suất thì chọn set cho từng suất.
+// Chỉ lấy theo ảnh menu thật trong anh/<tàu>/menu (thứ tự khớp ảnh trong js/cau-hinh.js: anh = vị trí ảnh). Giá không đổi.
+var BIEN_THE_SET = {
+  'stellar-of-saigon': {
+    'Menu Âu': [
+      { ten: 'Set Âu 1', tenPhu: 'Cá ngừ tartare · Hải sản nướng (tôm hùm, sò điệp, hàu, bào ngư) · Ức gà nướng', anh: 0 },
+      { ten: 'Set Âu 2', tenPhu: 'Sò điệp kataifi · Súp tôm · Cá tuyết nướng · Thăn bò nướng', anh: 1 }
+    ],
+    'Menu Á': [
+      { ten: 'Set Á 1', tenPhu: 'Gỏi bưởi tôm · Súp bào ngư · Bò hầm vang đỏ · Sườn nướng mật ong', anh: 0 },
+      { ten: 'Set Á 2', tenPhu: 'Gỏi xoài Thái · Súp chua cay · Cá mú sốt cà ri dừa · Gà enchilada', anh: 1 }
+    ],
+    'Menu Việt': [
+      { ten: 'Set Việt 1', tenPhu: 'Gỏi ngó sen tôm thịt · Canh bí đao chả tôm · Tôm rang thịt ba chỉ · Bò kho', anh: 0 },
+      { ten: 'Set Việt 2', tenPhu: 'Gỏi cuốn 3 loại · Canh khoai sọ sườn non · Cá bớp kho tộ · Chả trứng bánh đa', anh: 1 }
+    ],
+    'Menu Trẻ em': [
+      { ten: 'Set Trẻ em 1', tenPhu: 'Xúc xích phô mai Cheddar · Lasagna bò bằm', anh: 0 },
+      { ten: 'Set Trẻ em 2', tenPhu: 'Gà viên chiên · Nui sốt kem', anh: 1 }
+    ]
+  },
+  'elite-of-saigon': {
+    'Menu Âu': [
+      { ten: 'Menu Âu 1', tenPhu: 'Gan ngỗng · Súp nấm thông · Hải sản nướng · Thăn bò · Tiramisu', anh: 0 },
+      { ten: 'Menu Âu 2', tenPhu: 'Phô mai Burrata · Súp bí đỏ · Cá mú nướng · Sườn bò hầm · Mousse caramel', anh: 1 },
+      { ten: 'Menu Âu 3', tenPhu: 'Phô mai Burrata · Súp hành · Cá bớp nướng · Thăn ngoại bò Úc · Mousse dừa', anh: 2 }
+    ],
+    'Menu Á': [
+      { ten: 'Menu Á 1', tenPhu: 'Gỏi cua lột · Súp chua cay Thái · Cá mú hấp Hồng Kông · Thăn bò Úc sốt tiêu xanh', anh: 0 },
+      { ten: 'Menu Á 2', tenPhu: 'Sò điệp Hokkaido · Súp bào ngư · Cá bớp nướng · Gà nướng ngũ vị', anh: 1 },
+      { ten: 'Menu Á 3', tenPhu: 'Gỏi bò Thái · Súp Bak Kut Teh · Cá chẽm nướng · Sườn cừu nướng', anh: 2 }
+    ],
+    'Menu Việt': [
+      { ten: 'Menu Việt 1', tenPhu: 'Canh chua tôm · Chả cá Lã Vọng · Thịt ba rọi kho tiêu', anh: 0 },
+      { ten: 'Menu Việt 2', tenPhu: 'Canh sườn non cải chua · Cá lóc kho tộ · Gà nướng ngũ vị', anh: 1 }
+    ],
+    'Menu Chay': [
+      { ten: 'Chay Việt', tenPhu: 'Gỏi rau má · Phật nhảy tường chay · Canh bông chuối', anh: 0 },
+      { ten: 'Chay Ấn', tenPhu: 'Súp me xanh · Salad hạt diêm mạch · Bánh Pani Puri · Cơm chiên trái dứa', anh: 1 }
+    ]
+  }
+};
+
 if (typeof module !== 'undefined') {
   module.exports = {
-    THONG_TIN_WEB, LIEN_HE, DIA_CHI_MAC_DINH, CONG_TY, DANH_SACH_TAU, TAT_CA_TAU, GIA_TRE_EM,
+    BIEN_THE_SET, THONG_TIN_WEB, LIEN_HE, DIA_CHI_MAC_DINH, CONG_TY, DANH_SACH_TAU, TAT_CA_TAU, GIA_TRE_EM,
     CHINH_SACH_CHUNG, LINK_BAN_DO, layDongChinhSach, PHU_THU_LE, phuThuLeCuaNgay, LUU_Y_THUC_DON
   };
 }

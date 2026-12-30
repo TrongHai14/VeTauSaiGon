@@ -20,17 +20,17 @@ test('Stellar: tour chieu co Ve len tau, tre em 85% / 50%; tour toi chi set menu
       const ve = b.dong.find((d) => d.ten === 'Vé lên tàu');
       if (/tối/.test(b.tieuDe)) {
         assert.ok(!b.dong.some((d) => /Vé lên tàu/.test(d.ten)), 'tour toi khong co ve len tau (Ferb 29/12)');
-        assert.deepStrictEqual(['Menu Trẻ em', 'Menu Trẻ em – không dùng bữa'].map((x) => b.dong.find((d) => d.ten === x).gia), [1590000, 795000]);
+        assert.strictEqual(b.dong.find((d) => d.ten === 'Menu Trẻ em').gia, 1590000);
+        assert.ok(!b.dong.some((d) => /không dùng bữa/.test(d.ten)), 'Ferb 30/12: bo dong khong dung bua tour toi');
         continue;
       }
       const tre = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em');
       const khong = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em không dùng bữa');
+      assert.ok(!khong, 'Ferb 30/12: bo dong ve len tau tre em khong dung bua');
       assert.ok(ve && ve.gia === 690000, b.tieuDe + ' ve len tau');
       assert.ok(tre && tre.gia === 586500, b.tieuDe + ' tre 85%');
-      assert.ok(khong && khong.gia === 345000, b.tieuDe + ' tre 50% khong dung bua');
       const gia = (ten) => (b.dong.find((d) => d.ten === ten) || {}).gia;
-      if (/chiều/.test(b.tieuDe)) assert.deepStrictEqual([gia('Set trà chiều – Trẻ em'), gia('Set trà chiều – Trẻ em không dùng bữa')], [833000, 490000]);
-      else assert.deepStrictEqual([gia('Menu Trẻ em'), gia('Menu Trẻ em – không dùng bữa')], [1590000, 795000]);
+      assert.deepStrictEqual([gia('Set trà chiều – Trẻ em'), gia('Set trà chiều – Trẻ em không dùng bữa')], [833000, 490000]);
     }
   }
 });

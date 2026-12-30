@@ -5,7 +5,7 @@ var hamHienThi = (typeof escapeHtml === 'function')
     escapeHtml: escapeHtml, dinhDangGia: dinhDangGia, layNhomThucDon: layNhomThucDon,
     layThucDonTheoLoai: layThucDonTheoLoai, icon: icon, taoAnh: taoAnh, layAnhDaiDien: layAnhDaiDien,
     layNhomCon: layNhomCon, taoChipNhomCon: taoChipNhomCon, locNhomCon: locNhomCon, taoLuuYThucDon: taoLuuYThucDon,
-    laMonKhongDungBua: laMonKhongDungBua
+    laMonKhongDungBua: laMonKhongDungBua, layBienTheSet: layBienTheSet
   }
   : require('./hien-thi.js');
 var escapeHtmlDatCho = hamHienThi.escapeHtml;
@@ -247,6 +247,11 @@ function soBePhuThuVuot(tau, don, bangTreEm) {
 // Set tự chọn món: món khách chọn lưu ở don.chonMon['<mã set>|<phần>|<món>'] = số phần (mỗi phần cộng lại bằng số suất set).
 function khoaChonMon(maSet, p, m) { return maSet + '|' + p + '|' + m; }
 function layCacPhanTuChon(tau, mon) {
+  // Món nhiều set: 1 phần "Set", mỗi suất chọn 1 set (không phụ thu).
+  if (mon && typeof mon.tuChon === 'string' && mon.tuChon.indexOf('bienThe:') === 0) {
+    var bt = hamHienThi.layBienTheSet(tau, mon.tuChon.slice(8));
+    return bt ? [{ phan: 'Set', chonSet: true, mon: bt }] : null;
+  }
   return (mon && mon.tuChon && tau && tau.thucDonTuChon && tau.thucDonTuChon[mon.tuChon]) || null;
 }
 // Chi tiết món đã chọn ("Khai vị: A x2, B · Món chính: …") và các dòng phụ thu của một set tự chọn; null nếu không phải set tự chọn.
@@ -281,6 +286,9 @@ function kiemTraMonTuChon(tau, don) {
       for (var p = 0; p < cacPhan.length; p++) {
         var tong = 0;
         for (var m = 0; m < cacPhan[p].mon.length; m++) tong += soNguyen(don.chonMon && don.chonMon[khoaChonMon(mon.ma, p, m)]);
+        if (tong !== sl && cacPhan[p].chonSet) {
+          return mon.ten + ': đã chọn set cho ' + tong + '/' + sl + ' suất. Vui lòng chọn set cho từng suất.';
+        }
         if (tong !== sl) {
           return mon.ten + ': phần ' + cacPhan[p].phan + ' đã chọn ' + tong + '/' + sl + ' món. Vui lòng chọn đủ 1 món mỗi phần cho mỗi khách.';
         }
@@ -1350,6 +1358,7 @@ function taoKhungChonMonTuChon(tau, mon, don) {
   var cacPhan = layCacPhanTuChon(tau, mon);
   var sl = soNguyen(don.mon && don.mon[mon.ma]);
   if (!cacPhan) return '';
+  if (cacPhan.length === 1 && cacPhan[0].chonSet) return sl === 0 ? '' : taoKhungChonSet(mon, cacPhan[0], sl, don);
   if (sl === 0) return '<p class="tcm-goi-y">Tăng số suất để chọn món cho ' + e(mon.ten) + '.</p>';
   var html = '<div class="tcm" data-tu-chon="' + e(mon.ma) + '"><p class="tcm-dau">Chọn món cho <b>' + sl + ' suất ' + e(mon.ten) + '</b>: mỗi phần chọn đủ ' + sl +
     ' món (mỗi khách 1 món, nhiều khách có thể chọn cùng món).</p>';
@@ -1368,6 +1377,23 @@ function taoKhungChonMonTuChon(tau, mon, don) {
     html += '</div>';
   }
   return html + '</div>';
+}
+
+// Khung chọn set cho món nhiều set (Stellar, Elite): mỗi set một ô đếm, cộng lại bằng số suất; nút Xem mở đúng ảnh thực đơn của set.
+function taoKhungChonSet(mon, phan, sl, don) {
+  var e = escapeHtmlDatCho;
+  var tong = 0;
+  for (var t = 0; t < phan.mon.length; t++) tong += soNguyen(don.chonMon && don.chonMon[khoaChonMon(mon.ma, 0, t)]);
+  var html = '<div class="tcm tcm-set" data-tu-chon="' + e(mon.ma) + '"><div class="tcm-phan"><h4><span>Chọn set cho ' + sl + ' suất ' + e(mon.ten) + '</span>' +
+    '<span class="tcm-dem' + (tong === sl ? ' du' : '') + '" data-tcm-dem="' + e(mon.ma + '|0') + '">Đã chọn ' + tong + '/' + sl + '</span></h4>';
+  for (var m = 0; m < phan.mon.length; m++) {
+    var mm = phan.mon[m];
+    var n = soNguyen(don.chonMon && don.chonMon[khoaChonMon(mon.ma, 0, m)]);
+    html += '<div class="tcm-mon' + (n > 0 ? ' dang-chon' : '') + '"><span><b>' + e(mm.ten) + '</b>' + (mm.tenPhu ? '<small>' + e(mm.tenPhu) + '</small>' : '') +
+      (typeof mm.anh === 'number' && mon.anh && mon.anh[mm.anh] ? '<button type="button" class="tcm-xem" data-mo-anh="mon:' + e(mon.ma) + '" data-i="' + mm.anh + '">' + hamHienThi.icon('anh') + 'Xem thực đơn</button>' : '') +
+      '</span>' + taoODem('chon:' + khoaChonMon(mon.ma, 0, m), n, 0) + '</div>';
+  }
+  return html + '</div></div>';
 }
 
 // Khung tóm tắt đơn bên phải (giống thẻ "Chi tiết giá" của Traveloka).

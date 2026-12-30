@@ -1719,3 +1719,17 @@ html:not([data-giao-dien="toi"]) .chan-trang strong { color: var(--chu); }
 
 /* Suất không dùng bữa: giữ chỗ ảnh cho thẳng hàng, không có ảnh và nút Xem menu (29/12/2026). */
 .anh-mon.anh-mon-trong { display: block; background: transparent !important; border: 1px dashed var(--vien); }
+
+/* Chọn set cho món nhiều set (Stellar, Elite – 30/12/2026): thẻ nhẹ viền đồng, mỗi set một dòng có nút xem thực đơn. */
+.tcm-set { border-color: rgba(176, 141, 87, .4); background: linear-gradient(180deg, rgba(176, 141, 87, .06), transparent 60px), var(--trang); }
+.tcm-set h4 > span:first-child { font-family: var(--serif); font-weight: 600; }
+.tcm-set .tcm-mon { padding: 9px 8px; border: 1px solid transparent; transition: background-color .15s, border-color .15s; }
+.tcm-set .tcm-mon + .tcm-mon { margin-top: 4px; }
+.tcm-set .tcm-mon.dang-chon { border-color: rgba(176, 141, 87, .45); background: var(--cam-nhat); }
+.tcm-set .tcm-mon b { font-family: var(--serif); font-weight: 600; font-size: 15px; }
+.tcm-set .tcm-mon small { color: var(--chu-phu); line-height: 1.45; }
+.tcm-xem { display: inline-flex; align-items: center; gap: 5px; width: fit-content; margin-top: 3px; padding: 0; border: 0; background: none; color: var(--dong-dam); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.tcm-xem .icon { width: 14px; height: 14px; }
+.tcm-xem:hover { text-decoration: underline; }
+html[data-giao-dien="toi"] .tcm-set .tcm-mon.dang-chon { background: rgba(201, 168, 107, .1); }
+html[data-giao-dien="toi"] .tcm-xem { color: var(--gia); }
