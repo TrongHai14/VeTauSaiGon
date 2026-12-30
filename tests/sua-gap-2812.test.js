@@ -26,11 +26,11 @@ test('Stellar: tour chieu co Ve len tau, tre em 85% / 50%; tour toi chi set menu
       }
       const tre = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em');
       const khong = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em không dùng bữa');
-      assert.ok(!khong, 'Ferb 30/12: bo dong ve len tau tre em khong dung bua');
+      assert.ok(khong && khong.gia === 345000, 'Ferb 30/12: giu dong ve len tau tre em khong dung bua 345.000');
       assert.ok(ve && ve.gia === 690000, b.tieuDe + ' ve len tau');
       assert.ok(tre && tre.gia === 586500, b.tieuDe + ' tre 85%');
       const gia = (ten) => (b.dong.find((d) => d.ten === ten) || {}).gia;
-      assert.deepStrictEqual([gia('Set trà chiều – Trẻ em'), gia('Set trà chiều – Trẻ em không dùng bữa')], [833000, 490000]);
+      assert.deepStrictEqual([gia('Set trà chiều – Trẻ em'), gia('Set trà chiều – Trẻ em không dùng bữa')], [833000, undefined], 'Ferb 30/12: bo dong set tra chieu khong dung bua');
     }
   }
 });
