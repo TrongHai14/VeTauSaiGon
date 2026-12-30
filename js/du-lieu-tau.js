@@ -450,8 +450,9 @@ var DANH_SACH_TAU = [
           { ten: 'Menu Chay Việt', tenPhu: 'Vietnamese vegetarian', gia: 1790000 },
           { ten: 'Menu Chay Âu', tenPhu: 'Western vegetarian', gia: 1790000 },
           // Ferb chốt 29/12/2026: set menu tối – dùng bữa tính đủ set Trẻ em, không dùng bữa 50% set Trẻ em.
-          { ten: 'Menu Trẻ em', tenPhu: 'Dùng bữa (đủ giá set Trẻ em)', gia: 1590000 }
-          // Ferb 30/12/2026: bỏ dòng "Menu Trẻ em – không dùng bữa" (dư); bé dưới 4 tuổi vượt quy định web vẫn tự cộng 795.000.
+          { ten: 'Menu Trẻ em', tenPhu: 'Dùng bữa (đủ giá set Trẻ em)', gia: 1590000 },
+          // Ferb 30/12/2026 12:54: giữ dòng không dùng bữa 50% set Trẻ em, không có ảnh thực đơn.
+          { ten: 'Menu Trẻ em – không dùng bữa', tenPhu: '4 – dưới 11 tuổi, không dùng bữa (50% set Trẻ em)', gia: 795000 }
           // Ferb 29/12/2026: tour tối chỉ bán set menu, không có vé lên tàu (vé lên tàu chỉ ở tour chiều).
         ]
       }

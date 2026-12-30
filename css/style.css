@@ -1718,7 +1718,7 @@ html:not([data-giao-dien="toi"]) .chan-trang strong { color: var(--chu); }
 @media (max-width: 760px) { .phu-hop { grid-template-columns: 1fr; } }
 
 /* Suất không dùng bữa: giữ chỗ ảnh cho thẳng hàng, không có ảnh và nút Xem menu (29/12/2026). */
-.anh-mon.anh-mon-trong { display: block; background: transparent !important; border: 1px dashed var(--vien); }
+.anh-mon.anh-mon-trong { display: block; visibility: hidden; background: transparent !important; border: 0; }
 
 /* Chọn set cho món nhiều set (Stellar, Elite – 30/12/2026): thẻ nhẹ viền đồng, mỗi set một dòng có nút xem thực đơn. */
 .tcm-set { border-color: rgba(176, 141, 87, .4); background: linear-gradient(180deg, rgba(176, 141, 87, .06), transparent 60px), var(--trang); }

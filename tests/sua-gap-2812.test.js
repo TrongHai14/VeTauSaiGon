@@ -21,7 +21,7 @@ test('Stellar: tour chieu co Ve len tau, tre em 85% / 50%; tour toi chi set menu
       if (/tối/.test(b.tieuDe)) {
         assert.ok(!b.dong.some((d) => /Vé lên tàu/.test(d.ten)), 'tour toi khong co ve len tau (Ferb 29/12)');
         assert.strictEqual(b.dong.find((d) => d.ten === 'Menu Trẻ em').gia, 1590000);
-        assert.ok(!b.dong.some((d) => /không dùng bữa/.test(d.ten)), 'Ferb 30/12: bo dong khong dung bua tour toi');
+        assert.strictEqual(b.dong.find((d) => d.ten === 'Menu Trẻ em – không dùng bữa').gia, 795000, 'Ferb 30/12 12:54: tour toi tre em khong dung bua 50% set Tre em');
         continue;
       }
       const tre = b.dong.find((d) => d.ten === 'Vé lên tàu – Trẻ em');
