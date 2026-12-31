@@ -42,11 +42,16 @@ test('du lieu co cau truc dung va khong co diem danh gia', () => {
   assert.strictEqual(dn.taxID, '0319143429');
   assert.ok(dn.sameAs.length === 2);
   const ht = require('../js/hien-thi.js');
-  for (const t of DANH_SACH_TAU) {
+  // Cùng cách tính ngày với cong-cu/tao-trang.js. Sai giá sau 01/03/2027 (Bến Thành Princess đổi giá) nghĩa là cần chạy lại node cong-cu/tao-trang.js.
+  const ngayTrang = [new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), '2027-01-01'].sort().pop();
+  const g = require('../js/gia-2027.js');
+  for (const goc of DANH_SACH_TAU) {
+    const t = g.laNgayGia2027(ngayTrang, goc.slug) && g.GIA_2027[goc.slug] ? g.datGia2027(Object.assign({}, goc)) : goc;
     const raw = doc('tau/' + t.slug + '.html');
     assert.ok(!raw.includes('aggregateRating'), t.slug);
     const sp = jsonLd(raw).find((x) => x['@type'] === 'Product');
     assert.strictEqual(sp.offers.lowPrice, ht.giaThapNhat(t), t.slug);
+    assert.ok(raw.includes('<meta name="description" content="' + t.moTaNgan.replace(/&/g, '&amp;') + ' Giá từ ' + ht.dinhDangGia(ht.giaThapNhat(t))), t.slug);
     assert.strictEqual(sp.offers.priceCurrency, 'VND');
   }
   const faq = jsonLd(doc('faq.html'))[0];

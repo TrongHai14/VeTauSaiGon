@@ -30,13 +30,18 @@ const thoatRegex = (t) => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 const viTriScript = (html, tienTo, ds) => ds.map((s) => html.search(new RegExp('<script src="' + thoatRegex(tienTo + 'js/' + s) + '(\\?v=[0-9a-f]{8})?"></script>')));
 const dungThuTu = (v) => v.every((x) => x >= 0) && v.every((x, i) => i === 0 || v[i - 1] < x);
 
+// Mô tả trong HTML theo ngày của bản trang (cùng cách tính với cong-cu/tao-trang.js).
+const gia2027 = require('../js/gia-2027.js');
+const NGAY_TRANG = [new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), '2027-01-01'].sort().pop();
+const moTaNgan = (t) => (gia2027.laNgayGia2027(NGAY_TRANG, t.slug) && (gia2027.GIA_2027[t.slug] || {}).moTaNgan) || t.moTaNgan;
+
 for (const t of DANH_SACH_TAU) {
   test('tau/' + t.slug + '.html: data-tau, meta, og:image, khung, script', () => {
     const html = doc('tau/' + t.slug + '.html');
     assert.ok(html.includes('<body data-tau="' + t.slug + '">'));
     const tieuDe = 'Vé du thuyền ' + t.ten + ' – ' + ({ 'indochina-star': 'Buffet', 'saigon-princess': 'Set menu', 'ben-thanh-princess': 'Set menu', 'stellar-of-saigon': 'Set menu', 'elite-of-saigon': 'Buffet, set menu, set chill' }[t.slug] || 'Buffet, set menu') + (t.slug === 'stellar-of-saigon' ? ' chiều và tối' : ' tối') + ' sông Sài Gòn | Vé Tàu Sài Gòn';
     assert.strictEqual(title(html), tieuDe);
-    assert.ok(meta(html, 'name', 'description').startsWith(t.moTaNgan) && meta(html, 'name', 'description').length <= 160, t.slug);
+    assert.ok(meta(html, 'name', 'description').startsWith(moTaNgan(t)) && meta(html, 'name', 'description').length <= 160, t.slug);
     assert.strictEqual(unesc(meta(html, 'property', 'og:title')), tieuDe);
     kiemTraOgImage(html, CAU_HINH.anhTau[t.slug].daiDien);
     assert.strictEqual(meta(html, 'property', 'og:url'), TEN_MIEN + '/tau/' + t.slug + '.html');

@@ -8,6 +8,10 @@ const { CAU_HINH } = require(path.join(GOC, 'js/cau-hinh.js'));
 global.CAU_HINH = CAU_HINH;
 // Bản sửa đã duyệt (js/du-lieu-sua.js) đè lên dữ liệu gốc, để trang sinh ra (giá trong thẻ chia sẻ, JSON-LD) khớp web.
 { const { DU_LIEU_SUA, apDungBanSua } = require(path.join(GOC, 'js/du-lieu-sua.js')); apDungBanSua(DANH_SACH_TAU, DU_LIEU_SUA, CAU_HINH.anhThucDon); }
+// Ngày của bản trang: hôm nay (giờ Việt Nam), sớm nhất 01/01/2027. Giá trong mô tả Google/Zalo, JSON-LD, phần chữ có sẵn trong HTML và năm ở chân trang theo ngày này.
+// Khi khách mở trang, js/gia-2027.js vẫn tự chọn giá theo ngày thật. Bến Thành Princess đổi giá từ 01/03/2027: tới ngày đó chạy lại file này rồi đẩy lên web.
+const NGAY_TRANG = [new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), '2027-01-01'].sort().pop();
+require(path.join(GOC, 'js/gia-2027.js')).apDungGia2027(DANH_SACH_TAU, null, NGAY_TRANG); // null: mục trẻ em ở FAQ và trang chính sách giữ nguyên
 const { escapeHtml: e, taoKhoiChinhSach, taoTrangTau, taoTheTau, giaThapNhat, layNhanTau, dinhDangGia } = require(path.join(GOC, 'js/hien-thi.js'));
 
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
@@ -151,7 +155,7 @@ ${CHINH_SACH_CHUNG.map((m) => `            <li><a href="${tt}chinh-sach.html#${m
         </div>
       </div>
       <div class="cong-ty">
-        <p>© ${new Date().getFullYear()} <strong>${e(CONG_TY.ten)}</strong> · MST: ${CONG_TY.mst} <span class="huy-hieu">${e(CONG_TY.vaiTro)}</span></p>
+        <p>© ${NGAY_TRANG.slice(0, 4)} <strong>${e(CONG_TY.ten)}</strong> · MST: ${CONG_TY.mst} <span class="huy-hieu">${e(CONG_TY.vaiTro)}</span></p>
         <p>Hotline: Ms Nguyên · SĐT: <a href="tel:0948170036">0948170036</a></p>
       </div>
     </div>
