@@ -24,9 +24,12 @@ const chuTrong = (html) => html.split(/<[^>]+>/).map((s) => unesc(s).trim()).fil
 
 test('faq: moi tau dung chinh sach rieng cua minh (mien phi, 50%, ghi chu)', () => {
   assert.strictEqual(DANH_SACH_TAU.length, 6, '7 tàu, Bến Nghé tạm ẩn');
+  // Trang FAQ theo quy định của ngày bản trang (cùng cách tính với cong-cu/tao-trang.js).
+  const g = require('../js/gia-2027.js');
+  const ngayTrang = [new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), '2027-01-01'].sort().pop();
   for (const t of DANH_SACH_TAU) {
     const m = unesc(muc(t.slug));
-    const cs = GIA_TRE_EM[t.slug];
+    const cs = (g.laNgayGia2027(ngayTrang, t.slug) && (g.GIA_2027[t.slug] || {}).giaTreEm) || GIA_TRE_EM[t.slug];
     assert.ok(cs, t.slug);
     for (const loai of Object.keys(cs)) {
       assert.ok(m.includes(cs[loai].mienPhi), t.slug + ' mien phi ' + loai);

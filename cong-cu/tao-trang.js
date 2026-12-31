@@ -11,7 +11,7 @@ global.CAU_HINH = CAU_HINH;
 // Ngày của bản trang: hôm nay (giờ Việt Nam), sớm nhất 01/01/2027. Giá trong mô tả Google/Zalo, JSON-LD, phần chữ có sẵn trong HTML và năm ở chân trang theo ngày này.
 // Khi khách mở trang, js/gia-2027.js vẫn tự chọn giá theo ngày thật. Bến Thành Princess đổi giá từ 01/03/2027: tới ngày đó chạy lại file này rồi đẩy lên web.
 const NGAY_TRANG = [new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), '2027-01-01'].sort().pop();
-require(path.join(GOC, 'js/gia-2027.js')).apDungGia2027(DANH_SACH_TAU, null, NGAY_TRANG); // null: mục trẻ em ở FAQ và trang chính sách giữ nguyên
+require(path.join(GOC, 'js/gia-2027.js')).apDungGia2027(DANH_SACH_TAU, GIA_TRE_EM, NGAY_TRANG); // GIA_TRE_EM: mục trẻ em ở FAQ và trang chính sách
 const { escapeHtml: e, taoKhoiChinhSach, taoTrangTau, taoTheTau, giaThapNhat, layNhanTau, dinhDangGia } = require(path.join(GOC, 'js/hien-thi.js'));
 
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +

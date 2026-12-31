@@ -242,7 +242,8 @@ test('Queen: khach khong thay chu nam sinh, 01-03, 04-09, 70%, canh bao tong tre
     assert.ok(!/năm sinh/i.test(chu), f + ' nam sinh');
     assert.ok(!/01\s*[–-]\s*03/.test(chu) && !/04\s*[–-]\s*09/.test(chu), f + ' moc cu');
     // 28/12/2026: Ferb yêu cầu hiện khung "Quy định áp dụng set menu" của Queen (có mức trẻ em 70%) ngay dưới danh sách set menu.
-    if (f !== 'tau/indochina-queen.html') assert.ok(!/70\s*%/.test(chu), f + ' 70%');
+    // Từ 2027 set menu Queen tính trẻ 05–09 tuổi 70% (js/gia-2027.js), FAQ và trang chính sách ghi đúng mức đó.
+    if (!['tau/indochina-queen.html', 'faq.html', 'chinh-sach.html'].includes(f)) assert.ok(!/70\s*%/.test(chu), f + ' 70%');
     assert.ok(!/2 người lớn chỉ được kèm 1 trẻ em/.test(chu), f + ' canh bao tong tre');
   }
   // Trang sinh ra tu ma nguon
