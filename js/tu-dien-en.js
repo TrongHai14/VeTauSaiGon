@@ -1086,10 +1086,12 @@ var LOAI_TRE_EN = {
 // MAU_DICH_EN: câu có phần thay đổi (số, ngày, tên tàu…). [biểu thức, bản dịch hoặc hàm]
 var TEN_LE_EN = { 'Tết Dương lịch': 'New Year\'s Day', 'Ngày Giải phóng miền Nam': 'Reunification Day', 'Quốc tế Lao động': 'Labour Day',
   'Quốc khánh': 'National Day', 'Ngày Văn hoá Việt Nam': 'Vietnamese Culture Day', 'Đêm Giao thừa dương lịch': 'New Year\'s Eve',
-  'Giỗ Tổ Hùng Vương': 'Hung Kings Commemoration Day', 'Tết Nguyên Đán': 'Lunar New Year (Tet)' };
+  'Giỗ Tổ Hùng Vương': 'Hung Kings Commemoration Day', 'Tết Nguyên Đán': 'Lunar New Year (Tet)',
+  'Đêm Giáng sinh': 'Christmas Eve', 'Lễ Tình nhân (Valentine)': 'Valentine\'s Day' };
 var MAU_DICH_EN = [
   // Phụ thu lễ, Tết (dat-cho.js: tomTatDon, taoKhoiChonMon).
   [/^Phụ thu (.+) (\d+)% \(ngày (\d{2}\/\d{2}\/\d{4})\)$/, function (_, ten, pt, ngay) { return (TEN_LE_EN[ten] || ten) + ' surcharge ' + pt + '% (' + ngay + ')'; }],
+  [/^Ngày (\d{2}\/\d{2}\/\d{4}) là (.+): tàu có thể đổi thực đơn, giá và giờ chạy so với ngày thường\. Ms Nguyên sẽ báo lại chi tiết khi xác nhận đơn\.$/, function (_, ngay, ten) { return ngay + ' is ' + (TEN_LE_EN[ten] || ten) + ': the cruise may change the menu, price and schedule from a normal day. Ms Nguyen will confirm the details with your booking.'; }],
   [/^Ngày (\d{2}\/\d{2}\/\d{4}) là (.+): tàu phụ thu (\d+)% trên tổng tiền dịch vụ\. Khoản phụ thu được ghi thành 1 dòng riêng trong Chi tiết đơn\.$/, function (_, ngay, ten, pt) { return ngay + ' is ' + (TEN_LE_EN[ten] || ten) + ': the cruise adds a ' + pt + '% surcharge on the service total. It is shown as a separate line in the booking details.'; }],
   // Trang tàu tạm ẩn (đang bảo trì).
   [/^Du thuyền (.+) đang bảo trì \| Vé Tàu Sài Gòn$/, '$1 cruise under maintenance | Vé Tàu Sài Gòn'],

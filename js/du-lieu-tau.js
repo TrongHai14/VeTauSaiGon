@@ -498,6 +498,23 @@ var PHU_THU_LE = {
   ngayLeRieng: { '2027-04-16': 'Giỗ Tổ Hùng Vương' },
   tet: [{ tu: '2027-02-04', den: '2027-02-10' }]
 };
+// Ngày tàu có thể đổi thực đơn, giá, giờ chạy so với ngày thường (không có % phụ thu cố định).
+// Nguồn Drive: hợp đồng 2026 của Saigon Princess, Bến Thành Princess (30/04, 01/05, 02/09, 24/12, 31/12);
+// phụ lục 2027 của 2 tàu, mục 2.5 (ngày Lễ, Tết, Giáng sinh, Giao thừa: báo trước 15 ngày);
+// bảng giá Bến Thành Princess 01–02/2027 (ngày 14/02/2027). Năm mới: thêm ngày Tết vào PHU_THU_LE.tet.
+var NGAY_DAC_BIET = {
+  tau: ['saigon-princess', 'ben-thanh-princess'],
+  hangNam: { '01-01': 'Tết Dương lịch', '04-30': 'Ngày Giải phóng miền Nam', '05-01': 'Quốc tế Lao động',
+    '09-02': 'Quốc khánh', '12-24': 'Đêm Giáng sinh', '12-31': 'Đêm Giao thừa dương lịch' },
+  rieng: { 'ben-thanh-princess': { '2027-02-14': 'Lễ Tình nhân (Valentine)' } }
+};
+function ngayDacBietCuaNgay(slug, ngay) {
+  if (NGAY_DAC_BIET.tau.indexOf(slug) < 0 || typeof ngay !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ngay)) return null;
+  for (var i = 0; i < PHU_THU_LE.tet.length; i++) {
+    if (ngay >= PHU_THU_LE.tet[i].tu && ngay <= PHU_THU_LE.tet[i].den) return 'Tết Nguyên Đán';
+  }
+  return (NGAY_DAC_BIET.rieng[slug] || {})[ngay] || NGAY_DAC_BIET.hangNam[ngay.slice(5)] || null;
+}
 // { phanTram, ten } nếu ngày đó tàu có phụ thu, không thì null.
 function phuThuLeCuaNgay(slug, ngay) {
   var tu = PHU_THU_LE.tau[slug];
@@ -748,6 +765,6 @@ var BIEN_THE_SET = {
 if (typeof module !== 'undefined') {
   module.exports = {
     BIEN_THE_SET, THONG_TIN_WEB, LIEN_HE, DIA_CHI_MAC_DINH, CONG_TY, DANH_SACH_TAU, TAT_CA_TAU, GIA_TRE_EM,
-    CHINH_SACH_CHUNG, LINK_BAN_DO, layDongChinhSach, PHU_THU_LE, phuThuLeCuaNgay, LUU_Y_THUC_DON
+    CHINH_SACH_CHUNG, LINK_BAN_DO, layDongChinhSach, PHU_THU_LE, phuThuLeCuaNgay, NGAY_DAC_BIET, ngayDacBietCuaNgay, LUU_Y_THUC_DON
   };
 }

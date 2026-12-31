@@ -727,6 +727,17 @@ function layPhuThuLe(slug, ngay) {
   if (typeof phuThuLeCuaNgay === 'function') return phuThuLeCuaNgay(slug, ngay);
   return typeof module !== 'undefined' ? require('./du-lieu-tau.js').phuThuLeCuaNgay(slug, ngay) : null;
 }
+// Mã phụ thu lễ của 1 ngày ('' khi không phụ thu): dùng để biết lúc nào cần vẽ lại dòng báo ngày lễ.
+function khoaPhuThuLe(slug, ngay) {
+  var le = laNgayCoThat(ngay) ? layPhuThuLe(slug, ngay) : null;
+  var db = laNgayCoThat(ngay) ? layNgayDacBiet(slug, ngay) : null;
+  return ((le ? String(le.phanTram) + ':' + le.ten : '') + (db ? '#' + db : '')).replace(/\|/g, '/');
+}
+// Ngày tàu có thể đổi thực đơn, giá, giờ chạy (Saigon Princess, Bến Thành Princess): tên ngày hoặc null.
+function layNgayDacBiet(slug, ngay) {
+  if (typeof ngayDacBietCuaNgay === 'function') return ngayDacBietCuaNgay(slug, ngay);
+  return typeof module !== 'undefined' ? require('./du-lieu-tau.js').ngayDacBietCuaNgay(slug, ngay) : null;
+}
 function tomTatDon(don, tau, bangTreEm) {
   // Giá riêng (phiếu nhập tay, giá ngày lễ) thay giá bảng của đúng món; dòng thêm cộng vào cuối.
   var tauTinh = apGiaRieng(tauChoNgay(tau, don.ngay), chuanGiaRieng(don.giaRieng));
@@ -1288,6 +1299,11 @@ function taoKhoiChonMon(tau, don, bangTreEm, lienHe) {
     html += '<p class="canh-bao phu-thu-le">Ngày ' + e(dinhDangNgay(don.ngay)) + ' là ' + e(le.ten) + ': tàu phụ thu ' + le.phanTram +
       '% trên tổng tiền dịch vụ. Khoản phụ thu được ghi thành 1 dòng riêng trong Chi tiết đơn.</p>';
   }
+  var db = laNgayCoThat(don.ngay) ? layNgayDacBiet(tau.slug, don.ngay) : null;
+  if (db) {
+    html += '<p class="canh-bao phu-thu-le">Ngày ' + e(dinhDangNgay(don.ngay)) + ' là ' + e(db) +
+      ': tàu có thể đổi thực đơn, giá và giờ chạy so với ngày thường. Ms Nguyên sẽ báo lại chi tiết khi xác nhận đơn.</p>';
+  }
   html += '<div class="tab-loai" role="radiogroup" aria-label="Loại dịch vụ">';
   var cacLoai = ['buffet', 'setMenu'];
   for (var t = 0; t < cacLoai.length; t++) {
@@ -1574,10 +1590,11 @@ function ganSuKienDatCho(goc, danhSachTau, bangTreEm, cauHinhThanhToan, congTy, 
     var tauDangXem = tauHienTai();
     // Phiên bản bảng giá của ngày đi: 2026, 2027, hoặc ngày có thực đơn ngừng bán (Bến Thành Princess 01/01/2027).
     var la2027 = tauDangXem ? (tauDangXem.phienBanGia || String(!!tauDangXem.la2027)) : 'false';
-    // Ngày lễ có phụ thu: dòng báo phụ thu nằm trong khối chọn món, đổi ngày lễ phải vẽ lại cho đúng tên và ngày.
-    var leDangXem = tauDangXem && laNgayCoThat(don.ngay) ? layPhuThuLe(tauDangXem.slug, don.ngay) : null;
-    var dauLe = leDangXem ? don.ngay + ':' + leDangXem.phanTram : '';
-    var dauMoi = don.slugTau + '|' + JSON.stringify(don.giaRieng || {}) + '|' + dauLe + '|' + la2027;
+    // Dòng báo ngày lễ nằm trong khối chọn món: đổi ngày thường ↔ ngày lễ, hay từ ngày lễ này sang ngày lễ khác (cả 2 ngày Tết liền nhau) đều vẽ lại cho đúng tên và ngày.
+    var leMoi = tauDangXem ? khoaPhuThuLe(tauDangXem.slug, don.ngay) : '';
+    if (leMoi) leMoi = don.ngay + ':' + leMoi;
+    // la2027 luôn đứng cuối (đoạn dưới đọc bằng split('|').pop()).
+    var dauMoi = don.slugTau + '|' + JSON.stringify(don.giaRieng || {}) + '|' + leMoi + '|' + la2027;
     if (dauMoi !== dauGiaDacBiet) {
       var lanDau = !dauGiaDacBiet;
       // Đổi ngày qua lại mốc giá 2027: danh sách set menu khác hẳn nên bỏ suất đã chọn; hạng buffet giữ nếu vẫn còn.
@@ -2329,7 +2346,7 @@ if (typeof module !== 'undefined') {
   module.exports = {
     taoLinkSuaDon,
     chuanHoaSoDienThoai, laEmail, laMaSoThue, timMon, layDongDon, tinhTongDon, demKhach, kiemTraBuoc1, kiemTraBuoc2,
-    taoMaDon, laMaDon, gioChayDon, layPhuThuLe, cacBangGioDaChon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
+    taoMaDon, laMaDon, gioChayDon, layPhuThuLe, khoaPhuThuLe, layNgayDacBiet, cacBangGioDaChon, taoKhoiUyTin, layLogoDaiLy, taoNoiDungVe, taoLinkKiemTraVe, kyPhieuAnToan, taoNoiDungChuyenKhoan, laDonHopLe, taoKhoiMsNguyen, soTreToiDa, soBeMienPhiVuot, canhBaoTreEm, phanBoTreBuffet, layTaiKhoan, taoLinkVietQR, tomTatDon, soanTinNhanDatCho, taoTieuDeEmail,
     taoDuLieuEmail, guiEmailDatCho, soChoCuaDon, chuanGiaRieng, chuanDongThem, apGiaRieng, taoLoiNhanGiuCho, taoCodeVe, nhoDonChoXacNhan, layDonChoXacNhan, quenDonChoXacNhan, hienKetQuaThanhToan, layDonCuaToi, layMotDonCuaToi, donDaKhoa, luuDonCuaToi, doiTrangThaiDonCuaToi, xoaDonCuaToi, taoTheDonCuaToi, daChonTaiKhoan, chupGiaDon, giaDonDaDoi, lyDoKhoaThanhToan, guiBaoDaChuyen, trangThaiSauKhiBao, trangThaiTuSheet, capNhatKhoaCongKhaiMoiNhat, maHoaDon, giaiMaDon, taoPhieuHtml, tinhTienCoc, taoKhoiCocHtml, taoKhoiChonMon, taoTomTatDon, taoKhoiThanhToan, kiemTraMonTuChon, layMonTuChonDaChon, gonChonMon, khoaChonMon, soBePhuThuVuot,
     dinhDangNgay, ngayHomNayDiaPhuong, docThamSoUrl, layGiaTreEm, DIA_CHI_NHAN_EMAIL, URL_FORMSUBMIT
   };

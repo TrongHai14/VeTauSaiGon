@@ -95,3 +95,21 @@ test('Phu thu le, Tet tu cong thanh 1 dong ghi ro ly do (Elite tu 2027, Stellar)
   const nn = require('../js/ngon-ngu.js');
   assert.strictEqual(nn.dichChuoi('Phụ thu Tết Nguyên Đán 30% (ngày 06/02/2027)', 'en'), 'Lunar New Year (Tet) surcharge 30% (06/02/2027)');
 });
+
+test('Ngay dac biet Saigon Princess, Ben Thanh Princess (thuc don, gia, gio co the doi): bao truoc, khong cong %', () => {
+  const dl = require('../js/du-lieu-tau.js');
+  assert.strictEqual(dl.ngayDacBietCuaNgay('ben-thanh-princess', '2027-02-14'), 'Lễ Tình nhân (Valentine)');
+  assert.strictEqual(dl.ngayDacBietCuaNgay('saigon-princess', '2027-02-14'), null);
+  assert.strictEqual(dl.ngayDacBietCuaNgay('saigon-princess', '2027-12-24'), 'Đêm Giáng sinh');
+  assert.strictEqual(dl.ngayDacBietCuaNgay('saigon-princess', '2027-02-06'), 'Tết Nguyên Đán');
+  assert.strictEqual(dl.ngayDacBietCuaNgay('saigon-princess', '2027-03-08'), null);
+  assert.strictEqual(dl.ngayDacBietCuaNgay('elite-of-saigon', '2027-12-24'), null);
+  const sp = tau('saigon-princess');
+  assert.ok(dc.taoKhoiChonMon(sp, don({ slugTau: sp.slug, ngay: '2027-12-31', loai: 'setMenu' }), GIA_TRE_EM, {}).includes('là Đêm Giao thừa dương lịch: tàu có thể đổi thực đơn'));
+  assert.strictEqual(dc.tomTatDon(don({ slugTau: sp.slug, ngay: '2027-12-31', loai: 'setMenu', mon: {} }), sp, GIA_TRE_EM).dong.filter((x) => x.phuThuLe).length, 0);
+  assert.notStrictEqual(dc.khoaPhuThuLe('saigon-princess', '2027-12-31'), dc.khoaPhuThuLe('saigon-princess', '2027-12-30'));
+  const en = require('../js/tu-dien-en.js');
+  global.TU_DIEN_EN = en.TU_DIEN_EN; global.MAU_DICH_EN = en.MAU_DICH_EN;
+  const nn = require('../js/ngon-ngu.js');
+  assert.ok(/^14\/02\/2027 is Valentine's Day: the cruise may change/.test(nn.dichChuoi('Ngày 14/02/2027 là Lễ Tình nhân (Valentine): tàu có thể đổi thực đơn, giá và giờ chạy so với ngày thường. Ms Nguyên sẽ báo lại chi tiết khi xác nhận đơn.', 'en')));
+});
